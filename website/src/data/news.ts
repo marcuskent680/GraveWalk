@@ -2,7 +2,7 @@
  * GRAVEWALK news, patch notes, and roadmap.
  *
  * Marcus: edit the arrays below. Keep copy grounded in real live features.
- * Do not add fabricated dates, player counts, review scores, or community stats.
+ * Leave dates, player counts, review scores, and community stats blank unless the studio publishes them.
  *
  * status:
  *   "live"     — already in the playable build
@@ -83,14 +83,15 @@ export const latestUpdates: NewsEntry[] = [
   },
   {
     id: "live-gear",
-    title: "Equipment forge: 65 items across five slots",
+    title: "Equipment armoury: 315 items across five slots",
     status: "live",
     tag: "Equipment",
     summary:
-      "Weapons, Armour, Boots, Gloves, and Amulets drop in Common through Legendary rarities. Permanent letter tiers run F → S and are separate from rarity.",
+      "Weapons, Armour, Boots, Gloves, and Amulets now number 63 pieces per slot. Rarity still runs Common through Legendary, and permanent letter tiers F → S stay separate from rarity.",
     bullets: [
-      "Field crate costs 80 diamonds (Uncommon 70% / Rare 30%).",
-      "Elite crate costs 240 diamonds (Epic 75% / Legendary 25%).",
+      "Field crate costs 160 diamonds (Uncommon 70% / Rare 30%). Odds adjust when a rarity runs out.",
+      "Elite crate costs 480 diamonds and starts at Uncommon 55% / Rare 40% / Legendary 5%, with odds adjusting as rarities sell out.",
+      "Clear all ten chapters in a route, including its final boss, to earn that route's Epic gear. Legendary gear drops from Elite crates.",
       "Forge fees to reach each tier: E 60, D 140, C 280, B 480, A 800, S 1,250 gold.",
     ],
   },
@@ -137,27 +138,21 @@ export const roadmap: RoadmapItem[] = [
   },
   {
     id: "road-gear-now",
-    title: "65 equipment items and two gear crates",
+    title: "315 equipment items and two gear crates",
     status: "live",
-    detail: "Five slots, five rarities, and permanent F → S forge tiers.",
-  },
-  {
-    id: "road-gear-next",
-    title: "Expanded collection of 315 equipment items",
-    status: "upcoming",
-    detail: "The live armoury stays at 65 items until the expanded collection ships.",
+    detail: "Sixty-three items per slot, five rarities, route Epic unlocks, and permanent F → S forge tiers.",
   },
   {
     id: "road-iap",
     title: "Mobile currency purchases",
     status: "upcoming",
-    detail: "Listed as upcoming. This website does not sell currency or collect payment.",
+    detail: "Preview Mode / Upcoming. The live build shows preview prices only. Payments are off, and this website does not sell currency or collect payment details.",
   },
   {
     id: "road-beginner",
     title: "Beginner packs",
     status: "upcoming",
-    detail: "Starter bundles are on the roadmap and are not available in the live build.",
+    detail: "Preview Mode / Upcoming. The Beginner pack is listed as a price preview in the live build. It is not on sale, and no payment is taken.",
   },
   {
     id: "road-story",
@@ -175,9 +170,8 @@ export const roadmap: RoadmapItem[] = [
 ]
 
 export const upcomingFeatures = [
-  "Expanded collection of 315 equipment items",
-  "Mobile currency purchases",
-  "Beginner packs",
+  "Mobile currency purchases — Preview Mode / Upcoming",
+  "Beginner packs — Preview Mode / Upcoming",
   "Expanded story progression",
   "Additional environments (Overgrown Ruins, Volcanic Wastes, Haunted Kingdom) and enemies",
 ] as const

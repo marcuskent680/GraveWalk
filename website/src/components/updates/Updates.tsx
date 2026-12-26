@@ -66,7 +66,7 @@ export function Updates() {
         <SectionHeading
           kicker="Studio desk"
           title="News, Patch Notes & Roadmap"
-          copy="Live features only. No fabricated dates, player counts, reviews, or community stats."
+          copy="Studio notes from the live expedition: campaign, arsenal, mastery, and the 315-piece armoury, plus what is still on the horizon."
         />
         <div className="mb-4 flex flex-wrap gap-2">
           {(

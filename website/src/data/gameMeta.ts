@@ -4,7 +4,7 @@ export const PLAY_URL = "https://gravewalk-expedition.maroonbrass257.chatgpt.sit
 export const gameMeta = {
   "title": "GRAVEWALK",
   "liveUrl": "https://gravewalk-expedition.maroonbrass257.chatgpt.site",
-  "extractedAt": "2026-12-26T12:39:22.330Z",
+  "extractedAt": "2026-12-26T16:06:37.223Z",
   "roundDurationSeconds": 480,
   "roundDurationLabel": "8 minutes + enclosed final boss arena",
   "counts": {
@@ -19,8 +19,7 @@ export const gameMeta = {
     "masteryBranches": 108,
     "masteryNodes": 288,
     "equipmentSlots": 5,
-    "currentEquipmentItems": 65,
-    "upcomingEquipmentTarget": 315,
+    "currentEquipmentItems": 315,
     "companions": 3,
     "survivalTrials": 3
   },
@@ -66,5 +65,5 @@ export const liveHighlights = [
   { label: "Abilities", value: 30, suffix: "" },
   { label: "Evolutions", value: 60, suffix: "" },
   { label: "Mastery Trees", value: 36, suffix: "" },
-  { label: "Mastery Nodes", value: 288, suffix: "" },
+  { label: "Equipment", value: 315, suffix: "" },
 ] as const

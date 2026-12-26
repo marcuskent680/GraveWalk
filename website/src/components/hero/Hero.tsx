@@ -11,12 +11,12 @@ import { FullscreenPlay } from "./FullscreenPlay"
 
 const highlights: Record<typeof liveHighlights[number]["label"], string> = {
   Chapters: "map", Bosses: "skull", Abilities: "home", Evolutions: "talents",
-  "Mastery Trees": "xp", "Mastery Nodes": "gem",
+  "Mastery Trees": "xp", Equipment: "gear",
 }
 
 const targets: Record<string, string> = {
   Chapters: "world", Bosses: "bosses", Abilities: "arsenal", Evolutions: "arsenal",
-  "Mastery Trees": "mastery", "Mastery Nodes": "mastery",
+  "Mastery Trees": "mastery", Equipment: "equipment",
 }
 
 export function Hero() {
@@ -48,7 +48,7 @@ export function Hero() {
   }
 
   return (
-    <section id="home" aria-label="Gravewalk">
+    <section id="home" aria-label="Gravewalk" className="relative z-20">
       <div className="splash">
         <div className="splash-scene">
           <img src="/art/hero-key-art.webp" alt="The survivor racing through the forest with walkers close behind"
@@ -87,7 +87,7 @@ export function Hero() {
         <div className="round-strip">
           <span className="live-dot">Live Now</span>
           <span>{gameMeta.roundDurationLabel}</span>
-          <details>
+          <details className="z-20">
             <summary>Upcoming</summary>
             <ul>{upcomingFeatures.map(item => <li key={item}>{item}</li>)}</ul>
           </details>

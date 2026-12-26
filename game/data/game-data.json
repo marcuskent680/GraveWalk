@@ -2,7 +2,7 @@
   "meta": {
     "title": "GRAVEWALK",
     "liveUrl": "https://gravewalk-expedition.maroonbrass257.chatgpt.site",
-    "extractedAt": "2026-12-26T16:06:37.223Z",
+    "extractedAt": "2026-12-26T22:11:25.727Z",
     "roundDurationSeconds": 480,
     "roundDurationLabel": "8 minutes + enclosed final boss arena",
     "counts": {
@@ -19,7 +19,8 @@
       "equipmentSlots": 5,
       "currentEquipmentItems": 315,
       "companions": 3,
-      "survivalTrials": 3
+      "survivalTrials": 3,
+      "miniBosses": 8
     }
   },
   "visualStyle": {
@@ -159,61 +160,81 @@
           "number": 1,
           "name": "Pine Break",
           "environment": "forest",
-          "difficulty": 1
+          "difficulty": 1,
+          "hordeCount": 4,
+          "miniBossCount": 1
         },
         {
           "number": 2,
           "name": "Deadwood",
           "environment": "forest",
-          "difficulty": 1.83
+          "difficulty": 1.1416,
+          "hordeCount": 4,
+          "miniBossCount": 1
         },
         {
           "number": 3,
           "name": "Frozen Mile",
           "environment": "ice",
-          "difficulty": 2.66
+          "difficulty": 1.2832,
+          "hordeCount": 4,
+          "miniBossCount": 1
         },
         {
           "number": 4,
           "name": "Whiteout",
           "environment": "ice",
-          "difficulty": 3.49
+          "difficulty": 1.4248,
+          "hordeCount": 4,
+          "miniBossCount": 1
         },
         {
           "number": 5,
           "name": "Dust Road",
           "environment": "desert",
-          "difficulty": 4.32
+          "difficulty": 1.5665,
+          "hordeCount": 4,
+          "miniBossCount": 1
         },
         {
           "number": 6,
           "name": "Sun Grave",
           "environment": "desert",
-          "difficulty": 5.15
+          "difficulty": 1.7081,
+          "hordeCount": 4,
+          "miniBossCount": 1
         },
         {
           "number": 7,
           "name": "Ash Grove",
           "environment": "forest",
-          "difficulty": 5.25
+          "difficulty": 1.8497,
+          "hordeCount": 4,
+          "miniBossCount": 1
         },
         {
           "number": 8,
           "name": "Vinefall",
           "environment": "forest",
-          "difficulty": 5.36
+          "difficulty": 1.9913,
+          "hordeCount": 4,
+          "miniBossCount": 1
         },
         {
           "number": 9,
           "name": "Icebridge",
           "environment": "ice",
-          "difficulty": 5.46
+          "difficulty": 2.1329,
+          "hordeCount": 4,
+          "miniBossCount": 1
         },
         {
           "number": 10,
           "name": "Brass Gate",
           "environment": "desert",
-          "difficulty": 5.57
+          "difficulty": 2.2745,
+          "hordeCount": 4,
+          "miniBossCount": 1
         }
       ]
     },
@@ -226,61 +247,81 @@
           "number": 11,
           "name": "Ivy Steps",
           "environment": "forest",
-          "difficulty": 5.67
+          "difficulty": 2.4162,
+          "hordeCount": 4,
+          "miniBossCount": 2
         },
         {
           "number": 12,
           "name": "Rustwood",
           "environment": "forest",
-          "difficulty": 5.78
+          "difficulty": 2.5578,
+          "hordeCount": 4,
+          "miniBossCount": 2
         },
         {
           "number": 13,
           "name": "Fern Hollow",
           "environment": "forest",
-          "difficulty": 5.88
+          "difficulty": 2.6994,
+          "hordeCount": 4,
+          "miniBossCount": 2
         },
         {
           "number": 14,
           "name": "Frozen Ford",
           "environment": "ice",
-          "difficulty": 5.99
+          "difficulty": 2.841,
+          "hordeCount": 4,
+          "miniBossCount": 2
         },
         {
           "number": 15,
           "name": "Blue Chasm",
           "environment": "ice",
-          "difficulty": 6.09
+          "difficulty": 2.9826,
+          "hordeCount": 4,
+          "miniBossCount": 2
         },
         {
           "number": 16,
           "name": "Dry River",
           "environment": "desert",
-          "difficulty": 6.2
+          "difficulty": 3.1242,
+          "hordeCount": 4,
+          "miniBossCount": 2
         },
         {
           "number": 17,
           "name": "Ash Pit",
           "environment": "desert",
-          "difficulty": 6.3
+          "difficulty": 3.2659,
+          "hordeCount": 5,
+          "miniBossCount": 2
         },
         {
           "number": 18,
           "name": "Red Mill",
           "environment": "forest",
-          "difficulty": 6.41
+          "difficulty": 3.4075,
+          "hordeCount": 5,
+          "miniBossCount": 2
         },
         {
           "number": 19,
           "name": "The Orchard",
           "environment": "forest",
-          "difficulty": 6.51
+          "difficulty": 3.5491,
+          "hordeCount": 5,
+          "miniBossCount": 2
         },
         {
           "number": 20,
           "name": "Briar Hall",
           "environment": "forest",
-          "difficulty": 6.62
+          "difficulty": 3.6907,
+          "hordeCount": 5,
+          "miniBossCount": 2
         }
       ]
     },
@@ -293,61 +334,81 @@
           "number": 21,
           "name": "Frost Hollow",
           "environment": "ice",
-          "difficulty": 6.72
+          "difficulty": 3.8323,
+          "hordeCount": 5,
+          "miniBossCount": 2
         },
         {
           "number": 22,
           "name": "Still Lake",
           "environment": "ice",
-          "difficulty": 6.83
+          "difficulty": 3.9739,
+          "hordeCount": 5,
+          "miniBossCount": 2
         },
         {
           "number": 23,
           "name": "Ice Needles",
           "environment": "ice",
-          "difficulty": 6.93
+          "difficulty": 4.1156,
+          "hordeCount": 5,
+          "miniBossCount": 2
         },
         {
           "number": 24,
           "name": "Fir Line",
           "environment": "forest",
-          "difficulty": 7.04
+          "difficulty": 4.2572,
+          "hordeCount": 5,
+          "miniBossCount": 2
         },
         {
           "number": 25,
           "name": "Cold Creek",
           "environment": "forest",
-          "difficulty": 7.14
+          "difficulty": 4.3988,
+          "hordeCount": 5,
+          "miniBossCount": 2
         },
         {
           "number": 26,
           "name": "Snowdrift",
           "environment": "ice",
-          "difficulty": 7.25
+          "difficulty": 4.5404,
+          "hordeCount": 5,
+          "miniBossCount": 2
         },
         {
           "number": 27,
           "name": "Wolf Pass",
           "environment": "ice",
-          "difficulty": 7.35
+          "difficulty": 4.682,
+          "hordeCount": 5,
+          "miniBossCount": 2
         },
         {
           "number": 28,
           "name": "Floe Road",
           "environment": "ice",
-          "difficulty": 7.46
+          "difficulty": 4.8236,
+          "hordeCount": 5,
+          "miniBossCount": 2
         },
         {
           "number": 29,
           "name": "North Reach",
           "environment": "ice",
-          "difficulty": 7.56
+          "difficulty": 4.9653,
+          "hordeCount": 5,
+          "miniBossCount": 2
         },
         {
           "number": 30,
           "name": "Thaw Ridge",
           "environment": "desert",
-          "difficulty": 7.67
+          "difficulty": 5.1069,
+          "hordeCount": 5,
+          "miniBossCount": 2
         }
       ]
     },
@@ -360,61 +421,81 @@
           "number": 31,
           "name": "Salt Track",
           "environment": "desert",
-          "difficulty": 7.77
+          "difficulty": 5.2485,
+          "hordeCount": 5,
+          "miniBossCount": 3
         },
         {
           "number": 32,
           "name": "High Noon",
           "environment": "desert",
-          "difficulty": 7.88
+          "difficulty": 5.3901,
+          "hordeCount": 5,
+          "miniBossCount": 3
         },
         {
           "number": 33,
           "name": "Lost Wells",
           "environment": "desert",
-          "difficulty": 7.98
+          "difficulty": 5.5317,
+          "hordeCount": 5,
+          "miniBossCount": 3
         },
         {
           "number": 34,
           "name": "Old Outpost",
           "environment": "forest",
-          "difficulty": 8.09
+          "difficulty": 5.6733,
+          "hordeCount": 5,
+          "miniBossCount": 3
         },
         {
           "number": 35,
           "name": "Shade Camp",
           "environment": "forest",
-          "difficulty": 8.2
+          "difficulty": 5.8149,
+          "hordeCount": 5,
+          "miniBossCount": 3
         },
         {
           "number": 36,
           "name": "Dune Sea",
           "environment": "desert",
-          "difficulty": 8.3
+          "difficulty": 5.9566,
+          "hordeCount": 5,
+          "miniBossCount": 3
         },
         {
           "number": 37,
           "name": "Glass Ridge",
           "environment": "ice",
-          "difficulty": 8.4
+          "difficulty": 6.0982,
+          "hordeCount": 5,
+          "miniBossCount": 3
         },
         {
           "number": 38,
           "name": "Sun Temple",
           "environment": "desert",
-          "difficulty": 8.51
+          "difficulty": 6.2398,
+          "hordeCount": 5,
+          "miniBossCount": 3
         },
         {
           "number": 39,
           "name": "Tomb Road",
           "environment": "desert",
-          "difficulty": 8.61
+          "difficulty": 6.3814,
+          "hordeCount": 6,
+          "miniBossCount": 3
         },
         {
           "number": 40,
           "name": "Amber Keep",
           "environment": "desert",
-          "difficulty": 8.72
+          "difficulty": 6.523,
+          "hordeCount": 6,
+          "miniBossCount": 3
         }
       ]
     },
@@ -427,61 +508,81 @@
           "number": 41,
           "name": "Rustle Run",
           "environment": "forest",
-          "difficulty": 8.82
+          "difficulty": 6.6646,
+          "hordeCount": 6,
+          "miniBossCount": 3
         },
         {
           "number": 42,
           "name": "Oak Stand",
           "environment": "forest",
-          "difficulty": 8.93
+          "difficulty": 6.8063,
+          "hordeCount": 6,
+          "miniBossCount": 3
         },
         {
           "number": 43,
           "name": "Briar Wall",
           "environment": "forest",
-          "difficulty": 9.04
+          "difficulty": 6.9479,
+          "hordeCount": 6,
+          "miniBossCount": 3
         },
         {
           "number": 44,
           "name": "Autumn Path",
           "environment": "forest",
-          "difficulty": 9.14
+          "difficulty": 7.0895,
+          "hordeCount": 6,
+          "miniBossCount": 3
         },
         {
           "number": 45,
           "name": "Cold Pines",
           "environment": "ice",
-          "difficulty": 9.24
+          "difficulty": 7.2311,
+          "hordeCount": 6,
+          "miniBossCount": 3
         },
         {
           "number": 46,
           "name": "Fog Fen",
           "environment": "ice",
-          "difficulty": 9.35
+          "difficulty": 7.3727,
+          "hordeCount": 6,
+          "miniBossCount": 3
         },
         {
           "number": 47,
           "name": "Moth Hills",
           "environment": "forest",
-          "difficulty": 9.45
+          "difficulty": 7.5143,
+          "hordeCount": 6,
+          "miniBossCount": 3
         },
         {
           "number": 48,
           "name": "Dry Thorns",
           "environment": "desert",
-          "difficulty": 9.56
+          "difficulty": 7.656,
+          "hordeCount": 6,
+          "miniBossCount": 3
         },
         {
           "number": 49,
           "name": "Red Hollow",
           "environment": "forest",
-          "difficulty": 9.66
+          "difficulty": 7.7976,
+          "hordeCount": 6,
+          "miniBossCount": 3
         },
         {
           "number": 50,
           "name": "Green Chapel",
           "environment": "forest",
-          "difficulty": 9.77
+          "difficulty": 7.9392,
+          "hordeCount": 6,
+          "miniBossCount": 3
         }
       ]
     },
@@ -494,61 +595,81 @@
           "number": 51,
           "name": "High Shelf",
           "environment": "ice",
-          "difficulty": 9.88
+          "difficulty": 8.0808,
+          "hordeCount": 6,
+          "miniBossCount": 4
         },
         {
           "number": 52,
           "name": "Hailstone",
           "environment": "ice",
-          "difficulty": 9.98
+          "difficulty": 8.2224,
+          "hordeCount": 6,
+          "miniBossCount": 4
         },
         {
           "number": 53,
           "name": "Rook Wood",
           "environment": "forest",
-          "difficulty": 10.08
+          "difficulty": 8.364,
+          "hordeCount": 6,
+          "miniBossCount": 4
         },
         {
           "number": 54,
           "name": "Hidden Hut",
           "environment": "forest",
-          "difficulty": 10.19
+          "difficulty": 8.5057,
+          "hordeCount": 6,
+          "miniBossCount": 4
         },
         {
           "number": 55,
           "name": "Thin Ice",
           "environment": "ice",
-          "difficulty": 10.29
+          "difficulty": 8.6473,
+          "hordeCount": 6,
+          "miniBossCount": 4
         },
         {
           "number": 56,
           "name": "Crack Valley",
           "environment": "desert",
-          "difficulty": 10.4
+          "difficulty": 8.7889,
+          "hordeCount": 6,
+          "miniBossCount": 4
         },
         {
           "number": 57,
           "name": "Sunrift",
           "environment": "desert",
-          "difficulty": 10.5
+          "difficulty": 8.9305,
+          "hordeCount": 6,
+          "miniBossCount": 4
         },
         {
           "number": 58,
           "name": "Lake of Stars",
           "environment": "ice",
-          "difficulty": 10.61
+          "difficulty": 9.0721,
+          "hordeCount": 6,
+          "miniBossCount": 4
         },
         {
           "number": 59,
           "name": "Split Peak",
           "environment": "ice",
-          "difficulty": 10.71
+          "difficulty": 9.2137,
+          "hordeCount": 6,
+          "miniBossCount": 4
         },
         {
           "number": 60,
           "name": "Frost Crown",
           "environment": "ice",
-          "difficulty": 10.82
+          "difficulty": 9.3554,
+          "hordeCount": 6,
+          "miniBossCount": 4
         }
       ]
     },
@@ -561,61 +682,81 @@
           "number": 61,
           "name": "Scorch Road",
           "environment": "desert",
-          "difficulty": 10.92
+          "difficulty": 9.497,
+          "hordeCount": 6,
+          "miniBossCount": 4
         },
         {
           "number": 62,
           "name": "Dried Basin",
           "environment": "desert",
-          "difficulty": 11.03
+          "difficulty": 9.6386,
+          "hordeCount": 7,
+          "miniBossCount": 4
         },
         {
           "number": 63,
           "name": "Ember Trail",
           "environment": "forest",
-          "difficulty": 11.13
+          "difficulty": 9.7802,
+          "hordeCount": 7,
+          "miniBossCount": 4
         },
         {
           "number": 64,
           "name": "Wildfire",
           "environment": "desert",
-          "difficulty": 11.24
+          "difficulty": 9.9218,
+          "hordeCount": 7,
+          "miniBossCount": 4
         },
         {
           "number": 65,
           "name": "Cinder Oaks",
           "environment": "forest",
-          "difficulty": 11.34
+          "difficulty": 10.0634,
+          "hordeCount": 7,
+          "miniBossCount": 4
         },
         {
           "number": 66,
           "name": "Fern Ruins",
           "environment": "forest",
-          "difficulty": 11.45
+          "difficulty": 10.2051,
+          "hordeCount": 7,
+          "miniBossCount": 4
         },
         {
           "number": 67,
           "name": "Dust Devil",
           "environment": "desert",
-          "difficulty": 11.55
+          "difficulty": 10.3467,
+          "hordeCount": 7,
+          "miniBossCount": 4
         },
         {
           "number": 68,
           "name": "Copper Mine",
           "environment": "desert",
-          "difficulty": 11.66
+          "difficulty": 10.4883,
+          "hordeCount": 7,
+          "miniBossCount": 4
         },
         {
           "number": 69,
           "name": "Torch Pass",
           "environment": "desert",
-          "difficulty": 11.76
+          "difficulty": 10.6299,
+          "hordeCount": 7,
+          "miniBossCount": 4
         },
         {
           "number": 70,
           "name": "Scarlet Gate",
           "environment": "forest",
-          "difficulty": 11.87
+          "difficulty": 10.7715,
+          "hordeCount": 7,
+          "miniBossCount": 4
         }
       ]
     },
@@ -628,61 +769,81 @@
           "number": 71,
           "name": "Old Wall",
           "environment": "forest",
-          "difficulty": 11.97
+          "difficulty": 10.9131,
+          "hordeCount": 7,
+          "miniBossCount": 5
         },
         {
           "number": 72,
           "name": "Broken Arch",
           "environment": "desert",
-          "difficulty": 12.08
+          "difficulty": 11.0547,
+          "hordeCount": 7,
+          "miniBossCount": 5
         },
         {
           "number": 73,
           "name": "The Rampart",
           "environment": "ice",
-          "difficulty": 12.18
+          "difficulty": 11.1964,
+          "hordeCount": 7,
+          "miniBossCount": 5
         },
         {
           "number": 74,
           "name": "Pale Moat",
           "environment": "ice",
-          "difficulty": 12.29
+          "difficulty": 11.338,
+          "hordeCount": 7,
+          "miniBossCount": 5
         },
         {
           "number": 75,
           "name": "King’s Well",
           "environment": "desert",
-          "difficulty": 12.39
+          "difficulty": 11.4796,
+          "hordeCount": 7,
+          "miniBossCount": 5
         },
         {
           "number": 76,
           "name": "Silent Bell",
           "environment": "forest",
-          "difficulty": 12.5
+          "difficulty": 11.6212,
+          "hordeCount": 7,
+          "miniBossCount": 5
         },
         {
           "number": 77,
           "name": "Lost Garden",
           "environment": "forest",
-          "difficulty": 12.61
+          "difficulty": 11.7628,
+          "hordeCount": 7,
+          "miniBossCount": 5
         },
         {
           "number": 78,
           "name": "Inner Court",
           "environment": "forest",
-          "difficulty": 12.71
+          "difficulty": 11.9044,
+          "hordeCount": 7,
+          "miniBossCount": 5
         },
         {
           "number": 79,
           "name": "Royal Tomb",
           "environment": "desert",
-          "difficulty": 12.81
+          "difficulty": 12.0461,
+          "hordeCount": 7,
+          "miniBossCount": 5
         },
         {
           "number": 80,
           "name": "Stone Throne",
           "environment": "ice",
-          "difficulty": 12.92
+          "difficulty": 12.1877,
+          "hordeCount": 7,
+          "miniBossCount": 5
         }
       ]
     },
@@ -695,61 +856,81 @@
           "number": 81,
           "name": "Moonrise",
           "environment": "forest",
-          "difficulty": 13.02
+          "difficulty": 12.3293,
+          "hordeCount": 7,
+          "miniBossCount": 5
         },
         {
           "number": 82,
           "name": "Star Lake",
           "environment": "ice",
-          "difficulty": 13.13
+          "difficulty": 12.4709,
+          "hordeCount": 7,
+          "miniBossCount": 5
         },
         {
           "number": 83,
           "name": "Dark Woods",
           "environment": "forest",
-          "difficulty": 13.23
+          "difficulty": 12.6125,
+          "hordeCount": 7,
+          "miniBossCount": 5
         },
         {
           "number": 84,
           "name": "Dusk Pass",
           "environment": "ice",
-          "difficulty": 13.34
+          "difficulty": 12.7541,
+          "hordeCount": 8,
+          "miniBossCount": 5
         },
         {
           "number": 85,
           "name": "Burnt Sands",
           "environment": "desert",
-          "difficulty": 13.45
+          "difficulty": 12.8958,
+          "hordeCount": 8,
+          "miniBossCount": 5
         },
         {
           "number": 86,
           "name": "Dawn Trail",
           "environment": "desert",
-          "difficulty": 13.55
+          "difficulty": 13.0374,
+          "hordeCount": 8,
+          "miniBossCount": 5
         },
         {
           "number": 87,
           "name": "Owl Grove",
           "environment": "forest",
-          "difficulty": 13.65
+          "difficulty": 13.179,
+          "hordeCount": 8,
+          "miniBossCount": 5
         },
         {
           "number": 88,
           "name": "Wild Steps",
           "environment": "forest",
-          "difficulty": 13.76
+          "difficulty": 13.3206,
+          "hordeCount": 8,
+          "miniBossCount": 5
         },
         {
           "number": 89,
           "name": "Lunar Peak",
           "environment": "ice",
-          "difficulty": 13.86
+          "difficulty": 13.4622,
+          "hordeCount": 8,
+          "miniBossCount": 5
         },
         {
           "number": 90,
           "name": "Midnight",
           "environment": "ice",
-          "difficulty": 13.97
+          "difficulty": 13.6038,
+          "hordeCount": 8,
+          "miniBossCount": 5
         }
       ]
     },
@@ -762,61 +943,81 @@
           "number": 91,
           "name": "Empty Road",
           "environment": "desert",
-          "difficulty": 14.07
+          "difficulty": 13.7455,
+          "hordeCount": 8,
+          "miniBossCount": 6
         },
         {
           "number": 92,
           "name": "Last Oasis",
           "environment": "desert",
-          "difficulty": 14.18
+          "difficulty": 13.8871,
+          "hordeCount": 8,
+          "miniBossCount": 6
         },
         {
           "number": 93,
           "name": "Deep Chill",
           "environment": "ice",
-          "difficulty": 14.29
+          "difficulty": 14.0287,
+          "hordeCount": 8,
+          "miniBossCount": 6
         },
         {
           "number": 94,
           "name": "Greywood",
           "environment": "forest",
-          "difficulty": 14.39
+          "difficulty": 14.1703,
+          "hordeCount": 8,
+          "miniBossCount": 6
         },
         {
           "number": 95,
           "name": "Split Oak",
           "environment": "forest",
-          "difficulty": 14.49
+          "difficulty": 14.3119,
+          "hordeCount": 8,
+          "miniBossCount": 6
         },
         {
           "number": 96,
           "name": "Final Frost",
           "environment": "ice",
-          "difficulty": 14.6
+          "difficulty": 14.4535,
+          "hordeCount": 8,
+          "miniBossCount": 6
         },
         {
           "number": 97,
           "name": "The Caldera",
           "environment": "desert",
-          "difficulty": 14.7
+          "difficulty": 14.5952,
+          "hordeCount": 8,
+          "miniBossCount": 6
         },
         {
           "number": 98,
           "name": "No Return",
           "environment": "desert",
-          "difficulty": 14.81
+          "difficulty": 14.7368,
+          "hordeCount": 8,
+          "miniBossCount": 6
         },
         {
           "number": 99,
           "name": "Ghost Lake",
           "environment": "ice",
-          "difficulty": 14.91
+          "difficulty": 14.8784,
+          "hordeCount": 8,
+          "miniBossCount": 6
         },
         {
           "number": 100,
           "name": "Last Light",
           "environment": "forest",
-          "difficulty": 15.02
+          "difficulty": 15.02,
+          "hordeCount": 8,
+          "miniBossCount": 6
         }
       ]
     }
@@ -6736,7 +6937,7 @@
               "crit": 10,
               "rate": -6
             },
-            "source": "Complete First Light (chapters 1–10)"
+            "source": "Complete First Light (chapters 1–10) or Elite crate"
           },
           {
             "id": 5,
@@ -6817,7 +7018,7 @@
               "crit": 21,
               "rate": 15
             },
-            "source": "Complete Shattered Sky (chapters 51–60)"
+            "source": "Complete Shattered Sky (chapters 51–60) or Elite crate"
           },
           {
             "id": 12,
@@ -6877,7 +7078,7 @@
               "damage": 14,
               "gold": 2
             },
-            "source": "Complete First Light (chapters 1–10)"
+            "source": "Complete First Light (chapters 1–10) or Elite crate"
           },
           {
             "id": 17,
@@ -6939,7 +7140,7 @@
               "damage": -5,
               "hp": 6
             },
-            "source": "Complete Briar Vale (chapters 11–20)"
+            "source": "Complete Briar Vale (chapters 11–20) or Elite crate"
           },
           {
             "id": 22,
@@ -7000,7 +7201,7 @@
               "speed": 3,
               "magnet": 4
             },
-            "source": "Complete The Long Frost (chapters 21–30)"
+            "source": "Complete The Long Frost (chapters 21–30) or Elite crate"
           },
           {
             "id": 27,
@@ -7059,7 +7260,7 @@
               "damage": 14,
               "rate": 5
             },
-            "source": "Complete Saffron Reach (chapters 31–40)"
+            "source": "Complete Saffron Reach (chapters 31–40) or Elite crate"
           },
           {
             "id": 32,
@@ -7115,7 +7316,7 @@
               "damage": 36,
               "rate": -6
             },
-            "source": "Complete Whisper Wood (chapters 41–50)"
+            "source": "Complete Whisper Wood (chapters 41–50) or Elite crate"
           },
           {
             "id": 37,
@@ -7173,7 +7374,7 @@
               "damage": 15,
               "crit": 7
             },
-            "source": "Complete Shattered Sky (chapters 51–60)"
+            "source": "Complete Shattered Sky (chapters 51–60) or Elite crate"
           },
           {
             "id": 42,
@@ -7233,7 +7434,7 @@
               "damage": -5,
               "speed": 8
             },
-            "source": "Complete The Red March (chapters 61–70)"
+            "source": "Complete The Red March (chapters 61–70) or Elite crate"
           },
           {
             "id": 47,
@@ -7294,7 +7495,7 @@
               "speed": 3,
               "hp": 18
             },
-            "source": "Complete Lost Kingdom (chapters 71–80)"
+            "source": "Complete Lost Kingdom (chapters 71–80) or Elite crate"
           },
           {
             "id": 52,
@@ -7355,7 +7556,7 @@
               "damage": 15,
               "gold": 10
             },
-            "source": "Complete Starless Wilds (chapters 81–90)"
+            "source": "Complete Starless Wilds (chapters 81–90) or Elite crate"
           },
           {
             "id": 57,
@@ -7416,7 +7617,7 @@
               "rate": -6,
               "magnet": 11
             },
-            "source": "Complete Final Passage (chapters 91–100)"
+            "source": "Complete Final Passage (chapters 91–100) or Elite crate"
           },
           {
             "id": 62,
@@ -7488,7 +7689,7 @@
               "block": 8,
               "speed": -3
             },
-            "source": "Complete Briar Vale (chapters 11–20)"
+            "source": "Complete Briar Vale (chapters 11–20) or Elite crate"
           },
           {
             "id": 5,
@@ -7571,7 +7772,7 @@
               "crit": 7,
               "block": 4
             },
-            "source": "Complete The Red March (chapters 61–70)"
+            "source": "Complete The Red March (chapters 61–70) or Elite crate"
           },
           {
             "id": 12,
@@ -7631,7 +7832,7 @@
               "block": 7,
               "gold": 2
             },
-            "source": "Complete First Light (chapters 1–10)"
+            "source": "Complete First Light (chapters 1–10) or Elite crate"
           },
           {
             "id": 17,
@@ -7689,7 +7890,7 @@
               "block": 12,
               "hp": 20
             },
-            "source": "Complete Briar Vale (chapters 11–20)"
+            "source": "Complete Briar Vale (chapters 11–20) or Elite crate"
           },
           {
             "id": 22,
@@ -7749,7 +7950,7 @@
               "crit": 4,
               "magnet": 4
             },
-            "source": "Complete The Long Frost (chapters 21–30)"
+            "source": "Complete The Long Frost (chapters 21–30) or Elite crate"
           },
           {
             "id": 27,
@@ -7810,7 +8011,7 @@
               "heal": 4,
               "rate": 5
             },
-            "source": "Complete Saffron Reach (chapters 31–40)"
+            "source": "Complete Saffron Reach (chapters 31–40) or Elite crate"
           },
           {
             "id": 32,
@@ -7870,7 +8071,7 @@
               "speed": -3,
               "damage": 6
             },
-            "source": "Complete Whisper Wood (chapters 41–50)"
+            "source": "Complete Whisper Wood (chapters 41–50) or Elite crate"
           },
           {
             "id": 37,
@@ -7930,7 +8131,7 @@
               "block": 7,
               "crit": 7
             },
-            "source": "Complete Shattered Sky (chapters 51–60)"
+            "source": "Complete Shattered Sky (chapters 51–60) or Elite crate"
           },
           {
             "id": 42,
@@ -7990,7 +8191,7 @@
               "hp": 16,
               "speed": 8
             },
-            "source": "Complete The Red March (chapters 61–70)"
+            "source": "Complete The Red March (chapters 61–70) or Elite crate"
           },
           {
             "id": 47,
@@ -8047,7 +8248,7 @@
               "damage": 7,
               "crit": 4
             },
-            "source": "Complete Lost Kingdom (chapters 71–80)"
+            "source": "Complete Lost Kingdom (chapters 71–80) or Elite crate"
           },
           {
             "id": 52,
@@ -8107,7 +8308,7 @@
               "heal": 4,
               "gold": 10
             },
-            "source": "Complete Starless Wilds (chapters 81–90)"
+            "source": "Complete Starless Wilds (chapters 81–90) or Elite crate"
           },
           {
             "id": 57,
@@ -8168,7 +8369,7 @@
               "speed": -3,
               "magnet": 11
             },
-            "source": "Complete Final Passage (chapters 91–100)"
+            "source": "Complete Final Passage (chapters 91–100) or Elite crate"
           },
           {
             "id": 62,
@@ -8239,7 +8440,7 @@
               "speed": 12,
               "rate": 6
             },
-            "source": "Complete The Long Frost (chapters 21–30)"
+            "source": "Complete The Long Frost (chapters 21–30) or Elite crate"
           },
           {
             "id": 5,
@@ -8319,7 +8520,7 @@
               "speed": 12,
               "crit": 9
             },
-            "source": "Complete Lost Kingdom (chapters 71–80)"
+            "source": "Complete Lost Kingdom (chapters 71–80) or Elite crate"
           },
           {
             "id": 12,
@@ -8379,7 +8580,7 @@
               "rate": 7,
               "gold": 2
             },
-            "source": "Complete First Light (chapters 1–10)"
+            "source": "Complete First Light (chapters 1–10) or Elite crate"
           },
           {
             "id": 17,
@@ -8439,7 +8640,7 @@
               "block": 5,
               "hp": 6
             },
-            "source": "Complete Briar Vale (chapters 11–20)"
+            "source": "Complete Briar Vale (chapters 11–20) or Elite crate"
           },
           {
             "id": 22,
@@ -8499,7 +8700,7 @@
               "heal": 3,
               "magnet": 4
             },
-            "source": "Complete The Long Frost (chapters 21–30)"
+            "source": "Complete The Long Frost (chapters 21–30) or Elite crate"
           },
           {
             "id": 27,
@@ -8560,7 +8761,7 @@
               "magnet": 18,
               "rate": 5
             },
-            "source": "Complete Saffron Reach (chapters 31–40)"
+            "source": "Complete Saffron Reach (chapters 31–40) or Elite crate"
           },
           {
             "id": 32,
@@ -8620,7 +8821,7 @@
               "hp": -5,
               "damage": 6
             },
-            "source": "Complete Whisper Wood (chapters 41–50)"
+            "source": "Complete Whisper Wood (chapters 41–50) or Elite crate"
           },
           {
             "id": 37,
@@ -8680,7 +8881,7 @@
               "rate": 7,
               "crit": 7
             },
-            "source": "Complete Shattered Sky (chapters 51–60)"
+            "source": "Complete Shattered Sky (chapters 51–60) or Elite crate"
           },
           {
             "id": 42,
@@ -8738,7 +8939,7 @@
               "speed": 21,
               "block": 5
             },
-            "source": "Complete The Red March (chapters 61–70)"
+            "source": "Complete The Red March (chapters 61–70) or Elite crate"
           },
           {
             "id": 47,
@@ -8797,7 +8998,7 @@
               "hp": 34,
               "heal": 3
             },
-            "source": "Complete Lost Kingdom (chapters 71–80)"
+            "source": "Complete Lost Kingdom (chapters 71–80) or Elite crate"
           },
           {
             "id": 52,
@@ -8857,7 +9058,7 @@
               "magnet": 19,
               "gold": 10
             },
-            "source": "Complete Starless Wilds (chapters 81–90)"
+            "source": "Complete Starless Wilds (chapters 81–90) or Elite crate"
           },
           {
             "id": 57,
@@ -8917,7 +9118,7 @@
               "hp": -5,
               "magnet": 11
             },
-            "source": "Complete Final Passage (chapters 91–100)"
+            "source": "Complete Final Passage (chapters 91–100) or Elite crate"
           },
           {
             "id": 62,
@@ -8988,7 +9189,7 @@
               "rate": 19,
               "crit": 6
             },
-            "source": "Complete Saffron Reach (chapters 31–40)"
+            "source": "Complete Saffron Reach (chapters 31–40) or Elite crate"
           },
           {
             "id": 5,
@@ -9067,7 +9268,7 @@
               "crit": 12,
               "rate": 15
             },
-            "source": "Complete Starless Wilds (chapters 81–90)"
+            "source": "Complete Starless Wilds (chapters 81–90) or Elite crate"
           },
           {
             "id": 12,
@@ -9128,7 +9329,7 @@
               "speed": 2,
               "gold": 2
             },
-            "source": "Complete First Light (chapters 1–10)"
+            "source": "Complete First Light (chapters 1–10) or Elite crate"
           },
           {
             "id": 17,
@@ -9189,7 +9390,7 @@
               "rate": 7,
               "hp": 6
             },
-            "source": "Complete Briar Vale (chapters 11–20)"
+            "source": "Complete Briar Vale (chapters 11–20) or Elite crate"
           },
           {
             "id": 22,
@@ -9250,7 +9451,7 @@
               "heal": 3,
               "magnet": 4
             },
-            "source": "Complete The Long Frost (chapters 21–30)"
+            "source": "Complete The Long Frost (chapters 21–30) or Elite crate"
           },
           {
             "id": 27,
@@ -9306,7 +9507,7 @@
               "damage": 15,
               "rate": 9
             },
-            "source": "Complete Saffron Reach (chapters 31–40)"
+            "source": "Complete Saffron Reach (chapters 31–40) or Elite crate"
           },
           {
             "id": 32,
@@ -9365,7 +9566,7 @@
               "rate": 30,
               "damage": 0
             },
-            "source": "Complete Whisper Wood (chapters 41–50)"
+            "source": "Complete Whisper Wood (chapters 41–50) or Elite crate"
           },
           {
             "id": 37,
@@ -9424,7 +9625,7 @@
               "crit": 12,
               "speed": 2
             },
-            "source": "Complete Shattered Sky (chapters 51–60)"
+            "source": "Complete Shattered Sky (chapters 51–60) or Elite crate"
           },
           {
             "id": 42,
@@ -9484,7 +9685,7 @@
               "rate": 7,
               "speed": 8
             },
-            "source": "Complete The Red March (chapters 61–70)"
+            "source": "Complete The Red March (chapters 61–70) or Elite crate"
           },
           {
             "id": 47,
@@ -9545,7 +9746,7 @@
               "heal": 3,
               "hp": 18
             },
-            "source": "Complete Lost Kingdom (chapters 71–80)"
+            "source": "Complete Lost Kingdom (chapters 71–80) or Elite crate"
           },
           {
             "id": 52,
@@ -9605,7 +9806,7 @@
               "rate": 4,
               "gold": 10
             },
-            "source": "Complete Starless Wilds (chapters 81–90)"
+            "source": "Complete Starless Wilds (chapters 81–90) or Elite crate"
           },
           {
             "id": 57,
@@ -9667,7 +9868,7 @@
               "damage": -6,
               "magnet": 11
             },
-            "source": "Complete Final Passage (chapters 91–100)"
+            "source": "Complete Final Passage (chapters 91–100) or Elite crate"
           },
           {
             "id": 62,
@@ -9738,7 +9939,7 @@
               "gold": 26,
               "magnet": 34
             },
-            "source": "Complete Whisper Wood (chapters 41–50)"
+            "source": "Complete Whisper Wood (chapters 41–50) or Elite crate"
           },
           {
             "id": 5,
@@ -9818,7 +10019,7 @@
               "magnet": 30,
               "gold": 14
             },
-            "source": "Complete Final Passage (chapters 91–100)"
+            "source": "Complete Final Passage (chapters 91–100) or Elite crate"
           },
           {
             "id": 12,
@@ -9875,7 +10076,7 @@
               "gold": 16,
               "hp": 18
             },
-            "source": "Complete First Light (chapters 1–10)"
+            "source": "Complete First Light (chapters 1–10) or Elite crate"
           },
           {
             "id": 17,
@@ -9934,7 +10135,7 @@
               "crit": 5,
               "hp": 6
             },
-            "source": "Complete Briar Vale (chapters 11–20)"
+            "source": "Complete Briar Vale (chapters 11–20) or Elite crate"
           },
           {
             "id": 22,
@@ -9992,7 +10193,7 @@
               "damage": 12,
               "magnet": 21
             },
-            "source": "Complete The Long Frost (chapters 21–30)"
+            "source": "Complete The Long Frost (chapters 21–30) or Elite crate"
           },
           {
             "id": 27,
@@ -10051,7 +10252,7 @@
               "heal": 3,
               "rate": 5
             },
-            "source": "Complete Saffron Reach (chapters 31–40)"
+            "source": "Complete Saffron Reach (chapters 31–40) or Elite crate"
           },
           {
             "id": 32,
@@ -10110,7 +10311,7 @@
               "magnet": 5,
               "damage": 6
             },
-            "source": "Complete Whisper Wood (chapters 41–50)"
+            "source": "Complete Whisper Wood (chapters 41–50) or Elite crate"
           },
           {
             "id": 37,
@@ -10169,7 +10370,7 @@
               "hp": 19,
               "crit": 7
             },
-            "source": "Complete Shattered Sky (chapters 51–60)"
+            "source": "Complete Shattered Sky (chapters 51–60) or Elite crate"
           },
           {
             "id": 42,
@@ -10229,7 +10430,7 @@
               "crit": 5,
               "speed": 8
             },
-            "source": "Complete The Red March (chapters 61–70)"
+            "source": "Complete The Red March (chapters 61–70) or Elite crate"
           },
           {
             "id": 47,
@@ -10288,7 +10489,7 @@
               "magnet": 19,
               "hp": 18
             },
-            "source": "Complete Lost Kingdom (chapters 71–80)"
+            "source": "Complete Lost Kingdom (chapters 71–80) or Elite crate"
           },
           {
             "id": 52,
@@ -10346,7 +10547,7 @@
               "heal": 3,
               "gold": 10
             },
-            "source": "Complete Starless Wilds (chapters 81–90)"
+            "source": "Complete Starless Wilds (chapters 81–90) or Elite crate"
           },
           {
             "id": 57,
@@ -10402,7 +10603,7 @@
               "gold": 34,
               "magnet": 16
             },
-            "source": "Complete Final Passage (chapters 91–100)"
+            "source": "Complete Final Passage (chapters 91–100) or Elite crate"
           },
           {
             "id": 62,
@@ -10443,11 +10644,11 @@
         "costDiamonds": 480,
         "rarities": [
           {
-            "rarity": "Uncommon",
+            "rarity": "Rare",
             "oddsPercent": 55
           },
           {
-            "rarity": "Rare",
+            "rarity": "Epic",
             "oddsPercent": 40
           },
           {
@@ -10460,7 +10661,7 @@
       }
     ],
     "epicUnlocks": {
-      "rule": "Clear all ten chapters in a route, including its final boss, to earn that route's Epic gear.",
+      "rule": "Clear all ten chapters in a route to earn its full Epic set. Elite crates can award individual Epic items without advancing the campaign.",
       "routes": [
         {
           "index": 0,
@@ -10792,5 +10993,95 @@
     "/workspace/tidefall/art-toon/cartoon/sheet-survivor-toon.webp",
     "/workspace/tidefall/art-toon/cartoon/sheet-walker-toon-2x.webp",
     "/workspace/tidefall/art-toon/cartoon/sheet-walker-toon.webp"
+  ],
+  "miniBosses": [
+    {
+      "index": 0,
+      "id": 0,
+      "name": "Rusthorn",
+      "motif": "horns",
+      "primaryColor": "#b53a36",
+      "accentColor": "#ffc452",
+      "attack": "rush",
+      "warning": "Sidestep the charge",
+      "tacticTip": "Locks onto a straight lane, then charges. Step aside and fire while he recovers."
+    },
+    {
+      "index": 1,
+      "id": 1,
+      "name": "Bellgrave",
+      "motif": "helm",
+      "primaryColor": "#6944b7",
+      "accentColor": "#fadc73",
+      "attack": "bell",
+      "warning": "Leave the ring",
+      "tacticTip": "Rings a bell that shatters a band of ground. Cut inside the ring or run beyond it."
+    },
+    {
+      "index": 2,
+      "id": 2,
+      "name": "Blightcap",
+      "motif": "mushroom",
+      "primaryColor": "#487745",
+      "accentColor": "#d9ff59",
+      "attack": "pods",
+      "warning": "Dodge the spores",
+      "tacticTip": "Drops a cluster of bursting spores around your feet. Slip between the circles."
+    },
+    {
+      "index": 3,
+      "id": 3,
+      "name": "Deadeye",
+      "motif": "hat",
+      "primaryColor": "#91412d",
+      "accentColor": "#ffb056",
+      "attack": "fan",
+      "warning": "Slip between shots",
+      "tacticTip": "Fires a spread of hot rounds. Back away to widen the gaps, then weave through."
+    },
+    {
+      "index": 4,
+      "id": 4,
+      "name": "Cinderwing",
+      "motif": "wings",
+      "primaryColor": "#ad287e",
+      "accentColor": "#ff8660",
+      "attack": "nova",
+      "warning": "Find the wide gap",
+      "tacticTip": "Launches a wheel of embers with one wide gap. Follow the break in the spokes."
+    },
+    {
+      "index": 5,
+      "id": 5,
+      "name": "Rootcaller",
+      "motif": "antler",
+      "primaryColor": "#207963",
+      "accentColor": "#83ffc2",
+      "attack": "raise",
+      "warning": "Runners rising",
+      "tacticTip": "Raises runners from marked graves on the ground. Leave the circle before they rise."
+    },
+    {
+      "index": 6,
+      "id": 6,
+      "name": "Switchback",
+      "motif": "robot",
+      "primaryColor": "#2a64a6",
+      "accentColor": "#7bf6ff",
+      "attack": "cross",
+      "warning": "Clear both beams",
+      "tacticTip": "Crosses two beams on your last position. Each volley turns the cross by 45 degrees."
+    },
+    {
+      "index": 7,
+      "id": 7,
+      "name": "Shardweaver",
+      "motif": "crystal",
+      "primaryColor": "#4858b6",
+      "accentColor": "#aaefff",
+      "attack": "ice",
+      "warning": "Keep moving",
+      "tacticTip": "Leaves a trail of ice mines beneath your steps. Keep moving and avoid doubling back."
+    }
   ]
 }

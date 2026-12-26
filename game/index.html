@@ -870,6 +870,16 @@ html,body{overflow:clip}
 button.route-loot{display:block;width:100%;text-align:center}.route-loot small{display:block;margin-top:2px}.route-loot:active{transform:scale(.98)}
 
 </style>
+<style>
+.guidechoice.fieldguide{gap:5px}
+.guidechoice.fieldguide button{font-size:clamp(14px,4cqw,20px);min-width:0;padding-inline:1px}
+#bossbar.mini{width:59%;max-width:300px;margin-top:clamp(7px,calc(8.6cqw - 30px),16px);font:700 clamp(16px,4.6cqw,20px)/1.15 Head;color:#fff4d4}
+#bossbar.mini>div{margin:2px 0;height:10px;overflow:hidden}
+#bossbar.mini #boss-fill{background:linear-gradient(#fff19c,#ff963e 62%,#e45d33)}
+#bossbar.mini #warning:not(:empty){display:inline-block;color:#fff5cb;background:#592339ed;border:2px solid #28192b;border-radius:10px;padding:1px 10px 3px;font-size:clamp(14px,4cqw,18px)}
+#hud:has(#bossbar.mini) #toast{top:26%;font-size:clamp(17px,5.5cqw,24px)}
+@container(max-height:570px){#bossbar.mini{margin-top:0}#hud:has(#bossbar.mini) #toast{top:72%}}
+</style>
 </head>
 <body>
 <div id="app" class="lobby">
@@ -1205,7 +1215,7 @@ button.route-loot{display:block;width:100%;text-align:center}.route-loot small{d
       still:o.still==null?root.matchMedia('(prefers-reduced-motion: reduce)').matches:!!o.still,quiet:!!o.quiet,
       branches:vec(o.branches,36,255),wins:vec(o.wins,3,1),claims:Array.isArray(o.claims)?o.claims.filter(Number.isInteger):[],
       gearVersion:o.gearVersion===1?1:0,legacy:vec(o.legacy,65,1),vault:vec(o.vault,250,1),
-      worn:vec(o.worn,5,62),crated:vec(o.crated,5,8191),forge:vec(o.forge,315,6),slain:vec(o.slain,16,99999),records:vec(o.records,100,480),boxes:vec(o.boxes,100,7),boost:[0,1,2].includes(o.boost)?o.boost:-1};
+      worn:vec(o.worn,5,62),crated:vec(o.crated,5,8191),forge:vec(o.forge,315,6),hunts:vec(o.hunts,8,99999),slain:vec(o.slain,16,99999),records:vec(o.records,100,480),boxes:vec(o.boxes,100,7),boost:[0,1,2].includes(o.boost)?o.boost:-1};
   }
 
   var RANK_REWARDS = {
@@ -5235,7 +5245,7 @@ button.route-loot{display:block;width:100%;text-align:center}.route-loot small{d
   const STAGES=routes.flatMap(([title,themes,names,hue],r)=>names.split('|').map((name,j)=>{
     const i=r*10+j, theme=Number(themes[j]);
     return {name,route:r,title,theme,hue,env:['forest','forest','ice','ice','desert','desert'][theme],
-      diff:1+Math.min(i,5)*.83+Math.max(0,i-5)*.105};
+      diff:1+14.02*i/99};
   }));
   let regionPage=0, themeIndex=0;
   function chaptersHTML(d,e,idx){
@@ -5247,31 +5257,53 @@ button.route-loot{display:block;width:100%;text-align:center}.route-loot small{d
       if(s.route!==k)return;
       const locked=d.unlocked<=i;
       const mark=d.clears[i]?'Cleared':e.records[i]>=480?'Boss reached':e.records[i]?'Best '+fmt(e.records[i]):'Survive 8:00';
-      h+=btn('select:'+i,'<span class="number">'+(i+1)+'</span><span class="grow"><strong>'+s.name+'</strong><small>'+(locked?'Clear '+STAGES[i-1].name:ENV_NAME[s.env]+' · '+mark)+'</small></span>'+icon(locked?'lock':i===idx?'check':'next'),'region '+s.env+(i===idx?' selected':''),locked);
+      h+=btn('select:'+i,'<span class="number">'+(i+1)+'</span><span class="grow"><strong>'+s.name+'</strong><small>'+(locked?'Clear '+STAGES[i-1].name:ENV_NAME[s.env]+' · '+miniCount(i)+(miniCount(i)===1?' mini-boss':' mini-bosses')+(mark==='Survive 8:00'?'':' · '+mark))+'</small></span>'+icon(locked?'lock':i===idx?'check':'next'),'region '+s.env+(i===idx?' selected':''),locked);
     });
     return h;
   }
+  // The first three champions replace existing elites before adding encounters.
+  const miniCount=i=>1+Math.round(5*i/99);
   function chapterEvents(i){
-    const table=campaignPace.map(e=>({...e}));
-    if(i>5){
-      const style=i%5;
-      const t=[86,158,207,265,302][style];
-      if(style===1||style===4)table.push({t:t-3,kind:'warn',text:'Elite approaching'},{t,kind:'elite'});
-      else table.push({t:t-3,kind:'warn',text:'Ambush incoming'},{t,kind:'horde',n:10+Math.floor(i/14)});
-      if(i>34)table.push({t:390,kind:'elite'});
-      if(i>64)table.push({t:72,kind:'elite'});
+    const table=[],heat=i/99;
+    function event(t,kind,text,data={}){
+      table.push({t:t-3,kind:'warn',text},{t,kind,...data});
     }
+    for(const [t,n] of [[120,12],[240,16],[360,18],[450,22]])
+      event(t,'horde',t===450?'Final horde':'Horde incoming',{n});
+    // Each additional ambush starts small and grows into a full ring.
+    for(const [t,start] of [[209,16],[66,38],[300,61],[388,83]]){
+      if(i<start)continue;
+      event(t,'horde','Ambush incoming',{n:4+Math.round((i-start)*6/(99-start)),extra:Math.round((i-start)*.36)});
+    }
+    const pool=miniKinds.map((_,j)=>j);
+    const slots=[180,330,420,94,270,150];
+    for(let j=0;j<Math.max(3,miniCount(i));j++){
+      const t=slots[j]-Math.round(heat*(j===0?6:3));
+      if(j>=miniCount(i)){event(t,'elite','Elite approaching');continue}
+      const id=pool.splice(Math.floor(Math.random()*pool.length),1)[0];
+      event(t,'mini',miniKinds[id].name+' incoming',{id});
+    }
+    table.push({t:475,kind:'warn',text:'Boss rising in 5s'});
     return table.sort((a,b)=>a.t-b.t);
   }
+
   let bookTab=0;
   function bestiary(){
     const log=getExtra().slain,won=log.filter(Boolean).length;
-    const tabs='<div class="guidechoice">'+btn('journal:0','Bosses · 16',bookTab?'plain':'action blue')+btn('journal:1','Specials · 6',bookTab?'action blue':'plain')+'</div>';
+    const tabs='<div class="guidechoice fieldguide">'+['Bosses · 16','Specials · 6','Minis · 8'].map((v,i)=>btn('journal:'+i,v,i===bookTab?'action blue':'plain')).join('')+'</div>';
+    if(bookTab===2){
+      const counts=getExtra().hunts,total=counts.filter(Boolean).length;
+      return tabs+'<p>Defeated '+total+' of 8 mini-bosses · Each drops a chest. No repeats in a run.</p>'+meter(total,8)+miniKinds.map((b,i)=>
+        '<div class="codex-line" style="--tone:'+b.light+'"><canvas data-mini="'+i+'" width="164" height="172"></canvas><div class="grow"><strong>'+b.name+'</strong><small>'+b.tip+'</small></div>'+(counts[i]?'<span>'+icon('check')+' ×'+counts[i]+'</span>':'')+'</div>').join('');
+    }
     if(bookTab)return tabs+Object.entries(strains).map(([id,r])=>'<div class="codex-line mutant" style="--tone:'+r.color+'"><canvas data-mutant="'+id+'" width="164" height="178"></canvas><div class="grow"><strong>'+r.name+'</strong><small>'+r.tip+'</small></div></div>').join('');
     return tabs+'<p>Defeated '+won+' of '+lords.length+' bosses · Each has the same chance to appear.</p>'+meter(won,lords.length)+lords.map((b,i)=>
       '<div class="codex-line" style="--tone:'+b.light+'"><canvas width="164" height="172" data-portrait="'+i+'"></canvas><div class="grow"><strong>'+b.name+'</strong><small>'+b.tip+'</small></div><span>'+(log[i]?icon('check')+' ×'+log[i]:'')+'</span></div>').join('');
   }
   function paintBook(){
+    for(const c of must('inside').querySelectorAll('[data-mini]')){
+      drawLord(c.getContext('2d'),82,153,miniKinds[Number(c.dataset.mini)],.3,0,0,false,false);
+    }
     for(const c of must('inside').querySelectorAll('[data-mutant]')){
       const trait=c.dataset.mutant,kind=strains[trait].base,g=c.getContext('2d');
       g.scale(2.09,2.09);
@@ -5332,24 +5364,7 @@ button.route-loot{display:block;width:100%;text-align:center}.route-loot small{d
   var stageIndex = 0, stageT = 0, spawnT = 1, bossUp = false, lastPlayed = 0;
   var eventI = 0, spawnN = 0, god = false;
   var chest = { alive: false, x: 0, y: 0, life: 0 };
-  var PACE = [
-    { t: 117, kind: 'warn', text: 'Horde incoming' },
-    { t: 120, kind: 'horde', n: 12 },
-    { t: 177, kind: 'warn', text: 'Elite approaching' },
-    { t: 180, kind: 'elite' },
-    { t: 237, kind: 'warn', text: 'Horde incoming' },
-    { t: 240, kind: 'horde', n: 16 },
-    { t: 327, kind: 'warn', text: 'Elite approaching' },
-    { t: 330, kind: 'elite' },
-    { t: 357, kind: 'warn', text: 'Horde incoming' },
-    { t: 360, kind: 'horde', n: 18 },
-    { t: 417, kind: 'warn', text: 'Elite approaching' },
-    { t: 420, kind: 'elite' },
-    { t: 447, kind: 'warn', text: 'Final horde' },
-    { t: 450, kind: 'horde', n: 22 },
-    { t: 475, kind: 'warn', text: 'Boss rising in 5s' }
-  ];
-  const campaignPace=PACE;
+  var PACE = [];
   var summary = null, offers = null, resetArm = 0, reduceMotion = false, crashed = false;
   var previewFacing = 0, previewPhase = 0, ambientT = 0, nums;
 
@@ -6381,8 +6396,12 @@ button.route-loot{display:block;width:100%;text-align:center}.route-loot small{d
     }
   }
 
+  function enemyDifficulty(){
+    // Preserve the original three standalone trials.
+    return trial<0?STAGES[stageIndex].diff:1+stageIndex*.83;
+  }
   function stageMul() {
-    return 1 + (STAGES[stageIndex].diff - 1) * 0.14;
+    return 1 + (enemyDifficulty() - 1) * 0.14;
   }
 
   function pressure() {
@@ -6395,17 +6414,19 @@ button.route-loot{display:block;width:100%;text-align:center}.route-loot small{d
     return .85+.15*f*f*(3-2*f);
   }
   function spawnInterval() {
-    // Halve the original interval, keeping its 60 Hz cadence and carrying fractional ticks.
-    const old=Math.max(.34,(trial<0?1.37:1.02)*Math.exp(-1.36*pressure())/(stageMul()*openingPace()));
-    return Math.ceil(old/FIXED)*FIXED*.5;
+    const p=pressure();
+    if(trial>=0){
+      const old=Math.max(.34,1.02*Math.exp(-1.36*p)/stageMul());
+      return Math.ceil(old/FIXED)*FIXED*.5;
+    }
+    // Interpolate enemies per second, carrying fractional ticks in spawnT.
+    const first=2/1.37*Math.exp(1.36*p),last=4.2+6.3*p;
+    return 1/((first+(last-first)*stageIndex/99)*openingPace());
   }
-
   function spawnCap() {
-    var p = pressure();
-    var diff = STAGES[stageIndex].diff;
-    var cap = 6 + Math.floor(Math.pow(p, 1.32) * (40 + diff * 5));
-    if (boss && boss.alive && boss.dying <= 0) cap = Math.min(cap, 42);
-    return 2*Math.min(94,cap);
+    const p=Math.pow(pressure(),1.32),heat=stageIndex/99;
+    if(trial>=0)return 2*Math.min(94,6+Math.floor(p*(40+enemyDifficulty()*5)));
+    return Math.min(ZMAX-4,Math.floor(12+heat*24+(90+heat*62)*p));
   }
 
   function typeStats(type, diff, press) {
@@ -6437,12 +6458,12 @@ button.route-loot{display:block;width:100%;text-align:center}.route-loot small{d
     var z = alloc(zombies);
     var st, diff;
     if (!z) return null;
-    diff = STAGES[stageIndex].diff;
+    diff = enemyDifficulty();
     st = typeStats(type, diff, pressure());
     z.alive = true;z.serial=(z.serial||0)+1;z.cold=0;z.chill=1;
     z.dying = 0;
     z.type = type;
-    z.boss = !!isBoss;z.peak=false;
+    z.boss = !!isBoss;z.peak=false;z.mini=null;
     z.elite = false;
     z.x = x; z.y = y; z.px = x; z.py = y;
     z.r = st.r;
@@ -6482,8 +6503,8 @@ button.route-loot{display:block;width:100%;text-align:center}.route-loot small{d
   const roster=Object.keys(strains),foul=[],rallyBuf=[];
   function chooseStrain(t,ring=false){
     if(trial>=0)return '';
-    const clock=t+Math.min(60,stageIndex*3);
-    if(clock<25||(!ring&&Math.random()>.15+clock*.00033))return '';
+    const clock=t+stageIndex*.92;
+    if(clock<25||(!ring&&Math.random()>.15+t*.00033+stageIndex*.0015))return '';
     let n=1;
     while(n<roster.length&&strains[roster[n]].time<=clock)n++;
     const j=Math.floor(Math.random()*n);
@@ -6650,7 +6671,7 @@ button.route-loot{display:block;width:100%;text-align:center}.route-loot small{d
   }
 
   function rollType(t) {
-    var diff = STAGES[stageIndex].diff;
+    var diff = enemyDifficulty();
     var r, brute, bloater, runner;
     if (t < Math.max(20,60-stageIndex*.5)) return 'walker';
     r = Math.random();
@@ -6735,7 +6756,7 @@ button.route-loot{display:block;width:100%;text-align:center}.route-loot small{d
     }
     z.hp -= amount;
     z.flash = 0.07;
-    if (kx) { z.kx += kx; z.ky += ky; }
+    if (kx) { const push=z.mini?.15:1;z.kx += kx*push; z.ky += ky*push; }
     var px = hx == null ? z.x : hx;
     var py = hy == null ? z.y - GraveSprites.height(z.type) * 0.45 : hy;
     var shown = Math.max(1, Math.round(amount));
@@ -6773,6 +6794,12 @@ button.route-loot{display:block;width:100%;text-align:center}.route-loot small{d
     z.dying = 0.01;
     z.hp = 0;
     run.kills += 1;GraveSkills.killBonus(player,run.kills);
+    if(z.mini){
+      const log=getExtra().hunts;
+      log[z.mini.id]=Math.min(99999,log[z.mini.id]+1);
+      run.minis=(run.minis||0)+1;
+      retireMini(z);
+    }
     if(z.peak){endBoss(z);return}
     var tier = z.boss ? 'boss' : (z.elite ? 'elite' : (z.type || 'walker'));
     dropGem(z.x, z.y, z.xp, tier);
@@ -6806,7 +6833,7 @@ button.route-loot{display:block;width:100%;text-align:center}.route-loot small{d
     } else {
       SFX.play('squelch');
     }
-    if (z.elite) dropChest(z.x, z.y);
+    if (z.elite) dropChest(z.x,z.y,z.mini?.def.name);
     if (z.boss) {
       run.boss = true;
       boss = null;
@@ -6818,22 +6845,25 @@ button.route-loot{display:block;width:100%;text-align:center}.route-loot small{d
     }
   }
 
-  function dropChest(x, y) {
+  function dropChest(x,y,slain) {
     chest.alive = true;
     chest.x = x;
     chest.y = y;
     chest.life = 16;
-    announce('Chest');
+    announce(slain?slain+' down · Chest!':'Chest');
   }
 
-  function spawnRing(count) {
+  function spawnRing(count,bonus) {
     var i, a, x, y, kind, t;
     var radius = Math.max(viewW, viewH) * 0.46;
-    var extra = Math.round((STAGES[stageIndex].diff - 1) * 1.5);
-    var n = (count + extra)*2;
+    const extra=bonus??(trial<0?Math.round(stageIndex*.45):2*Math.round((enemyDifficulty()-1)*1.5));
+    let free=0;
+    for(const z of zombies)if(!z.alive)free++;
+    const n=Math.min(count*2+extra,free-4);
+    const stride=trial<0?4-stageIndex/49.5:4;
+    const offset=Math.random()*TAU;
     for (i = 0; i < n; i++) {
-      if (aliveCount() >= ZMAX - 1) return;
-      a = (i / n) * 6.283185;
+      a = offset + (i / n) * 6.283185;
       const ringRadius=radius+(i%2?35:0);
       x = player.x + Math.cos(a) * ringRadius;
       y = player.y + Math.sin(a) * ringRadius;
@@ -6842,8 +6872,281 @@ button.route-loot{display:block;width:100%;text-align:center}.route-loot small{d
       else if (t >= 150 && i % 4 === 0) kind = 'bloater';
       else if (t >= 60 && i % 2 === 0) kind = 'runner';
       else kind = 'walker';
-      spawnZombie(kind, x, y, false, i%4===1?chooseStrain(t,true):"");
+      spawnZombie(kind, x, y, false, Math.floor((i+1)/stride)>Math.floor(i/stride)?chooseStrain(t,true):"");
     }
+  }
+
+  // Mini-bosses use the ordinary enemy pool and damage system. Only one can
+  // wind up a special at once, even if a player keeps several alive.
+  const miniKinds=[
+    {name:'Rusthorn',look:'horns',coat:'#b53a36',light:'#ffc452',move:'rush',cue:'Sidestep the charge',tip:'Locks onto a straight lane, then charges. Step aside and fire while he recovers.'},
+    {name:'Bellgrave',look:'helm',coat:'#6944b7',light:'#fadc73',move:'bell',cue:'Leave the ring',tip:'Rings a bell that shatters a band of ground. Cut inside the ring or run beyond it.'},
+    {name:'Blightcap',look:'mushroom',coat:'#487745',light:'#d9ff59',move:'pods',cue:'Dodge the spores',tip:'Drops a cluster of bursting spores around your feet. Slip between the circles.'},
+    {name:'Deadeye',look:'hat',coat:'#91412d',light:'#ffb056',move:'fan',cue:'Slip between shots',tip:'Fires a spread of hot rounds. Back away to widen the gaps, then weave through.'},
+    {name:'Cinderwing',look:'wings',coat:'#ad287e',light:'#ff8660',move:'nova',cue:'Find the wide gap',tip:'Launches a wheel of embers with one wide gap. Follow the break in the spokes.'},
+    {name:'Rootcaller',look:'antler',coat:'#207963',light:'#83ffc2',move:'raise',cue:'Runners rising',tip:'Raises runners from marked graves on the ground. Leave the circle before they rise.'},
+    {name:'Switchback',look:'robot',coat:'#2a64a6',light:'#7bf6ff',move:'cross',cue:'Clear both beams',tip:'Crosses two beams on your last position. Each volley turns the cross by 45 degrees.'},
+    {name:'Shardweaver',look:'crystal',coat:'#4858b6',light:'#aaefff',move:'ice',cue:'Keep moving',tip:'Leaves a trail of ice mines beneath your steps. Keep moving and avoid doubling back.'}
+  ];
+  const minis=[],miniShots=[];
+  let miniRest=0;
+  function resetMinis(){minis.length=miniShots.length=0;miniRest=0}
+  function retireMini(z){
+    const j=minis.indexOf(z);
+    if(j>=0)minis.splice(j,1);
+    for(let k=miniShots.length-1;k>=0;k--)if(miniShots[k].owner===z)miniShots.splice(k,1);
+    z.mini.cast=null;
+  }
+  function miniSpot(){
+    const sign=Math.random()<.5?1:-1;
+    for(let j=0;j<16;j++){
+      const x=player.x+Math.sin(j*2.4)*Math.min(115,viewW*.35);
+      const y=player.y+sign*(j%2?-1:1)*(174+j*5);
+      if(!circleHits(x,y,25))return {x,y};
+    }
+    return findClear(player.x,player.y+225,25);
+  }
+  function spawnMini(id){
+    const spot=miniSpot(),heat=stageIndex/99;
+    // Reserve the scheduled encounter even at maximum crowd density.
+    if(!zombies.some(z=>!z.alive)){
+      const free=zombies.find(z=>z.dying)||zombies.find(z=>!z.elite&&!z.boss&&!visible(z.x,z.y,35));
+      if(!free)return;
+      free.alive=false;
+    }
+    const z=spawnZombie('brute',spot.x,spot.y,false);
+    if(!z)return;
+    z.mini={id,def:miniKinds[id],cast:null,cool:1.05,rest:0,turn:0};
+    z.hp=z.maxHp=Math.round((420+stageT*1.55)*(1+heat*3.1));
+    z.elite=true;z.r=22;z.speed=z._spd=61+heat*30;z.xp=ORBS.elite.xp;
+    minis.push(z);
+    burst(z.x,z.y,z.mini.def.light,12,100);
+    announce(z.mini.def.name+' · Mini-boss');
+    return z;
+  }
+  function miniTarget(){
+    return minis.find(z=>z.mini.cast)||minis[0];
+  }
+  function prepareMini(z,heat){
+    const m=z.mini,kind=m.def.move,a=Math.atan2(player.y-z.y,player.x-z.x);
+    const dur=(kind==='raise'?1.35:kind==='bell'?1.21:1.05)-heat*.22;
+    const c=m.cast={kind,t:0,dur,x:z.x,y:z.y,a,points:[],angles:[],turn:m.turn++};
+    const px=player.x,py=player.y;
+    if(kind==='bell'){c.inner=62-heat*12;c.outer=151+heat*22}
+    if(kind==='rush'){c.len=245+heat*38}
+    if(kind==='cross'){c.x=px;c.y=py;c.a=(c.turn%2)*Math.PI/4}
+    if(kind==='pods'||kind==='raise'){
+      const n=(kind==='raise'?4:2)+Math.round(heat*2);
+      if(kind==='pods')c.points.push({x:px,y:py});
+      for(let j=0;j<n;j++){
+        const angle=a+j*TAU/n+.35,rad=kind==='raise'?105:78;
+        const x=px+Math.cos(angle)*rad,y=py+Math.sin(angle)*rad;
+        if(kind==='pods'||!circleHits(x,y,14))c.points.push({x,y});
+      }
+    }
+    if(kind==='fan'||kind==='nova'){
+      const n=(kind==='fan'?3:10)+2*Math.round(heat*2);
+      for(let k=0;k<n;k++){
+        if(kind==='nova'&&k===Math.floor(n/4))continue;
+        c.angles.push(kind==='fan'?a+(k-(n-1)/2)*.31:a+k*TAU/n);
+      }
+    }
+    if(kind==='ice'){
+      c.count=3+Math.round(heat*2);
+      c.dur=1.02+(c.count-1)*.32;
+    }
+    SFX.play('growl');
+  }
+  function resolveMini(z,c,heat){
+    const dx=player.x-c.x,dy=player.y-c.y,dist=Math.hypot(dx,dy);
+    const damage=z.dmg*1.18;
+    switch(c.kind){
+      case 'bell':
+        if(dist>=c.inner&&dist<=c.outer)hurt(damage,z);
+        for(let j=0;j<12;j++)burst(c.x+Math.cos(j*TAU/12)*c.outer,c.y+Math.sin(j*TAU/12)*c.outer,z.mini.def.light,2,42);
+        break;
+      case 'rush':
+        z.mini.dash={a:c.a,left:c.len};
+        break;
+      case 'cross':{
+        const u=Math.cos(c.a),v=Math.sin(c.a);
+        if(Math.min(Math.abs(dx*u+dy*v),Math.abs(dy*u-dx*v))<=15)hurt(damage,z);
+        burst(c.x,c.y,z.mini.def.light,14,175);
+        break;
+      }
+      case 'pods':
+      case 'raise':
+        for(const p of c.points){
+          burst(p.x,p.y,z.mini.def.light,6,92);
+          if(c.kind==='pods'){
+            if(Math.hypot(player.x-p.x,player.y-p.y)<=35)hurt(damage,p);
+          }else if(Math.hypot(player.x-p.x,player.y-p.y)>46){
+            // At the cap, replace only an out-of-view grunt with the summoned runner.
+            if(aliveCount()>=ZMAX-4){
+              const grunt=zombies.find(o=>o.alive&&!o.dying&&!o.elite&&!o.trait&&!o.prime&&!visible(o.x,o.y,55));
+              if(!grunt)continue;
+              grunt.alive=false;
+            }
+            spawnZombie('runner',p.x,p.y,false);
+          }
+        }
+        break;
+      case 'nova':
+      case 'fan':
+        for(const a of c.angles){
+          if(miniShots.length>=24)break;
+          const v=(c.kind==='nova'?108:148)+heat*52;
+          miniShots.push({x:c.x,y:c.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:2.6,owner:z});
+        }
+        break;
+    }
+    SFX.play(c.kind==='fan'||c.kind==='nova'?'impact':'slam');
+  }
+  function stepMiniShots(dt){
+    if(miniRest>0)miniRest-=dt;
+    for(let j=miniShots.length-1;j>=0;j--){
+      const b=miniShots[j];b.life-=dt;b.x+=b.vx*dt;b.y+=b.vy*dt;
+      if((b.x-player.x)**2+(b.y-player.y)**2<=(player.r+5)**2){hurt(b.owner.dmg,b);b.life=0}
+      if(b.life<=0)miniShots.splice(j,1);
+    }
+  }
+  function stepMini(z,dist,nx,ny,dt,pace){
+    const m=z.mini,heat=stageIndex/99,slow=z.cold>0?z.chill:1;
+    const c=m.cast;
+    if(!c&&!m.dash&&dist>Math.max(viewW,viewH)*.85+110){
+      // Keep a kited mini in pursuit from beyond the viewport.
+      const p=findClear(player.x,player.y+viewH*.65+95,24);
+      z.x=z.px=p.x;z.y=z.py=p.y;m.cool=1.1;return;
+    }
+    if(c){
+      c.t+=dt;
+      if(c.kind==='ice'){
+        if(c.points.length<c.count&&c.t>=c.points.length*.32)c.points.push({x:player.x,y:player.y,when:c.t+.92});
+        for(const p of c.points)if(!p.hit&&c.t>=p.when){
+          p.hit=true;burst(p.x,p.y,m.def.light,9,85);
+          if(Math.hypot(player.x-p.x,player.y-p.y)<32)hurt(z.dmg,p);
+        }
+      }
+      if(c.t>=c.dur){
+        resolveMini(z,c,heat);m.cast=null;m.rest=c.kind==='rush'?1.18:.53;
+        m.cool=3.2-heat*1.05;miniRest=1.22;
+        if(c.kind==='cross'||c.kind==='bell'||c.kind==='pods')m.impact=c;
+      }
+    }else if(m.dash){
+      const d=m.dash,s=Math.min(d.left,dt*525);
+      tryMove(z,Math.cos(d.a)*s,Math.sin(d.a)*s,false);
+      d.left-=s;
+      if(d.left<=0||Math.hypot(z.x-z.px,z.y-z.py)<s*.95)m.dash=null;
+    }else if(m.rest>0){
+      m.rest-=dt;if(m.rest<.36)m.impact=null;
+    }else if(slow>0){
+      m.cool-=dt;
+      const reach=m.def.move==='bell'?145:230;
+      if(m.cool<=0&&miniRest<=0&&dist<reach&&visible(z.x,z.y,-8)&&!minis.some(other=>other.mini.cast)){
+        prepareMini(z,heat);
+      }else{
+        const speed=z.speed*pace*slow*(z.radiation>0?.75:1)*(dist>315?2.25:1);
+        // Keep shooters at readable range. Separate surviving mini-bosses.
+        const ranged=['nova','fan','pods','cross','ice','raise'].includes(m.def.move);
+        if(ranged&&dist<135){
+          const toward=Math.max(-.8,(dist-110)/28),strafe=z.side*.53;
+          const ax=nx*toward-ny*strafe;ny=ny*toward+nx*strafe;nx=ax;
+        }
+        if(minis.length>1)for(const other of minis){
+          if(other===z)continue;
+          const dx=z.x-other.x,dy=z.y-other.y,d=Math.hypot(dx,dy);
+          if(d<64&&d>0){nx+=dx/d*(64-d)/22;ny+=dy/d*(64-d)/22}
+        }
+        const scale=Math.max(1,Math.hypot(nx,ny));nx/=scale;ny/=scale;
+        if(circleHits(z.x+nx*26,z.y+ny*26,z.r)){
+          const rx=-ny*z.side,ry=nx*z.side;
+          if(circleHits(z.x+rx*16,z.y+ry*16,z.r))z.side=-z.side;
+          nx=rx;ny=ry;
+        }
+        tryMove(z,(nx*speed+z.kx)*dt,(ny*speed+z.ky)*dt,false);
+      }
+    }
+    z.vx=(z.x-z.px)/dt;z.vy=(z.y-z.py)/dt;z.kx*=.8;z.ky*=.8;
+    if(z.touch<=0&&Math.hypot(player.x-z.x,player.y-z.y)<z.r+player.r){
+      z.touch=.62;hurt(z.dmg*(m.dash?1.4:1),z);
+    }
+  }
+
+  function miniActor(z,x,y){
+    const m=z.mini,g=ctx;
+    g.save();g.translate(x,y);
+    if(z.dying){g.globalAlpha*=Math.max(0,1-z.dying/.48);g.scale(1,Math.max(.02,1-z.dying*2))}
+    g.scale(.56,.56);
+    drawLord(g,0,0,m.def,anim*1.22,z.flash,Math.max(-1,Math.min(1,z.vx/78)),false,!!m.cast);
+    g.restore();
+    if(!z.dying){
+      g.save();g.translate(x,y-88);g.fillStyle='#14182d';
+      g.beginPath();g.roundRect(-23,-4,46,8,4);g.fill();
+      g.fillStyle=m.def.light;g.fillRect(-21,-2,42*Math.max(0,z.hp/z.maxHp),4);
+      g.restore();
+    }
+  }
+  function drawMiniWarnings(){
+    if(!minis.length)return;
+    const g=ctx;
+    g.save();g.lineJoin='round';g.lineCap='round';
+    function zone(hit,progress){
+      g.fillStyle=hit?'#ffedabcc':'rgba(251,48,54,'+(.15+.22*progress)+')';
+      g.fill('evenodd');g.strokeStyle='#501635';g.lineWidth=4;g.stroke();
+      g.strokeStyle=hit?'#fffbe1':'#ffb67b';g.lineWidth=2;g.stroke();
+    }
+    function dangerSpot(x,y,r,p,hit){
+      g.beginPath();g.arc(x,y,r,0,TAU);zone(hit,p);
+      g.beginPath();g.arc(x,y,r-4,-Math.PI/2,-Math.PI/2+TAU*p);
+      g.strokeStyle='#fff5ce';g.lineWidth=3;g.stroke();
+    }
+    for(const z of minis){
+      const m=z.mini,c=m.cast||m.impact;
+      if(!c)continue;
+      const p=Math.min(1,c.t/c.dur),hit=!!m.impact;
+      g.save();
+      if(c.kind==='bell'){
+        g.beginPath();g.arc(c.x,c.y,c.outer,0,TAU);g.moveTo(c.x+c.inner,c.y);g.arc(c.x,c.y,c.inner,0,TAU);
+        zone(hit,p);
+        g.beginPath();g.arc(c.x,c.y,c.inner+(c.outer-c.inner)*p,0,TAU);
+        g.strokeStyle='#fff7ac';g.lineWidth=2;g.stroke();
+      }else if(c.kind==='pods'||c.kind==='raise'||c.kind==='ice'){
+        for(const point of c.points){
+          if(point.hit)continue;
+          const r=c.kind==='pods'?35:c.kind==='ice'?32:21;
+          dangerSpot(point.x,point.y,r,point.when?Math.max(0,1-(point.when-c.t)/.92):p,hit);
+          if(c.kind==='raise'){
+            g.fillStyle='#382037';g.fillRect(point.x-3,point.y-12,6,24);g.fillRect(point.x-9,point.y-6,18,5);
+          }
+        }
+      }else if(c.kind==='cross'||c.kind==='rush'){
+        g.translate(c.x,c.y);g.rotate(c.a);
+        const cross=c.kind==='cross';
+        for(let j=0;j<(cross?2:1);j++){
+          g.beginPath();if(cross)g.rect(-900,-15,1800,30);else g.rect(0,-32,c.len,64);
+          zone(hit,p);
+          g.strokeStyle='#fff7d4';g.lineWidth=2.5;
+          g.setLineDash([12,10]);g.lineDashOffset=-p*60;
+          g.beginPath();g.moveTo(cross?-620:0,0);g.lineTo(cross?620:c.len,0);g.stroke();g.setLineDash([]);
+          g.rotate(Math.PI/2);
+        }
+      }else{
+        g.translate(c.x,c.y);
+        for(const a of c.angles){
+          const x=Math.cos(a),y=Math.sin(a);
+          g.beginPath();g.moveTo(x*18,y*18);g.lineTo(x*106,y*106);
+          g.lineWidth=4;g.strokeStyle='#81293faf';g.stroke();
+          g.lineWidth=2;g.strokeStyle='#ffda86';g.stroke();
+          g.beginPath();g.arc(x*(18+88*p),y*(18+88*p),4,0,TAU);g.fillStyle='#fff9c4';g.fill();
+        }
+      }
+      g.restore();
+    }
+    for(const b of miniShots){
+      g.beginPath();g.arc(b.x,b.y,7,0,TAU);g.fillStyle='#ff512d';g.fill();g.strokeStyle='#441031';g.lineWidth=2;g.stroke();
+      g.beginPath();g.arc(b.x,b.y,3.8,0,TAU);g.fillStyle='#fff5bb';g.fill();
+    }
+    g.restore();
   }
 
   function spawnElite() {
@@ -6861,7 +7164,8 @@ button.route-loot{display:block;width:100%;text-align:center}.route-loot small{d
   function firePace(ev) {
     var spot;
     if (ev.kind === 'warn') { announce(ev.text); SFX.play('horde'); }
-    else if (ev.kind === 'horde') spawnRing(ev.n);
+    else if (ev.kind === 'horde') spawnRing(ev.n,ev.extra);
+    else if (ev.kind === 'mini') spawnMini(ev.id);
     else if (ev.kind === 'elite') spawnElite();
   }
 
@@ -7034,6 +7338,7 @@ button.route-loot{display:block;width:100%;text-align:center}.route-loot small{d
   }
 
   function bodyCenter(z) {
+    if(z.mini)return {x:z.x,y:z.y-33,r:26};
     if(z.peak)return {x:z.x,y:z.y-56,r:50};
     var h = GraveSprites.height(z.type);
     var wide = z.type === 'walker' || z.type === 'runner';
@@ -7064,6 +7369,7 @@ button.route-loot{display:block;width:100%;text-align:center}.route-loot small{d
       dx = c.x - player.x;
       dy = c.y - player.y;
       d = dx * dx + dy * dy;
+      if(z.mini&&d<maxDist*maxDist)d*=.49;
       if (d < anyD) { any = z; anyD = d; }
       if (dx * fx + dy * fy > 0 && d < bestD) { best = z; bestD = d; }
     }
@@ -7241,6 +7547,7 @@ button.route-loot{display:block;width:100%;text-align:center}.route-loot small{d
   const EMERGE=.83, LAND=1.62, READY=2.08;
   const ease01=t=>{t=cut(t);return t*t*(3-2*t)};
   function enterArena(){
+    resetMinis();
     foul.length=0;
     const b=lords[Math.floor(Math.random()*lords.length)];
     // Keep the landscape, player, companion and every attack in world coordinates.
@@ -7267,7 +7574,7 @@ button.route-loot{display:block;width:100%;text-align:center}.route-loot small{d
     GraveSkills.resetFx();
     boss=spawnZombie('boss',a.x,a.y,true);
     const power=stageIndex;
-    boss.maxHp=boss.hp=2*Math.round(1950+Math.min(power,6)*570+Math.max(0,power-6)*153+power*power*.85);
+    boss.maxHp=boss.hp=Math.round(3900+51960*power/99);
     boss.r=41;boss.dmg=21+power*.72;boss.kx=boss.ky=boss.vx=boss.vy=0;
     boss.flash=0;boss.facing=Math.PI/2;boss.peak=true;
     // Reserve the actor but keep it out of all target lists while underground.
@@ -7594,6 +7901,19 @@ button.route-loot{display:block;width:100%;text-align:center}.route-loot small{d
       ball(-15,-42,12,10,ivory);ball(21,-31,9,7,l);ball(-37,-23,6,5,l)
     }
     if(k==='fins'||k==='sun'||k==='hood'||k==='wings')p('M0 -48L10 -26 0 -10 -10 -26Z',l,3);
+    if(b.move){
+      // The hunting party share a brass V insignia and torn, trailing scarves.
+      both(()=>{
+        p('M25 28L49 20 64 30 54 31 61 43 32 37Z',c,3);
+        p('M28 31L46 27 52 30 45 31 46 34Z',l,0);
+      });
+      p('M-33 19Q0 37 33 19L21 37 0 46 -22 37Z',c,3);
+      p('M-14 28L0 33 14 28 0 42Z','#ffd058',2);
+      p('M-7 31L0 34 7 31 0 37Z','#fff5cc',0);
+      if(b.move==='fan')p('M-10 14L0 9 10 14 0 24Z','#ffc442',2);
+      if(b.move==='cross')p('M-2 -40L-13 -24 -4 -24 -6 -15 12 -31 3 -30 7 -40Z',l,2);
+      if(b.move==='rush')ball(0,25,7,6,null,3,'#f9d45d');
+    }
     if(hit>0){g.globalAlpha=Math.min(.5,hit*6);ball(0,0,39,32,'#ffedd6')}
     g.restore()
   }
@@ -7888,7 +8208,7 @@ button.route-loot{display:block;width:100%;text-align:center}.route-loot small{d
     }
 
     buildZGrid();
-    if(!arena)stepFoul(dt);
+    if(!arena){stepFoul(dt);stepMiniShots(dt)}
     const lightCrowd=(run.crowd=aliveCount())<40;
     const minimum=crowdFloor();if(!dprTuned&&minimum>detail)setDetail(minimum);
     GraveSkills.tick(dt, skills());
@@ -7976,6 +8296,7 @@ button.route-loot{display:block;width:100%;text-align:center}.route-loot small{d
       dist = Math.hypot(dx, dy) || 1;
       nx = dx / dist;
       ny = dy / dist;
+      if(z.mini){stepMini(z,dist,nx,ny,dt,pace);continue}
       if(!z.boss&&!z.elite&&dist>Math.max(viewW,viewH)*.76+120){z.alive=false;continue;}
       if (dist > 420) {
         const walkSpeed=z.speed*pace*(z.radiation>0&&!z.boss?.75:1)*(z.cold>0?z.chill:1);
@@ -8305,6 +8626,7 @@ button.route-loot{display:block;width:100%;text-align:center}.route-loot small{d
       if(z.cold>0)statusRing(x,y-4,z.r,true);
       if(z.radiation>0)statusRing(x,y-2,z.r,false)
     }
+    if(z.mini){miniActor(z,x,y);return}
     if(z.peak){finalActor(z,x,y);return}
     GraveSprites.draw(ctx, z.type, x, y, z, z.elite ? 1.12 : 1, bossTint());
     if (z.elite && z.dying <= 0) GraveSprites.label(ctx, 'ELITE', x, y - 72, 1, '#ffb15a');
@@ -8661,7 +8983,7 @@ button.route-loot{display:block;width:100%;text-align:center}.route-loot small{d
       }
     }
     if(!arena){
-      for(i=0;i<ZMAX;i++)if(zombies[i].alive&&visible(zombies[i].x,zombies[i].y,80))pushSort(iy(zombies[i]),3,i);
+      for(i=0;i<ZMAX;i++)if(zombies[i].alive&&visible(zombies[i].x,zombies[i].y,90))pushSort(iy(zombies[i])+(zombies[i].mini&&run.crowd>=24?35:0),3,i);
       if(player)pushSort(player.y+(run.crowd>=24?65:0),4,0);
     }
     for (i = 1; i < sortN; i++) {
@@ -8684,6 +9006,13 @@ button.route-loot{display:block;width:100%;text-align:center}.route-loot small{d
           if(player&&p.y>player.y){
             const height=p.h*p.sc,reach=(p.canopy||p.r)*1.12;
             cover=cut((height+10-p.y+player.y)/32)*cut((reach+12-Math.abs(player.x-p.x))/24)*cut((p.y-player.y)/14);
+          }
+          if(minis.length&&cover<1){
+            const h=p.h*(p.sc||1),w=(p.canopy||p.r||30)*1.12;
+            for(const z of minis)if(p.y>z.y&&p.y-z.y<h+15){
+              const mask=cut((h+15-p.y+z.y)/26)*cut((w+29-Math.abs(z.x-p.x))/26)*cut((p.y-z.y)/14);
+              cover=Math.max(cover,mask*1.34);
+            }
           }
           GraveSprites.prop(ctx,p.kind,p.x,p.y,(arena?Math.min(1-cover*.53,propVisibility(p)):1-cover*.53),false,reduceMotion?0:wind,p.mir||1,p.sc||1,themeIndex===1);
         }
@@ -8855,6 +9184,7 @@ button.route-loot{display:block;width:100%;text-align:center}.route-loot small{d
     drawBuddy();
     if(!arena)drawThreats();
     if (player) GraveSkills.drawOver(ctx, player, anim);
+    if(!arena)drawMiniWarnings();
     if (player) {
       if (superId&&superId!=='nuke') {
         var col = '#ffb15a';
@@ -8953,7 +9283,15 @@ button.route-loot{display:block;width:100%;text-align:center}.route-loot small{d
     if(stageT>6||player.moving)must('kb-hint').hidden=true;
 
     var showBoss = !!(boss && (boss.alive || (arena&&arena.time<READY)) && boss.dying <= 0);
-    must('bossbar').classList.toggle('hidden', !showBoss);
+    const focus=!arena&&minis.length?miniTarget():null;
+    must('bossbar').classList.toggle('hidden',!showBoss&&!focus);
+    must('bossbar').classList.toggle('mini',!!focus);
+    if(focus){
+      const m=focus.mini;
+      setText(must('boss-name'),m.def.name+' · '+Math.ceil(100*focus.hp/focus.maxHp)+'%');
+      setText(must('warning'),m.cast?m.def.cue:'');
+      setWidth(must('boss-fill'),focus.hp/focus.maxHp*100);
+    }
     if (showBoss) {
       setText(must('boss-name'), (arena?arena.b.name:'Brute')+' · '+Math.ceil(100*boss.hp/boss.maxHp)+'%');
       if(arena){
@@ -9159,7 +9497,7 @@ const gearCatalog={
 // stay independent of crate drops so a purchase never marks a chapter as played.
 const supplyBoxes=[
  {name:'Field crate',cost:160,tiers:[1,2],odds:[70,30],style:'field'},
- {name:'Elite crate',cost:480,tiers:[1,2,4],odds:[55,40,5],style:'elite'}
+ {name:'Elite crate',cost:480,tiers:[2,3,4],odds:[55,40,5],style:'elite'}
 ];
 const exclusiveGear={
  weapon:[['Tide burst',{rate:25,damage:-4,crit:4}],['Eclipse cannon',{damage:46,crit:18,rate:-12}]],
@@ -9312,7 +9650,7 @@ function routeLoot(k){
 }
 function routePrizes(k){
  const first=k*10,last=first+9,n=meta().clears.slice(first,last+1).filter(Boolean).length;
- const hint=routeClear(last)?'Complete · Gear level '+(k+11)+' unlocked':n+' / 10 cleared · Defeat every boss in chapters '+(first+1)+'–'+(last+1)+' to unlock this gear and raise the gear level cap to '+(11+k)+'.';
+ const hint=routeClear(last)?'Complete · Gear level '+(k+11)+' unlocked':n+' / 10 cleared · Defeat every boss in chapters '+(first+1)+'–'+(last+1)+' to claim all remaining gear here and raise the gear level cap to '+(11+k)+'.';
  let h=btn('backmap','‹ Chapters','plain small')+'<p class="lockerhelp">'+hint+'</p>';
  for(const o of routeItems(k)){
   const own=foundItem(o),active=worn(o.slot)===o;
@@ -9329,7 +9667,7 @@ function wardrobe(){
  let html='<p class="lockerhelp">'+items.filter(foundItem).length+' / '+items.length+' owned · Slot level '+meta().gear[slot]+'</p>';
  html+=showFilters('filterkit',lockerFilter,[-1,-2,1,2,3,4]);
  const view=items.filter(o=>lockerFilter===-1||(lockerFilter===-2?foundItem(o):o.tier===lockerFilter));
- if(lockerFilter===3)html+='<p class="lockerhelp">Clear all ten chapters in a route, including its final boss, to earn Epic gear.</p>';
+ if(lockerFilter===3)html+='<p class="lockerhelp">Clear all ten chapters in a route for its full Epic set. Elite crates can also drop Epic gear.</p>';
  if(lockerFilter===4)html+='<p class="lockerhelp">Legendary gear only drops from Elite crates.</p>';
  for(const o of view.sort((a,b)=>Number(b===current)-Number(a===current)||Number(foundItem(b))-Number(foundItem(a))||rankOf(b)-rankOf(a)||a.chapter-b.chapter||a.seconds-b.seconds)){
    const open=foundItem(o),active=o===current;
@@ -9360,7 +9698,7 @@ function itemText(o,n=rankOf(o),cap=false,delta=false) {
  const labels={damage:'damage',rate:'fire rate',crit:'gun crit',hp:'HP',block:'block',gold:'gold',magnet:'starting pull',speed:'speed',heal:'HP per 5s'};
  return Object.entries(mods).filter(([,v])=>v).map(([key,v])=>(v>0?'+':'−')+Math.abs(v)+(['hp','heal'].includes(key)?'':'%')+' '+labels[key]).join(' · ')||'Standard issue';
 }
-const unlockText=o=>o.tier===4?'Elite crate only':o.tier===3?'Clear chapters '+(o.chapter-8)+'–'+(o.chapter+1):o.chapter===-2?'Field or Elite crate':o.chapter<0?'Available now':'Ch. '+(o.chapter+1)+' · '+fmt(o.seconds);
+const unlockText=o=>o.tier===4?'Elite crate only':o.tier===3?'Ch. '+(o.chapter-8)+'–'+(o.chapter+1)+' or Elite crate':o.chapter===-2?(o.tier===1?'Field crate only':'Field or Elite crate'):o.chapter<0?'Available now':'Ch. '+(o.chapter+1)+' · '+fmt(o.seconds);
 
 // Draw ten colour families and five body styles per slot.
 function setIcon(o){
@@ -10424,6 +10762,7 @@ function finish(win){
    if(GraveMeta.slotCap()>oldCap)must('sum-sub').textContent+=' Gear can now reach Lv. '+GraveMeta.slotCap()+'!';
    must('sum-kicker').textContent+=' · Boss '+fmt(Math.floor(arena.time));
  }
+    if(run.minis)must('sum-kicker').textContent+=' · '+run.minis+'/'+miniCount(stageIndex)+' minis';
  must('sum-stats').innerHTML='<div class="stats">'+part('Survived',fmt(Math.floor(stageT)))+part('Kills',run.kills)+part('Level',player.level)+'</div>';
  must('kept').innerHTML=value('gold',sc.coins)+value('xp',sc.xp)+' XP'+(sc.bonus?' '+value('gem',sc.bonus):'');
  const earned=trial<0?gearList.filter(o=>o.chapter===stageIndex&&(o.tier===3?win&&!wasClear&&!e.legacy[gearIndex(o)]:o.seconds>previousRecord)&&!crateOwned(o)&&foundItem(o)).sort((a,b)=>b.seconds-a.seconds):[];
@@ -10446,6 +10785,7 @@ function finish(win){
     refreshTerrain();
     lastZoneName = '';
     GraveMeta.noteStart();
+    resetMinis();
     wipePools(); GraveSkills.resetFx(); nums.forEach(n=>n.alive=false);
     boss = null;
     bossUp = false;
@@ -10503,7 +10843,7 @@ function finish(win){
 
   function runGold(){return Math.max(run.kills?1:0,Math.floor(run.kills*.52+stageT*.16))}
   function scoreRun(win) {
-    var diff = STAGES[stageIndex].diff;
+    var diff = enemyDifficulty();
     var coins = runGold();
     var xp = Math.floor(run.kills*.48+stageT*.22);
     if (run.boss) { coins += 30; xp += 20; }
@@ -10943,5 +11283,5 @@ function finish(win){
 })();
 
 </script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a70150ff0cf772d4',t:'MTc5ODMwMTAxNA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a70150ff0cf772d4',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</body>
 </html>

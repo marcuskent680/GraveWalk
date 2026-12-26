@@ -1,19 +1,20 @@
+import { GameIcon } from "../icons/GameIcon"
+
 interface ZombiePeekProps {
   src: string
   side?: "left" | "right"
   label: string
 }
 
+const badges: Record<string, string> = {
+  Walker: "home", Runner: "xp", Bloater: "talents", Brute: "map", Survivor: "chest", Boss: "tasks",
+}
+
 export function ZombiePeek({ src, side = "left", label }: ZombiePeekProps) {
   return (
-    <img
-      src={src}
-      alt=""
-      aria-hidden="true"
-      title={label}
-      className={`pointer-events-none absolute bottom-0 z-0 hidden h-28 w-auto opacity-80 md:block ${
-        side === "left" ? "left-2 -scale-x-100" : "right-2"
-      }`}
-    />
+    <div className="chapter-mark" data-lean={side} aria-hidden="true">
+      <img src={src} alt="" loading="lazy" decoding="async" />
+      <GameIcon name={badges[label]} className="size-14" />
+    </div>
   )
 }

@@ -4,6 +4,10 @@ import { usePrefersReducedMotion } from "../../hooks/usePrefersReducedMotion"
 import { SectionHeading } from "../ui/SectionHeading"
 import { ZombiePeek } from "../layout/ZombiePeek"
 
+// Portrait numbers 1–4 are the original spotlights, followed by the rest of the roster.
+const portraits = [1, 5, 2, 4, 6, 3, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+const portrait = (index: number) => `/art/boss-${portraits[index]}.webp`
+
 const enemies = [
   { src: "/portraits/portrait-walker-toon.webp", name: "Walker" },
   { src: "/portraits/portrait-runner-toon.webp", name: "Runner" },
@@ -81,11 +85,12 @@ export function World() {
             <button
               key={item.id}
               type="button"
+              aria-pressed={regionId === item.id}
               onClick={() => setRegionId(item.id)}
               className={`panel overflow-hidden text-left ${regionId === item.id ? "ring-4 ring-[#32D9FF]" : ""}`}
             >
-              <div className="relative h-36">
-                <img src={item.art} alt="" className="h-full w-full object-cover" />
+              <div className="relative aspect-[2.25]">
+                <img loading="lazy" decoding="async" src={item.art} alt="" className="h-full w-full object-cover" />
                 <span className={`chip absolute left-3 top-3 ${item.status === "available" ? "chip-live" : "chip-soon"}`}>
                   {item.status === "available" ? "Playable Now" : "Concept Region (Upcoming)"}
                 </span>
@@ -105,7 +110,7 @@ export function World() {
         </div>
 
         <div className="panel relative mt-6 overflow-hidden">
-          <img src={region.art} alt={region.name} className="h-64 w-full object-cover sm:h-80" />
+          <img loading="lazy" decoding="async" key={region.id} src={region.art} alt={region.name} className="h-64 w-full object-cover sm:h-80" />
           <RegionFx kind={fxByRegion[region.id] ?? "leaves"} />
           <div className="absolute inset-0 bg-gradient-to-t from-[#101D32] via-transparent to-transparent" />
           <div className="relative p-5">
@@ -129,10 +134,10 @@ export function World() {
             ) : region.status === "concept" ? (
               <p className="mt-2 max-w-2xl text-[#d7e7f7]">{region.description}</p>
             ) : null}
-            <div className="mt-4 flex flex-wrap items-end gap-3">
+            <div className="mt-4 flex flex-wrap items-end gap-2 sm:gap-4">
               {enemies.map((enemy) => (
                 <figure key={enemy.name} className="text-center">
-                  <img src={enemy.src} alt={enemy.name} className="h-20 w-auto" />
+                  <img loading="lazy" decoding="async" src={enemy.src} alt="" className="enemy-face" />
                   <figcaption className="text-xs text-[#d7e7f7]">{enemy.name}</figcaption>
                 </figure>
               ))}
@@ -144,7 +149,7 @@ export function World() {
           <p className="mb-3 font-chunky text-sm uppercase tracking-wide text-[#32D9FF]">Ten campaign routes</p>
           <div className="flex gap-2 overflow-x-auto pb-2 scrollbar-thin">
             {campaignRoutes.map((route) => (
-              <div key={route.title} className="panel-inset min-w-[180px] p-3">
+              <div key={route.title} className="panel-inset w-[180px] shrink-0 p-3">
                 <p className="font-chunky font-extrabold" style={{ color: route.accentHue }}>
                   {route.title}
                 </p>
@@ -156,13 +161,13 @@ export function World() {
           </div>
         </div>
 
-        <div className="mt-10">
+        <div className="mt-10" id="bosses">
           <SectionHeading
             kicker="Final bosses"
             title="Boss Showcase"
             copy="Sixteen real final bosses close each arena. Spotlight portraits: Briarjaw, Frostmaw, Hexcap, and Ashwing."
           />
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
             {spotlightBossNames.map((name) => {
               const item = bosses.find((bossItem) => bossItem.name === name)!
               return (
@@ -170,9 +175,10 @@ export function World() {
                   key={name}
                   type="button"
                   className="panel overflow-hidden text-left"
+                  aria-pressed={bossIndex === item.index}
                   onClick={() => setBossIndex(item.index)}
                 >
-                  <img src={item.portrait ?? "/portraits/portrait-boss-toon.webp"} alt={item.name} className="h-44 w-full object-cover" />
+                  <img loading="lazy" decoding="async" src={portrait(item.index)} alt="" className="aspect-square w-full" />
                   <div className="p-3">
                     <p className="font-display text-2xl text-[#FFBE32]">{item.name}</p>
                     <p className="text-xs uppercase text-[#b7c9dc]">Motif: {item.motif}</p>
@@ -187,19 +193,16 @@ export function World() {
                 key={item.id}
                 type="button"
                 className={`btn-3d shrink-0 !px-3 !py-2 text-xs ${bossIndex === item.index ? "btn-gold" : "btn-ghost"}`}
+                aria-pressed={bossIndex === item.index}
                 onClick={() => setBossIndex(item.index)}
               >
                 {item.name}
               </button>
             ))}
           </div>
-          <div className="panel mt-4 grid gap-4 p-5 lg:grid-cols-[220px_1fr]">
+          <div className="panel boss-pick mt-4 grid gap-4 p-5 sm:grid-cols-[200px_1fr]" aria-live="polite">
             <div className="flex items-center justify-center rounded-2xl border-[3px] border-[#07111F] p-4" style={{ background: boss.primaryColor }}>
-              {boss.portrait ? (
-                <img src={boss.portrait} alt={boss.name} className="h-48 w-48 object-cover" />
-              ) : (
-                <img src="/portraits/portrait-boss-toon.webp" alt="" className="h-40 w-auto" />
-              )}
+              <img loading="lazy" decoding="async" key={boss.index} src={portrait(boss.index)} alt={boss.name} className="w-48 rounded-xl" />
             </div>
             <div>
               <p className="chip chip-soon">Motif: {boss.motif}</p>

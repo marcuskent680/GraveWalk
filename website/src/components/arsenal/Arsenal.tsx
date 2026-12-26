@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react"
+import { GameDialog } from "../ui/GameDialog"
 import { Search, X } from "lucide-react"
 import {
   allAbilities,
@@ -64,7 +65,7 @@ export function Arsenal() {
         />
         <div className="panel p-4 sm:p-5">
           <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-            <div className="flex flex-wrap gap-2" role="tablist" aria-label="Arsenal categories">
+            <div className="arsenal-tabs flex flex-wrap gap-2" role="group" aria-label="Arsenal categories">
               {(
                 [
                   ["Assault", `Assault (${assaultAbilities.length})`],
@@ -76,8 +77,7 @@ export function Arsenal() {
                 <button
                   key={id}
                   type="button"
-                  role="tab"
-                  aria-selected={tab === id}
+                  aria-pressed={tab === id}
                   className={`btn-3d !px-3 !py-2 text-xs ${tab === id ? "btn-gold" : "btn-ghost"}`}
                   onClick={() => setTab(id)}
                 >
@@ -97,8 +97,11 @@ export function Arsenal() {
             </label>
           </div>
 
+          {(tab === "Equipment" ? gearList : tab === "Evolutions" ? evoList : abilityList).length === 0 && (
+            <p className="p-6 text-center" role="status">No matches. Try a different search.</p>
+          )}
           {tab === "Assault" || tab === "Support" ? (
-            <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+            <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
               {abilityList.map((item) => (
                 <button
                   key={item.id}
@@ -151,7 +154,7 @@ export function Arsenal() {
                   className={`rarity-card rarity-${item.rarity.toLowerCase()} rounded-2xl bg-[#12243d] p-3`}
                 >
                   <div className="flex items-center gap-3">
-                    <SlotIcon slot={item.slot} />
+                    <SlotIcon slot={item.slot} item={item.id} />
                     <div>
                       <p className="font-chunky font-extrabold text-white">{item.name}</p>
                       <p className="text-xs text-[#b7c9dc]">
@@ -167,9 +170,8 @@ export function Arsenal() {
       </div>
 
       {ability ? (
-        <div className="fixed inset-0 z-[55] flex items-end justify-center bg-[#07111fcc] p-0 sm:items-stretch sm:justify-end sm:p-4">
-          <button type="button" className="absolute inset-0" aria-label="Close details" onClick={() => setAbility(null)} />
-          <aside className="panel relative z-10 max-h-[92vh] w-full overflow-y-auto p-5 sm:h-full sm:max-w-md" role="dialog" aria-modal="true" aria-label={`${ability.name} details`}>
+        <GameDialog className="ability-dialog" label={`${ability.name} details`} onClose={() => setAbility(null)}>
+          <aside className="panel relative z-10 max-h-[92vh] w-full overflow-y-auto p-5 sm:h-full sm:max-w-md">
             <div className="mb-4 flex items-start justify-between gap-3">
               <div className="flex items-center gap-3">
                 <AbilityIcon icon={ability.icon} category={ability.category} title={ability.name} className="h-14 w-14" />
@@ -200,6 +202,7 @@ export function Arsenal() {
                   className={`panel-inset w-full p-3 text-left ${evolution?.name === evo.name ? "border-[#FFBE32]" : ""}`}
                   onClick={() => setEvolution(evo)}
                 >
+                  <AbilityIcon icon={evo.icon} className="float-left mr-3 size-11" />
                   <p className="font-chunky font-extrabold text-[#FFBE32]">{evo.name}</p>
                   <p className="text-sm text-[#d7e7f7]">{evo.recipe}</p>
                   <p className="text-sm text-[#b7c9dc]">{evo.description}</p>
@@ -208,7 +211,7 @@ export function Arsenal() {
               ))}
             </div>
           </aside>
-        </div>
+        </GameDialog>
       ) : null}
     </section>
   )

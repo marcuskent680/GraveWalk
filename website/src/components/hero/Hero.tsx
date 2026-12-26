@@ -1,27 +1,27 @@
-import { useState, type MouseEvent } from "react"
-import { motion } from "framer-motion"
+import { useState } from "react"
+import { Maximize, Play, Share2 } from "lucide-react"
 import { PLAY_URL, gameMeta, liveHighlights } from "../../data/gameMeta"
 import { upcomingFeatures } from "../../data/news"
 import { useApp } from "../../context/AppContext"
-import { usePrefersReducedMotion } from "../../hooks/usePrefersReducedMotion"
 import { Button3D } from "../ui/Button3D"
 import { GravewalkLogo } from "../icons/GravewalkLogo"
+import { GameIcon } from "../icons/GameIcon"
 import { EmberField } from "../layout/EmberField"
 import { FullscreenPlay } from "./FullscreenPlay"
 
-export function Hero() {
-  const { showToast, play, triggerHorde } = useApp()
-  const reduced = usePrefersReducedMotion()
-  const [offset, setOffset] = useState({ x: 0, y: 0 })
-  const [launcher, setLauncher] = useState(false)
+const highlights: Record<typeof liveHighlights[number]["label"], string> = {
+  Chapters: "map", Bosses: "skull", Abilities: "home", Evolutions: "talents",
+  "Mastery Trees": "xp", "Mastery Nodes": "gem",
+}
 
-  const onMove = (event: MouseEvent<HTMLElement>) => {
-    if (reduced) return
-    const rect = event.currentTarget.getBoundingClientRect()
-    const x = ((event.clientX - rect.left) / rect.width - 0.5) * 18
-    const y = ((event.clientY - rect.top) / rect.height - 0.5) * 12
-    setOffset({ x, y })
-  }
+const targets: Record<string, string> = {
+  Chapters: "world", Bosses: "bosses", Abilities: "arsenal", Evolutions: "arsenal",
+  "Mastery Trees": "mastery", "Mastery Nodes": "mastery",
+}
+
+export function Hero() {
+  const { showToast, play } = useApp()
+  const [launcher, setLauncher] = useState(false)
 
   const share = async () => {
     play("click")
@@ -36,8 +36,8 @@ export function Hero() {
         showToast("Thanks for sharing GRAVEWALK")
         return
       }
-    } catch {
-      /* fall through to copy */
+    } catch (error) {
+      if (error instanceof DOMException && error.name === "AbortError") return
     }
     try {
       await navigator.clipboard.writeText(PLAY_URL)
@@ -48,55 +48,49 @@ export function Hero() {
   }
 
   return (
-    <section id="home" className="relative min-h-[92vh] overflow-hidden" onMouseMove={onMove}>
-      <motion.img
-        src="/art/hero-key-art.webp"
-        alt="Cartoon survivor facing a zombie horde among glowing cyan crystals"
-        className="absolute inset-0 h-full w-full object-cover"
-        style={{ transform: `scale(1.08) translate(${offset.x}px, ${offset.y}px)` }}
-      />
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_20%,#101D32_92%)]" />
-      <div className="absolute inset-0 bg-gradient-to-t from-[#101D32] via-[#101D32aa] to-[#101D3266]" />
-      <EmberField />
-      <div className="relative z-10 mx-auto flex min-h-[92vh] w-[min(1180px,100%)] flex-col justify-end px-4 pb-12 pt-24">
-        <GravewalkLogo onCrystalClick={triggerHorde} />
-        <h1 className="font-display mt-4 max-w-3xl whitespace-pre-line text-5xl leading-[0.95] text-white cartoon-outline sm:text-7xl">
-          {"THE DEAD NEVER STOP.\nNEITHER SHOULD YOU."}
-        </h1>
-        <p className="mt-4 max-w-xl whitespace-pre-line font-chunky text-xl text-[#d7f6ff] sm:text-2xl">
-          {"Survive the horde. Evolve your arsenal.\nBecome humanity's last hope."}
-        </p>
-        <div className="mt-6 flex flex-wrap gap-3">
-          <Button3D href={PLAY_URL} external variant="play">
-            Play Free
-          </Button3D>
-          <Button3D href="#gameplay" variant="gold">
-            Explore the Game
-          </Button3D>
-          <Button3D variant="ghost" onClick={() => void share()}>
-            Share Game
-          </Button3D>
-          <Button3D variant="orange" onClick={() => setLauncher(true)}>
-            Fullscreen Play
-          </Button3D>
+    <section id="home" aria-label="Gravewalk">
+      <div className="splash">
+        <div className="splash-scene">
+          <img src="/art/hero-key-art.webp" alt="The survivor racing through the forest with walkers close behind"
+            width="1983" height="793" fetchPriority="high" />
+          <EmberField count={12} crystals={false} />
         </div>
-        <div className="panel mt-8 p-4">
-          <div className="mb-3 flex flex-wrap items-center gap-2">
-            <span className="chip chip-live">Live Now</span>
-            <span className="text-sm text-[#b7c9dc]">{gameMeta.roundDurationLabel}</span>
+        <div className="splash-frame">
+          <div className="splash-copy">
+            <GravewalkLogo />
+            <h1>THE DEAD NEVER STOP.<br />NEITHER SHOULD YOU.</h1>
+            <p>Survive the horde. Evolve your arsenal.<br />Become humanity's last hope.</p>
+            <div className="splash-buttons">
+              <Button3D href={PLAY_URL} external variant="gold">
+                <Play fill="currentColor" strokeWidth={3} /> Play Free
+              </Button3D>
+              <Button3D href="#gameplay" variant="ghost">
+                <GameIcon name="patrol" className="size-8" />Explore the Game
+              </Button3D>
+            </div>
+            <div className="extras">
+              <button onClick={() => setLauncher(true)}><Maximize />Fullscreen Play</button>
+              <button onClick={() => void share()}><Share2 />Share Game</button>
+            </div>
           </div>
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-            {liveHighlights.map((item) => (
-              <div key={item.label} className="panel-inset px-3 py-3 text-center">
-                <p className="font-display text-3xl text-[#32D9FF]">{item.value}</p>
-                <p className="font-chunky text-xs uppercase tracking-wide text-[#d7e7f7]">{item.label}</p>
-              </div>
-            ))}
-          </div>
-          <div className="mt-4">
-            <span className="chip chip-soon">Upcoming</span>
-            <p className="mt-2 text-sm text-[#c9d8ea]">{upcomingFeatures.join(" · ")}</p>
-          </div>
+        </div>
+      </div>
+      <div className="scoreboard">
+        <div className="stats-band">
+          {liveHighlights.map(({ label, value }) => (
+            <a href={`#${targets[label]}`} key={label}>
+              <GameIcon name={highlights[label]} />
+              <div><b>{value}</b><span>{label}</span></div>
+            </a>
+          ))}
+        </div>
+        <div className="round-strip">
+          <span className="live-dot">Live Now</span>
+          <span>{gameMeta.roundDurationLabel}</span>
+          <details>
+            <summary>Upcoming</summary>
+            <ul>{upcomingFeatures.map(item => <li key={item}>{item}</li>)}</ul>
+          </details>
         </div>
       </div>
       <FullscreenPlay open={launcher} onClose={() => setLauncher(false)} />

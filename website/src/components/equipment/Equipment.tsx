@@ -27,7 +27,7 @@ const slotLabels: Record<EquipmentSlotId, string> = {
 function formatMods(mods: Record<string, number>) {
   const entries = Object.entries(mods)
   if (entries.length === 0) return "No bonus mods"
-  return entries.map(([key, value]) => `+${value} ${key}`).join(" · ")
+  return entries.map(([key, value]) => `${value > 0 ? "+" : ""}${value} ${key}`).join(" · ")
 }
 
 export function Equipment() {
@@ -90,15 +90,16 @@ export function Equipment() {
               className={`btn-3d !px-3 !py-2 text-xs ${slotId === item.id ? "btn-gold" : "btn-ghost"}`}
               onClick={() => selectSlot(item.id)}
             >
-              {slotLabels[item.id]}
+              <SlotIcon slot={item.id} className="size-6" />{slotLabels[item.id]}
             </button>
           ))}
         </div>
         <div className="mt-4 grid gap-4 lg:grid-cols-[1.2fr_0.8fr]">
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <div className="locker-grid grid gap-3 sm:grid-cols-2">
             {slot.items.map((item) => (
               <button
                 key={item.id}
+                aria-pressed={selected.id === item.id}
                 type="button"
                 className={`rarity-card rarity-${item.rarity.toLowerCase()} rounded-2xl bg-[#12243d] p-3 text-left ${
                   selected.id === item.id ? "ring-2 ring-white" : ""
@@ -109,7 +110,7 @@ export function Equipment() {
                 }}
               >
                 <div className="flex items-center gap-3">
-                  <SlotIcon slot={slot.id} />
+                  <SlotIcon slot={slot.id} item={item.id} />
                   <div>
                     <p className="font-chunky font-extrabold text-white">{item.name}</p>
                     <p className="text-xs" style={{ color: rarities[item.rarityIndex]?.color }}>
@@ -120,9 +121,12 @@ export function Equipment() {
               </button>
             ))}
           </div>
-          <div className="panel p-5">
+          <div className="panel forge-pane p-5">
             <p className="chip chip-cyan">Item inspection</p>
-            <h3 className="font-display mt-2 text-3xl text-white">{selected.name}</h3>
+            <div className="forge-result" key={`${slot.id}-${selected.id}-${tier.tier}`}>
+              <SlotIcon slot={slot.id} item={selected.id} className="size-16" />
+              <h3 className="font-display text-3xl text-white">{selected.name}</h3>
+            </div>
             <p className="text-sm text-[#b7c9dc]">
               {slotLabels[slot.id]} · {selected.rarity} · Source: {selected.source}
             </p>

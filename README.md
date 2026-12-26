@@ -2,7 +2,7 @@
 
 Shared source for the **GraveWalk** game and its official website, organised so Grok Bot and ChatGPT/Codex can work on the same codebase.
 
-GraveWalk is a cartoon-style top-down zombie survival roguelite: 100 campaign chapters, 16 final bosses, 30 abilities, 60 evolutions, 36 mastery trees, and permanent gear progression.
+GraveWalk is a cartoon-style top-down zombie survival roguelite: 100 campaign chapters, 16 final bosses, 30 abilities, 60 evolutions, 36 mastery trees, 315 equipment items, and permanent gear progression.
 
 ## Live links
 

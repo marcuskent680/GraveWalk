@@ -1,11 +1,13 @@
 import { useMemo, useState } from "react"
 import {
+  crateOddsNote,
   currentEquipmentCount,
+  epicUnlockNote,
   equipmentNote,
   equipmentSlots,
   gearCrates,
+  mobilePacksPreview,
   rarities,
-  upcomingEquipmentTarget,
   upgradeTiers,
   type EquipmentItem,
   type EquipmentSlotId,
@@ -28,6 +30,13 @@ function formatMods(mods: Record<string, number>) {
   const entries = Object.entries(mods)
   if (entries.length === 0) return "No bonus mods"
   return entries.map(([key, value]) => `${value > 0 ? "+" : ""}${value} ${key}`).join(" · ")
+}
+
+function packContents(gold: number, gems: number) {
+  const parts = []
+  if (gold) parts.push(`${gold.toLocaleString("en-GB")} gold`)
+  if (gems) parts.push(`${gems.toLocaleString("en-GB")} diamonds`)
+  return parts.join(" · ")
 }
 
 export function Equipment() {
@@ -61,9 +70,10 @@ export function Equipment() {
         <SectionHeading
           kicker="Forge"
           title="Equipment & Rarities"
-          copy={`${currentEquipmentCount} items are live now. An expanded collection of ${upcomingEquipmentTarget} equipment items is listed under upcoming features.`}
+          copy={`${currentEquipmentCount} items are live now: 63 Weapons, 63 Armour, 63 Boots, 63 Gloves, and 63 Amulets.`}
         />
         <p className="mb-4 text-sm text-[#c9d8ea]">{equipmentNote}</p>
+        <p className="mb-4 text-sm text-[#c9d8ea]">{epicUnlockNote}</p>
         <div className="mb-4 flex flex-wrap gap-2">
           {rarities.map((rarity) => (
             <span
@@ -90,12 +100,12 @@ export function Equipment() {
               className={`btn-3d !px-3 !py-2 text-xs ${slotId === item.id ? "btn-gold" : "btn-ghost"}`}
               onClick={() => selectSlot(item.id)}
             >
-              <SlotIcon slot={item.id} className="size-6" />{slotLabels[item.id]}
+              <SlotIcon slot={item.id} className="size-6" />{slotLabels[item.id]} ({item.items.length})
             </button>
           ))}
         </div>
         <div className="mt-4 grid gap-4 lg:grid-cols-[1.2fr_0.8fr]">
-          <div className="locker-grid grid gap-3 sm:grid-cols-2">
+          <div className="locker-grid grid max-h-[min(70vh,720px)] gap-3 overflow-y-auto sm:grid-cols-2">
             {slot.items.map((item) => (
               <button
                 key={item.id}
@@ -154,6 +164,27 @@ export function Equipment() {
                   {crate.rarities.map((row) => `${row.rarity} ${row.oddsPercent}%`).join(" / ")}
                 </p>
               ))}
+              <p className="mt-2 text-sm text-[#b7c9dc]">{crateOddsNote}</p>
+            </div>
+            <div className="panel-inset mt-4 p-4">
+              <div className="flex flex-wrap items-center gap-2">
+                <p className="font-chunky text-sm uppercase text-[#FFBE32]">Mobile packs</p>
+                <span className="chip chip-soon">Preview Mode / Upcoming</span>
+              </div>
+              <p className="mt-2 text-sm text-[#d7e7f7]">
+                Mobile currency purchases and beginner packs are preview-only. Payments are off, and this page does not collect payment details.
+              </p>
+              <ul className="mt-3 space-y-2">
+                {mobilePacksPreview.packs.map((pack) => (
+                  <li key={pack.sku} className="text-sm text-[#d7e7f7]">
+                    <span className="font-chunky font-extrabold text-white">{pack.name}</span>
+                    {" · "}
+                    {packContents(pack.gold, pack.gems)}
+                    {" · Preview price "}
+                    {pack.previewPriceGbp}
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
         </div>

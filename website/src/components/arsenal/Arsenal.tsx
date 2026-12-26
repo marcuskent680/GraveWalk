@@ -146,7 +146,7 @@ export function Arsenal() {
           ) : null}
 
           {tab === "Equipment" ? (
-            <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="mt-4 grid max-h-[min(70vh,720px)] grid-cols-1 gap-3 overflow-y-auto sm:grid-cols-2 lg:grid-cols-3">
               {gearList.map((item) => (
                 <a
                   key={`${item.slot}-${item.id}`}

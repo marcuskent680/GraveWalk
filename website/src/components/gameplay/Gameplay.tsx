@@ -1,0 +1,162 @@
+import { useState } from "react"
+import { AnimatePresence, motion } from "framer-motion"
+import { ChevronLeft, ChevronRight } from "lucide-react"
+import { SectionHeading } from "../ui/SectionHeading"
+import { LoopIcon } from "../icons/LoopIcon"
+import { ZombiePeek } from "../layout/ZombiePeek"
+import { companions, survivalTrials } from "../../data/news"
+import { gameMeta } from "../../data/gameMeta"
+
+const steps = [
+  {
+    id: "survive",
+    title: "SURVIVE",
+    copy: "Hold the arena for 8 minutes while walkers, runners, bloaters, and brutes close in. Keep moving, kite the pack, and stay off the marked danger lanes.",
+  },
+  {
+    id: "collect",
+    title: "COLLECT",
+    copy: "Fallen foes drop glowing cyan XP crystals. Sweep them up with Magnetism, Field Notes, and a greedy route through the zone.",
+  },
+  {
+    id: "upgrade",
+    title: "UPGRADE",
+    copy: "Spend levels on assault and support abilities. Each of the 30 live abilities climbs from Lv. 1 to Lv. 5 with a real upgrade step at every rank.",
+  },
+  {
+    id: "evolve",
+    title: "EVOLVE",
+    copy: "Max a base ability, hold its partner, and choose one of two evolution recipes. Sixty evolutions rewrite how your kit fights the horde.",
+  },
+  {
+    id: "conquer",
+    title: "CONQUER",
+    copy: "When the timer ends, the enclosed final boss arena opens. Sixteen bosses wait with named attacks and a tactic for each fight.",
+  },
+  {
+    id: "repeat",
+    title: "REPEAT",
+    copy: "Bank mastery points, forge equipment from F toward S, and push the next chapter across Evergreen Forests, Frozen Wilderness, and Desert Wastelands.",
+  },
+]
+
+const shots = [
+  { src: "/screenshots/menu.webp", label: "Main menu", caption: "Launch the expedition from the live menu." },
+  { src: "/screenshots/forest-horde.webp", label: "Forest horde", caption: "Top-down survival in Evergreen Forests." },
+  { src: "/screenshots/ice-fight.webp", label: "Ice fight", caption: "Hold the Frozen Wilderness against fast packs." },
+  { src: "/screenshots/desert-run.webp", label: "Desert run", caption: "Kite the horde across Desert Wastelands." },
+]
+
+export function Gameplay() {
+  const [step, setStep] = useState(0)
+  const [shot, setShot] = useState(0)
+  const [touchX, setTouchX] = useState<number | null>(null)
+  const active = steps[step]
+
+  const goShot = (dir: number) => setShot((current) => (current + dir + shots.length) % shots.length)
+
+  return (
+    <section id="gameplay" className="section-shell">
+      <ZombiePeek src="/portraits/portrait-walker-toon.webp" label="Walker" />
+      <div className="section-inner relative z-10">
+        <SectionHeading
+          kicker="Core loop"
+          title="Survive. Collect. Evolve. Repeat."
+          copy={`Every round runs ${gameMeta.roundDurationLabel}. Learn the six-beat loop, then jump into the live build.`}
+        />
+        <div className="grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
+          <div className="panel p-4 sm:p-6">
+            <div className="mb-4 grid grid-cols-2 gap-2 sm:grid-cols-3" role="tablist" aria-label="Core loop steps">
+              {steps.map((item, index) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={step === index}
+                  className={`btn-3d !px-3 !py-2 text-xs ${step === index ? "btn-play" : "btn-ghost"}`}
+                  onClick={() => setStep(index)}
+                >
+                  {item.title}
+                </button>
+              ))}
+            </div>
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={active.id}
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
+                className="panel-inset flex flex-col gap-4 p-5 sm:flex-row sm:items-center"
+              >
+                <LoopIcon name={active.id} className="h-16 w-16" />
+                <div>
+                  <p className="font-display text-3xl text-[#FFBE32]">{active.title}</p>
+                  <p className="mt-2 text-[#d7e7f7]">{active.copy}</p>
+                </div>
+              </motion.div>
+            </AnimatePresence>
+            <div className="mt-5 grid gap-3 sm:grid-cols-3">
+              {companions.map((companion) => (
+                <div key={companion.id} className="panel-inset p-3">
+                  <p className="font-chunky font-extrabold" style={{ color: companion.color }}>
+                    {companion.name}
+                  </p>
+                  <p className="text-sm text-[#c9d8ea]">{companion.desc}</p>
+                </div>
+              ))}
+            </div>
+            <div className="mt-3 grid gap-3 sm:grid-cols-3">
+              {survivalTrials.map((trial) => (
+                <div key={trial.name} className="panel-inset p-3">
+                  <p className="font-chunky font-extrabold text-[#FFBE32]">{trial.name}</p>
+                  <p className="text-sm text-[#c9d8ea]">{trial.desc}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+          <div className="panel flex flex-col items-center p-4 sm:p-6">
+            <p className="mb-3 font-chunky text-sm uppercase tracking-wide text-[#32D9FF]">Gameplay gallery</p>
+            <div
+              className="phone-frame"
+              onTouchStart={(event) => setTouchX(event.changedTouches[0]?.clientX ?? null)}
+              onTouchEnd={(event) => {
+                if (touchX == null) return
+                const dx = (event.changedTouches[0]?.clientX ?? touchX) - touchX
+                if (dx > 40) goShot(-1)
+                if (dx < -40) goShot(1)
+                setTouchX(null)
+              }}
+            >
+              <div className="phone-notch" />
+              <img src={shots[shot].src} alt={shots[shot].label} className="h-full w-full object-cover" />
+            </div>
+            <p className="mt-3 text-center text-sm text-[#d7e7f7]">{shots[shot].caption}</p>
+            <div className="mt-3 flex items-center gap-2">
+              <button type="button" className="btn-3d btn-ghost !px-3 !py-2" onClick={() => goShot(-1)} aria-label="Previous screenshot">
+                <ChevronLeft size={18} />
+              </button>
+              {shots.map((item, index) => (
+                <button
+                  key={item.src}
+                  type="button"
+                  className={`h-3 w-3 rounded-full border-2 border-[#07111F] ${shot === index ? "bg-[#32D9FF]" : "bg-[#193454]"}`}
+                  aria-label={`Show ${item.label}`}
+                  onClick={() => setShot(index)}
+                />
+              ))}
+              <button type="button" className="btn-3d btn-ghost !px-3 !py-2" onClick={() => goShot(1)} aria-label="Next screenshot">
+                <ChevronRight size={18} />
+              </button>
+            </div>
+            <div className="panel-inset mt-5 w-full p-4 text-center">
+              <span className="chip chip-soon">Upcoming trailer</span>
+              <p className="mt-2 text-sm text-[#c9d8ea]">
+                A gameplay trailer slot is reserved here. Screenshots above are genuine captures from the live Gravewalk build.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}

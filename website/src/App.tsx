@@ -1,6 +1,5 @@
-import { useCallback, useState } from "react"
+import { LazyMotion, MotionConfig } from "framer-motion"
 import { AppProvider, useApp } from "./context/AppContext"
-import { LoadingScreen } from "./components/layout/LoadingScreen"
 import { Navbar } from "./components/layout/Navbar"
 import { Footer } from "./components/layout/Footer"
 import { Hero } from "./components/hero/Hero"
@@ -56,14 +55,12 @@ function SecretBadge() {
   )
 }
 
-function Site() {
-  const [ready, setReady] = useState(false)
-  const onDone = useCallback(() => setReady(true), [])
+const loadMotion = () => import("./components/ui/motionFeatures").then(module => module.default)
 
+function Site() {
   return (
-    <>
-      <LoadingScreen onDone={onDone} />
-      <div className={ready ? "opacity-100" : "opacity-0"} aria-hidden={!ready}>
+    <MotionConfig reducedMotion="user">
+      <LazyMotion features={loadMotion} strict>
         <Navbar />
         <main>
           <Hero />
@@ -75,11 +72,11 @@ function Site() {
           <Updates />
         </main>
         <Footer />
-      </div>
-      <HordeOverlay />
-      <SecretBadge />
-      <ToastHost />
-    </>
+        <HordeOverlay />
+        <SecretBadge />
+        <ToastHost />
+      </LazyMotion>
+    </MotionConfig>
   )
 }
 

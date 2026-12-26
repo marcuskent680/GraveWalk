@@ -1,7 +1,9 @@
 import { useState } from "react"
-import { AnimatePresence, motion } from "framer-motion"
+import { AnimatePresence } from "framer-motion"
+import * as m from "framer-motion/m"
 import { ChevronLeft, ChevronRight } from "lucide-react"
 import { SectionHeading } from "../ui/SectionHeading"
+import { GameIcon } from "../icons/GameIcon"
 import { LoopIcon } from "../icons/LoopIcon"
 import { ZombiePeek } from "../layout/ZombiePeek"
 import { companions, survivalTrials } from "../../data/news"
@@ -64,15 +66,14 @@ export function Gameplay() {
           title="Survive. Collect. Evolve. Repeat."
           copy={`Every round runs ${gameMeta.roundDurationLabel}. Learn the six-beat loop, then jump into the live build.`}
         />
-        <div className="grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
-          <div className="panel p-4 sm:p-6">
-            <div className="mb-4 grid grid-cols-2 gap-2 sm:grid-cols-3" role="tablist" aria-label="Core loop steps">
+        <div className="play-layout grid gap-6 lg:grid-cols-[1.35fr_0.9fr]">
+          <div className="panel play-guide p-4 sm:p-6">
+            <div className="mb-4 grid grid-cols-2 gap-2 sm:grid-cols-3" role="group" aria-label="Core loop steps">
               {steps.map((item, index) => (
                 <button
                   key={item.id}
                   type="button"
-                  role="tab"
-                  aria-selected={step === index}
+                  aria-pressed={step === index}
                   className={`btn-3d !px-3 !py-2 text-xs ${step === index ? "btn-play" : "btn-ghost"}`}
                   onClick={() => setStep(index)}
                 >
@@ -80,8 +81,8 @@ export function Gameplay() {
                 </button>
               ))}
             </div>
-            <AnimatePresence mode="wait">
-              <motion.div
+            <AnimatePresence initial={false} mode="wait">
+              <m.div
                 key={active.id}
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -93,11 +94,12 @@ export function Gameplay() {
                   <p className="font-display text-3xl text-[#FFBE32]">{active.title}</p>
                   <p className="mt-2 text-[#d7e7f7]">{active.copy}</p>
                 </div>
-              </motion.div>
+              </m.div>
             </AnimatePresence>
-            <div className="mt-5 grid gap-3 sm:grid-cols-3">
+            <div className="companions mt-5 grid gap-3 sm:grid-cols-3">
               {companions.map((companion) => (
                 <div key={companion.id} className="panel-inset p-3">
+                  <GameIcon name={companion.id} className="mb-1 size-12" />
                   <p className="font-chunky font-extrabold" style={{ color: companion.color }}>
                     {companion.name}
                   </p>
@@ -106,15 +108,16 @@ export function Gameplay() {
               ))}
             </div>
             <div className="mt-3 grid gap-3 sm:grid-cols-3">
-              {survivalTrials.map((trial) => (
-                <div key={trial.name} className="panel-inset p-3">
+              {survivalTrials.map((trial, i) => (
+                <div key={trial.name} className="panel-inset trial-card p-3">
+                  <img alt="" loading="lazy" src={`/portraits/portrait-${["walker", "runner", "brute"][i]}-toon.webp`} className="enemy-face mb-2" />
                   <p className="font-chunky font-extrabold text-[#FFBE32]">{trial.name}</p>
                   <p className="text-sm text-[#c9d8ea]">{trial.desc}</p>
                 </div>
               ))}
             </div>
           </div>
-          <div className="panel flex flex-col items-center p-4 sm:p-6">
+          <div className="panel gallery flex flex-col items-center p-4 sm:p-6">
             <p className="mb-3 font-chunky text-sm uppercase tracking-wide text-[#32D9FF]">Gameplay gallery</p>
             <div
               className="phone-frame"
@@ -127,10 +130,9 @@ export function Gameplay() {
                 setTouchX(null)
               }}
             >
-              <div className="phone-notch" />
-              <img src={shots[shot].src} alt={shots[shot].label} className="h-full w-full object-cover" />
+              <img key={shot} loading="lazy" src={shots[shot].src} alt={shots[shot].label} className="h-full w-full" />
             </div>
-            <p className="mt-3 text-center text-sm text-[#d7e7f7]">{shots[shot].caption}</p>
+            <p aria-live="polite" className="mt-3 text-center text-sm text-[#d7e7f7]">{shots[shot].caption}</p>
             <div className="mt-3 flex items-center gap-2">
               <button type="button" className="btn-3d btn-ghost !px-3 !py-2" onClick={() => goShot(-1)} aria-label="Previous screenshot">
                 <ChevronLeft size={18} />
@@ -139,7 +141,8 @@ export function Gameplay() {
                 <button
                   key={item.src}
                   type="button"
-                  className={`h-3 w-3 rounded-full border-2 border-[#07111F] ${shot === index ? "bg-[#32D9FF]" : "bg-[#193454]"}`}
+                  className="shot-select"
+                  aria-pressed={shot === index}
                   aria-label={`Show ${item.label}`}
                   onClick={() => setShot(index)}
                 />

@@ -1,4 +1,4 @@
-import { CrystalIcon } from "./CrystalIcon"
+import { GameIcon } from "./GameIcon"
 
 interface GravewalkLogoProps {
   compact?: boolean
@@ -7,34 +7,15 @@ interface GravewalkLogoProps {
 
 export function GravewalkLogo({ compact = false, onCrystalClick }: GravewalkLogoProps) {
   return (
-    <div className={`flex items-center gap-2 ${compact ? "" : "flex-col sm:flex-row sm:items-end"}`}>
-      <button
-        type="button"
-        className="relative shrink-0 rounded-full p-0.5"
-        onClick={onCrystalClick}
-        aria-label="Glowing XP crystal"
-      >
-        <CrystalIcon className={compact ? "h-9 w-9" : "h-16 w-16 sm:h-20 sm:w-20"} />
-      </button>
-      <div className="relative">
-        <span
-          className={`font-display leading-none text-[#FFBE32] ${
-            compact ? "text-lg sm:text-2xl" : "text-4xl sm:text-6xl"
-          }`}
-          style={{
-            WebkitTextStroke: compact ? "1.5px #07111F" : "3px #07111F",
-            paintOrder: "stroke fill",
-            textShadow: compact ? "0 2px 0 #07111F" : "0 5px 0 #07111F",
-          }}
-        >
-          GRAVEWALK
-        </span>
-        {!compact ? (
-          <span className="absolute -right-3 -top-2" aria-hidden="true">
-            <CrystalIcon className="h-6 w-6" />
-          </span>
-        ) : null}
-      </div>
+    <div className={compact ? "brand brand-small" : "brand brand-hero"}>
+      {onCrystalClick && (
+        <button type="button" className="crystal-switch" onClick={onCrystalClick} aria-label="Glowing XP crystal">
+          <GameIcon name="gem" className="size-full" />
+        </button>
+      )}
+      <a href="#home" aria-label="Gravewalk home">
+        <img className="wordmark" src="/art/gravewalk.svg" width="391" height="80" alt="Gravewalk" />
+      </a>
     </div>
   )
 }

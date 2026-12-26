@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useState } from "react"
-import { motion } from "framer-motion"
+import { AbilityIcon } from "../icons/AbilityIcon"
+import { useReducedMotion } from "framer-motion"
+import * as m from "framer-motion/m"
 import {
   DEMO_POINTS,
   masteryCategories,
@@ -28,8 +30,10 @@ function canUnlock(tree: MasteryTree, node: MasteryNode, unlocked: Set<number>):
 }
 
 function AnimatedCount({ value, label }: { value: number; label: string }) {
+  const reduced = useReducedMotion()
   const [shown, setShown] = useState(0)
   useEffect(() => {
+    if (reduced) return
     let frame = 0
     const start = performance.now()
     const tick = (now: number) => {
@@ -39,13 +43,17 @@ function AnimatedCount({ value, label }: { value: number; label: string }) {
     }
     frame = requestAnimationFrame(tick)
     return () => cancelAnimationFrame(frame)
-  }, [value])
+  }, [value, reduced])
   return (
     <div className="panel-inset px-3 py-4 text-center">
-      <p className="font-display text-3xl text-[#32D9FF] sm:text-4xl">{shown}</p>
+      <p className="font-display text-3xl text-[#32D9FF] sm:text-4xl">{reduced ? value : shown}</p>
       <p className="font-chunky text-xs uppercase tracking-wide text-[#d7e7f7]">{label}</p>
     </div>
   )
+}
+
+const survivorIcons: Record<string, string> = {
+  hp: "heart", damage: "scope", rate: "belt", speed: "drink", greed: "notes",
 }
 
 const positions: Record<number, { x: number; y: number }> = {
@@ -65,18 +73,19 @@ export function Mastery() {
   const trees = masteryTrees.filter((tree) => tree.category === category)
   const [treeId, setTreeId] = useState(trees[0]?.id ?? "hp")
   const tree = masteryTrees.find((item) => item.id === treeId && item.category === category) ?? trees[0]
+  const treeKey = `${category}-${tree?.id}`
   const [unlocked, setUnlocked] = useState<Record<string, number[]>>({})
   const [spent, setSpent] = useState(0)
   const [selected, setSelected] = useState<MasteryNode | null>(tree?.nodes[0] ?? null)
   const [burst, setBurst] = useState<number | null>(null)
 
-  const unlockedSet = useMemo(() => new Set(unlocked[tree?.id ?? ""] ?? []), [unlocked, tree])
+  const unlockedSet = useMemo(() => new Set(unlocked[treeKey] ?? []), [unlocked, treeKey])
   const remaining = DEMO_POINTS - spent
 
   const summary = useMemo(() => {
     const lines: string[] = []
     for (const current of masteryTrees) {
-      const ids = unlocked[current.id] ?? []
+      const ids = unlocked[`${current.category}-${current.id}`] ?? []
       for (const node of current.nodes) {
         if (ids.includes(node.index)) lines.push(`${current.name}: ${node.description}`)
       }
@@ -97,7 +106,7 @@ export function Mastery() {
     if (!tree) return
     if (!canUnlock(tree, node, unlockedSet)) return
     if (remaining < node.cost) return
-    setUnlocked((prev) => ({ ...prev, [tree.id]: [...(prev[tree.id] ?? []), node.index] }))
+    setUnlocked((prev) => ({ ...prev, [treeKey]: [...(prev[treeKey] ?? []), node.index] }))
     setSpent((value) => value + node.cost)
     setBurst(node.index)
     play("unlock")
@@ -136,6 +145,7 @@ export function Mastery() {
             {masteryCategories.map((item) => (
               <button
                 key={item}
+                aria-pressed={category === item}
                 type="button"
                 className={`btn-3d !px-3 !py-2 text-xs ${category === item ? "btn-play" : "btn-ghost"}`}
                 onClick={() => selectCategory(item)}
@@ -148,6 +158,7 @@ export function Mastery() {
             {trees.map((item) => (
               <button
                 key={`${item.category}-${item.id}`}
+                aria-pressed={tree.id === item.id}
                 type="button"
                 className={`btn-3d shrink-0 !px-3 !py-2 text-xs ${tree.id === item.id ? "btn-gold" : "btn-ghost"}`}
                 onClick={() => {
@@ -155,13 +166,16 @@ export function Mastery() {
                   setSelected(item.nodes[0])
                 }}
               >
+                <AbilityIcon className="size-6" icon={category === "Survivor"
+                  ? survivorIcons[item.id] ?? item.id
+                  : item.id} />
                 {item.name}
               </button>
             ))}
           </div>
           <div className="mt-4 grid gap-4 lg:grid-cols-[1.2fr_0.8fr]">
-            <div className="panel-inset relative min-h-[420px] overflow-hidden p-3">
-              <svg viewBox="0 0 100 100" className="absolute inset-0 h-full w-full" aria-hidden="true">
+            <div className="panel-inset skill-map relative min-h-[440px] overflow-hidden p-3" data-school={category}>
+              <svg preserveAspectRatio="none" viewBox="0 0 100 100" className="absolute inset-0 h-full w-full" aria-hidden="true">
                 {tree.nodes.map((node) =>
                   node.requires
                     .filter((req): req is number => typeof req === "number")
@@ -211,9 +225,11 @@ export function Mastery() {
                 const available = canUnlock(tree, node, unlockedSet) && remaining >= node.cost
                 return (
                   <button
-                    key={node.index}
+                    key={`${treeKey}-${node.index}`}
+                    aria-pressed={isOn}
+                    data-selected={selected?.index === node.index}
                     type="button"
-                    className="absolute flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center rounded-full border-[3px] border-[#07111F] text-center"
+                    className="skill-stop absolute flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center rounded-full border-[3px] border-[#07111F] text-center"
                     style={{
                       left: `${pos.x}%`,
                       top: `${pos.y}%`,
@@ -230,7 +246,7 @@ export function Mastery() {
                     <span className="px-1 text-[10px] font-chunky font-extrabold leading-tight">{node.name}</span>
                     <span className="text-[10px] font-bold">{node.cost}</span>
                     {burst === node.index ? (
-                      <motion.span
+                      <m.span
                         className="absolute inset-0 rounded-full border-2 border-white"
                         initial={{ scale: 0.6, opacity: 1 }}
                         animate={{ scale: 1.6, opacity: 0 }}

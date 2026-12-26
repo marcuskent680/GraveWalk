@@ -1,5 +1,6 @@
 import { useRef, useState } from "react"
 import { PLAY_URL } from "../../data/gameMeta"
+import { GameDialog } from "../ui/GameDialog"
 import { Button3D } from "../ui/Button3D"
 
 export function FullscreenPlay({ open, onClose }: { open: boolean; onClose: () => void }) {
@@ -22,8 +23,8 @@ export function FullscreenPlay({ open, onClose }: { open: boolean; onClose: () =
   }
 
   return (
-    <div className="fixed inset-0 z-[60] flex items-center justify-center bg-[#07111fcc] p-3" role="dialog" aria-modal="true" aria-label="Fullscreen play">
-      <div className="panel flex h-[min(92vh,860px)] w-[min(1100px,100%)] flex-col overflow-hidden p-3">
+    <GameDialog className="launch-dialog" label="Fullscreen play" onClose={onClose}>
+      <div className="panel flex h-full flex-col overflow-auto p-3">
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
           <h2 className="font-display text-2xl text-white">Fullscreen Play</h2>
           <div className="flex flex-wrap gap-2">
@@ -50,11 +51,11 @@ export function FullscreenPlay({ open, onClose }: { open: boolean; onClose: () =
           ref={frameRef}
           title="GRAVEWALK playable build"
           src={PLAY_URL}
-          className="h-full min-h-[420px] w-full flex-1 rounded-xl border-2 border-[#07111F] bg-black"
+          className="h-full min-h-[260px] w-full flex-1 rounded-xl border-2 border-[#07111F] bg-black"
           allow="fullscreen; autoplay; gamepad"
           onError={() => setShowFallback(true)}
         />
       </div>
-    </div>
+    </GameDialog>
   )
 }

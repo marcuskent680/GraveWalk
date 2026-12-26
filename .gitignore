@@ -1,0 +1,10 @@
+# Dependencies and build output
+node_modules/
+dist/
+
+# OS and environment
+.DS_Store
+.env*
+
+# Local upload staging (source archives, not part of the repo)
+uploads/

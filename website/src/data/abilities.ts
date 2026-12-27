@@ -1,4 +1,4 @@
-/** Real assault, support, and evolution data from the live Gravewalk build. */
+/** Real assault, support, and evolution data from the live Zomblitz build. */
 export type AbilityCategory = "Assault" | "Support"
 
 export interface UpgradeStep {

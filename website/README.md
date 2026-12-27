@@ -1,6 +1,6 @@
-# GRAVEWALK official website
+# ZOMBLITZ official website
 
-Studio site for **GRAVEWALK**, a cartoon-style top-down zombie survival roguelite. The playable build lives at:
+Studio site for **ZOMBLITZ**, a cartoon-style top-down zombie survival roguelite. The playable build lives at:
 
 https://gravewalk-expedition.maroonbrass257.chatgpt.site
 

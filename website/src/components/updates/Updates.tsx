@@ -159,7 +159,7 @@ export function Updates() {
               </Button3D>
               <Button3D
                 variant="gold"
-                href={`mailto:?subject=${encodeURIComponent("GRAVEWALK suggestion")}&body=${encodeURIComponent(draft || suggestions[0]?.text || "")}`}
+                href={`mailto:?subject=${encodeURIComponent("ZOMBLITZ suggestion")}&body=${encodeURIComponent(draft || suggestions[0]?.text || "")}`}
               >
                 Email Suggestion
               </Button3D>

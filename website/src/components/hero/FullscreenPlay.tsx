@@ -49,7 +49,7 @@ export function FullscreenPlay({ open, onClose }: { open: boolean; onClose: () =
         ) : null}
         <iframe
           ref={frameRef}
-          title="GRAVEWALK playable build"
+          title="ZOMBLITZ playable build"
           src={PLAY_URL}
           className="h-full min-h-[260px] w-full flex-1 rounded-xl border-2 border-[#07111F] bg-black"
           allow="fullscreen; autoplay; gamepad"

@@ -13,8 +13,8 @@ export function GravewalkLogo({ compact = false, onCrystalClick }: GravewalkLogo
           <GameIcon name="gem" className="size-full" />
         </button>
       )}
-      <a href="#home" aria-label="Gravewalk home">
-        <img className="wordmark" src="/art/gravewalk.svg" width="391" height="80" alt="Gravewalk" />
+      <a href="#home" aria-label="Zomblitz home">
+        <img className="wordmark" src="/art/gravewalk.svg" width="391" height="80" alt="Zomblitz" />
       </a>
     </div>
   )

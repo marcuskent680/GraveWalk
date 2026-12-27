@@ -12,10 +12,10 @@ const game = vm.createContext({
   matchMedia: () => ({ matches: false })
 })
 game.window = game
-for (const marker of ["var KEY = 'gravewalk-save-v1'", 'root.GraveSkills']) {
+for (const marker of ["var KEY = 'zomblitz-save-v1'", 'root.ZomblitzSkills']) {
   vm.runInContext(scripts.find(script => script.includes(marker)), game)
 }
-game.GraveMeta.load()
+game.ZomblitzMeta.load()
 
 // Expose only the functions under test, inside this disposable VM.
 const entry = scripts.find(script => script.includes('function chapterEvents('))
@@ -23,7 +23,7 @@ const boot = entry.indexOf('  try { boot(); }')
 assert(boot > 0)
 vm.runInContext(entry.slice(0, boot) + `
   globalThis.test = {
-    lootPool, spendDiamonds, foundItem, miniKinds, STAGES, routeClear, chapterEvents,
+    lootPool, spendDiamonds, foundItem, miniKinds, STAGES, routeClear, chapterEvents, packSave, checkSave,
     pacing(i, t) {
       stageIndex = i
       stageT = t
@@ -33,7 +33,7 @@ vm.runInContext(entry.slice(0, boot) + `
 })();`, game)
 
 const api = game.test
-const meta = game.GraveMeta
+const meta = game.ZomblitzMeta
 const chapters = data.campaignRoutes.flatMap(route => route.chapters)
 assert.equal(chapters.length, 100)
 assert.equal(api.miniKinds.length, 8)
@@ -94,3 +94,18 @@ assert.equal(collected.size, 190)
 assert(!api.spendDiamonds(1))
 assert.equal(meta.data.trail.gems, 480)
 console.log('Elite crate thresholds, ownership, exhaustion and save reload passed')
+
+// An import preview must never overwrite progress, even with a full inventory.
+storage.set('zomblitz-performance', 'on')
+const before = [...storage]
+const backup = JSON.stringify(api.packSave(meta.data))
+const preview = api.checkSave(backup)
+assert.equal(preview.performance, true)
+assert.equal(preview.fps, false)
+assert.equal(preview.data.trail.gems, 480)
+assert.deepEqual(preview.data.gear, meta.data.gear)
+assert.throws(() => api.checkSave('not json'))
+assert.throws(() => api.checkSave(JSON.stringify({ ...preview, version: 2 })))
+assert.throws(() => api.checkSave(JSON.stringify({ ...preview, data: { ...preview.data, unlocked: 101 } })))
+assert.deepEqual([...storage], before)
+console.log('Save validation, round trip and read-only preview passed')

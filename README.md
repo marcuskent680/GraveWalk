@@ -1,13 +1,13 @@
-# GraveWalk
+# Zomblitz
 
-Shared source for the **GraveWalk** game and its official website, organised so Grok Bot and ChatGPT/Codex can work on the same codebase.
+Shared source for the **Zomblitz** game and its official website, organised so Grok Bot and ChatGPT/Codex can work on the same codebase.
 
-GraveWalk is a cartoon-style top-down zombie survival roguelite: 100 campaign chapters, 16 final bosses, 30 abilities, 60 evolutions, 36 mastery trees, 315 equipment items, and permanent gear progression.
+Zomblitz is a cartoon-style top-down zombie survival roguelite: 100 campaign chapters, 8 mini-bosses, 16 final bosses, 30 abilities, 60 evolutions, 36 mastery trees, 315 equipment items, and permanent gear progression.
 
 ## Live links
 
-- **Playable game:** [https://gravewalk-expedition.maroonbrass257.chatgpt.site](https://gravewalk-expedition.maroonbrass257.chatgpt.site)
-- **Official website:** [https://gravewalk.apps.grok.bot](https://gravewalk.apps.grok.bot)
+- **Playable game:** [https://zomblitz.maroonbrass257.chatgpt.site](https://zomblitz.maroonbrass257.chatgpt.site)
+- **Official website:** [https://www.zomblitz.com](https://www.zomblitz.com)
 
 ## Repository layout
 
@@ -24,6 +24,10 @@ website/                  Official site (React + TypeScript + Vite + Tailwind CS
 ```
 
 Open `game/index.html` in a browser to play the local build. Use `game/data/game-data.json` as the structured reference for chapters, bosses, abilities, evolutions, mastery, equipment, and regions.
+
+## Saved progress
+
+Open Settings in Zomblitz and choose **Save transfer** to export or import a backup. Review the level, chapter and currency balances before importing. The previous save stays available until the next import or reset.
 
 ## Website quick start
 

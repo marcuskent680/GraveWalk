@@ -4,7 +4,7 @@ import { PLAY_URL, gameMeta, liveHighlights } from "../../data/gameMeta"
 import { upcomingFeatures } from "../../data/news"
 import { useApp } from "../../context/AppContext"
 import { Button3D } from "../ui/Button3D"
-import { GravewalkLogo } from "../icons/GravewalkLogo"
+import { ZomblitzLogo } from "../icons/ZomblitzLogo"
 import { GameIcon } from "../icons/GameIcon"
 import { EmberField } from "../layout/EmberField"
 import { FullscreenPlay } from "./FullscreenPlay"
@@ -26,14 +26,14 @@ export function Hero() {
   const share = async () => {
     play("click")
     const payload = {
-      title: "GRAVEWALK",
-      text: "The dead never stop. Neither should you. Play GRAVEWALK free.",
+      title: "ZOMBLITZ",
+      text: "The dead never stop. Neither should you. Play ZOMBLITZ free.",
       url: PLAY_URL,
     }
     try {
       if (navigator.share) {
         await navigator.share(payload)
-        showToast("Thanks for sharing GRAVEWALK")
+        showToast("Thanks for sharing ZOMBLITZ")
         return
       }
     } catch (error) {
@@ -48,7 +48,7 @@ export function Hero() {
   }
 
   return (
-    <section id="home" aria-label="Gravewalk" className="relative z-20">
+    <section id="home" aria-label="Zomblitz" className="relative z-20">
       <div className="splash">
         <div className="splash-scene">
           <img src="/art/hero-key-art.webp" alt="The survivor racing through the forest with walkers close behind"
@@ -57,7 +57,7 @@ export function Hero() {
         </div>
         <div className="splash-frame">
           <div className="splash-copy">
-            <GravewalkLogo />
+            <ZomblitzLogo />
             <h1>THE DEAD NEVER STOP.<br />NEITHER SHOULD YOU.</h1>
             <p>Survive the horde. Evolve your arsenal.<br />Become humanity's last hope.</p>
             <div className="splash-buttons">

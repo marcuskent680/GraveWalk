@@ -43,7 +43,7 @@ const steps = [
 ]
 
 const shots = [
-  { src: "/screenshots/menu.webp", label: "Main menu", caption: "Launch the expedition from the live menu." },
+  { src: "/screenshots/zomblitz-menu.svg", label: "Main menu", caption: "Launch the expedition from the live menu." },
   { src: "/screenshots/forest-horde.webp", label: "Forest horde", caption: "Top-down survival in Evergreen Forests." },
   { src: "/screenshots/ice-fight.webp", label: "Ice fight", caption: "Hold the Frozen Wilderness against fast packs." },
   { src: "/screenshots/desert-run.webp", label: "Desert run", caption: "Kite the horde across Desert Wastelands." },
@@ -154,7 +154,7 @@ export function Gameplay() {
             <div className="panel-inset mt-5 w-full p-4 text-center">
               <span className="chip chip-soon">Upcoming trailer</span>
               <p className="mt-2 text-sm text-[#c9d8ea]">
-                A gameplay trailer slot is reserved here. Screenshots above are genuine captures from the live Gravewalk build.
+                A gameplay trailer slot is reserved here. Screenshots above are genuine captures from the live Zomblitz build.
               </p>
             </div>
           </div>

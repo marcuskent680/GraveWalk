@@ -1,9 +1,9 @@
-/** Live Gravewalk metadata hydrated from the extracted game build. */
-export const PLAY_URL = "https://gravewalk-expedition.maroonbrass257.chatgpt.site" as const
+/** Live Zomblitz metadata hydrated from the extracted game build. */
+export const PLAY_URL = "https://zomblitz.maroonbrass257.chatgpt.site" as const
 
 export const gameMeta = {
-  "title": "GRAVEWALK",
-  "liveUrl": "https://gravewalk-expedition.maroonbrass257.chatgpt.site",
+  "title": "ZOMBLITZ",
+  "liveUrl": "https://zomblitz.maroonbrass257.chatgpt.site",
   "extractedAt": "2026-12-26T16:06:37.223Z",
   "roundDurationSeconds": 480,
   "roundDurationLabel": "8 minutes + enclosed final boss arena",

@@ -3,7 +3,7 @@ import { Menu, Volume2, VolumeX, X, Play } from "lucide-react"
 import { PLAY_URL } from "../../data/gameMeta"
 import { useApp } from "../../context/AppContext"
 import { Button3D } from "../ui/Button3D"
-import { GravewalkLogo } from "../icons/GravewalkLogo"
+import { ZomblitzLogo } from "../icons/ZomblitzLogo"
 
 const links = ["Home", "Gameplay", "Arsenal", "Mastery", "World", "Equipment", "Updates"]
 
@@ -68,7 +68,7 @@ export function Navbar() {
       <div className="nav-inner" onClick={event => {
           if (event.target instanceof Element && event.target.closest("a")) setOpen(false)
         }}>
-        <GravewalkLogo compact onCrystalClick={onCrystal} />
+        <ZomblitzLogo compact onCrystalClick={onCrystal} />
         <div className="nav-actions">
           <button type="button" className="sound-btn" onClick={toggleMute} aria-pressed={!muted}
             aria-label={muted ? "Unmute interface sounds" : "Mute interface sounds"}>

@@ -90,7 +90,7 @@ export function World() {
               className={`panel overflow-hidden text-left ${regionId === item.id ? "ring-4 ring-[#32D9FF]" : ""}`}
             >
               <div className="relative aspect-[2.25]">
-                <img loading="lazy" decoding="async" src={item.art} alt="" className="h-full w-full object-cover" />
+                <img loading="lazy" decoding="async" src={item.art} alt={`${item.name} region artwork`} className="h-full w-full object-cover" />
                 <span className={`chip absolute left-3 top-3 ${item.status === "available" ? "chip-live" : "chip-soon"}`}>
                   {item.status === "available" ? "Playable Now" : "Concept Region (Upcoming)"}
                 </span>
@@ -110,7 +110,7 @@ export function World() {
         </div>
 
         <div className="panel relative mt-6 overflow-hidden">
-          <img loading="lazy" decoding="async" key={region.id} src={region.art} alt={region.name} className="h-64 w-full object-cover sm:h-80" />
+          <img loading="lazy" decoding="async" key={region.id} src={region.art} alt={`${region.name} landscape in Zomblitz`} className="h-64 w-full object-cover sm:h-80" />
           <RegionFx kind={fxByRegion[region.id] ?? "leaves"} />
           <div className="absolute inset-0 bg-gradient-to-t from-[#101D32] via-transparent to-transparent" />
           <div className="relative p-5">
@@ -137,7 +137,7 @@ export function World() {
             <div className="mt-4 flex flex-wrap items-end gap-2 sm:gap-4">
               {enemies.map((enemy) => (
                 <figure key={enemy.name} className="text-center">
-                  <img loading="lazy" decoding="async" src={enemy.src} alt="" className="enemy-face" />
+                  <img loading="lazy" decoding="async" src={enemy.src} alt={`${enemy.name} enemy portrait`} className="enemy-face" />
                   <figcaption className="text-xs text-[#d7e7f7]">{enemy.name}</figcaption>
                 </figure>
               ))}
@@ -178,7 +178,7 @@ export function World() {
                   aria-pressed={bossIndex === item.index}
                   onClick={() => setBossIndex(item.index)}
                 >
-                  <img loading="lazy" decoding="async" src={portrait(item.index)} alt="" className="aspect-square w-full" />
+                  <img loading="lazy" decoding="async" src={portrait(item.index)} alt={`${item.name} boss portrait`} className="aspect-square w-full" />
                   <div className="p-3">
                     <p className="font-display text-2xl text-[#FFBE32]">{item.name}</p>
                     <p className="text-xs uppercase text-[#b7c9dc]">Motif: {item.motif}</p>
@@ -202,7 +202,7 @@ export function World() {
           </div>
           <div className="panel boss-pick mt-4 grid gap-4 p-5 sm:grid-cols-[200px_1fr]" aria-live="polite">
             <div className="flex items-center justify-center rounded-2xl border-[3px] border-[#07111F] p-4" style={{ background: boss.primaryColor }}>
-              <img loading="lazy" decoding="async" key={boss.index} src={portrait(boss.index)} alt={boss.name} className="w-48 rounded-xl" />
+              <img loading="lazy" decoding="async" key={boss.index} src={portrait(boss.index)} alt={`${boss.name} final boss portrait`} className="w-48 rounded-xl" />
             </div>
             <div>
               <p className="chip chip-soon">Motif: {boss.motif}</p>

@@ -1,5 +1,5 @@
 /**
- * GRAVEWALK news, patch notes, and roadmap.
+ * ZOMBLITZ news, patch notes, and roadmap.
  *
  * Marcus: edit the arrays below. Keep copy grounded in real live features.
  * Leave dates, player counts, review scores, and community stats blank unless the studio publishes them.

@@ -21,7 +21,7 @@ export function Footer() {
         <div>
           <GravewalkLogo compact onCrystalClick={onCrystal} />
           <p className="mt-3 max-w-md text-sm text-[#b7c9dc]">
-            Official GRAVEWALK site. Cartoon top-down zombie survival roguelite. Play free in your browser.
+            Official ZOMBLITZ site. Cartoon top-down zombie survival roguelite. Play free in your browser.
           </p>
           {secretQuote ? <p className="mt-2 font-chunky text-[#FFBE32]">{secretQuote}</p> : null}
         </div>

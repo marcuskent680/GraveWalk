@@ -26,14 +26,14 @@ export function Hero() {
   const share = async () => {
     play("click")
     const payload = {
-      title: "GRAVEWALK",
-      text: "The dead never stop. Neither should you. Play GRAVEWALK free.",
+      title: "ZOMBLITZ",
+      text: "The dead never stop. Neither should you. Play ZOMBLITZ free.",
       url: PLAY_URL,
     }
     try {
       if (navigator.share) {
         await navigator.share(payload)
-        showToast("Thanks for sharing GRAVEWALK")
+        showToast("Thanks for sharing ZOMBLITZ")
         return
       }
     } catch (error) {
@@ -48,10 +48,10 @@ export function Hero() {
   }
 
   return (
-    <section id="home" aria-label="Gravewalk" className="relative z-20">
+    <section id="home" aria-label="Zomblitz" className="relative z-20">
       <div className="splash">
         <div className="splash-scene">
-          <img src="/art/hero-key-art.webp" alt="The survivor racing through the forest with walkers close behind"
+          <img src="/art/hero-key-art.webp" alt="Zomblitz key art: the survivor racing through the forest with walkers close behind"
             width="1983" height="793" fetchPriority="high" />
           <EmberField count={12} crystals={false} />
         </div>

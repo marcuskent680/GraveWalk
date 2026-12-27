@@ -128,11 +128,11 @@ export function Mastery() {
         <SectionHeading
           kicker="Build simulator"
           title="Mastery Tree Simulator"
-          copy="Experiment freely. This demo does not affect your live Gravewalk save."
+          copy="Experiment freely. This demo does not affect your live Zomblitz save."
         />
         <div className="mb-4 flex flex-wrap items-center gap-2">
           <span className="chip chip-soon">Build Simulator</span>
-          <p className="text-sm text-[#c9d8ea]">Build Simulator — experiment freely. This demo does not affect your live Gravewalk save.</p>
+          <p className="text-sm text-[#c9d8ea]">Build Simulator — experiment freely. This demo does not affect your live Zomblitz save.</p>
         </div>
         <div className="mb-5 grid grid-cols-2 gap-3 lg:grid-cols-4">
           <AnimatedCount value={masteryTotals.trees} label="Skill Trees" />

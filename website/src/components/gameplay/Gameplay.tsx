@@ -43,10 +43,10 @@ const steps = [
 ]
 
 const shots = [
-  { src: "/screenshots/menu.webp", label: "Main menu", caption: "Launch the expedition from the live menu." },
-  { src: "/screenshots/forest-horde.webp", label: "Forest horde", caption: "Top-down survival in Evergreen Forests." },
-  { src: "/screenshots/ice-fight.webp", label: "Ice fight", caption: "Hold the Frozen Wilderness against fast packs." },
-  { src: "/screenshots/desert-run.webp", label: "Desert run", caption: "Kite the horde across Desert Wastelands." },
+  { src: "/screenshots/menu.webp", label: "Zomblitz main menu", caption: "Launch the expedition from the live menu." },
+  { src: "/screenshots/forest-horde.webp", label: "Zomblitz forest horde", caption: "Top-down survival in Evergreen Forests." },
+  { src: "/screenshots/ice-fight.webp", label: "Zomblitz ice fight", caption: "Hold the Frozen Wilderness against fast packs." },
+  { src: "/screenshots/desert-run.webp", label: "Zomblitz desert run", caption: "Kite the horde across Desert Wastelands." },
 ]
 
 export function Gameplay() {
@@ -110,7 +110,7 @@ export function Gameplay() {
             <div className="mt-3 grid gap-3 sm:grid-cols-3">
               {survivalTrials.map((trial, i) => (
                 <div key={trial.name} className="panel-inset trial-card p-3">
-                  <img alt="" loading="lazy" src={`/portraits/portrait-${["walker", "runner", "brute"][i]}-toon.webp`} className="enemy-face mb-2" />
+                  <img alt={`${["Walker", "Runner", "Brute"][i]} portrait for the ${trial.name} survival trial`} loading="lazy" src={`/portraits/portrait-${["walker", "runner", "brute"][i]}-toon.webp`} className="enemy-face mb-2" />
                   <p className="font-chunky font-extrabold text-[#FFBE32]">{trial.name}</p>
                   <p className="text-sm text-[#c9d8ea]">{trial.desc}</p>
                 </div>
@@ -154,7 +154,7 @@ export function Gameplay() {
             <div className="panel-inset mt-5 w-full p-4 text-center">
               <span className="chip chip-soon">Upcoming trailer</span>
               <p className="mt-2 text-sm text-[#c9d8ea]">
-                A gameplay trailer slot is reserved here. Screenshots above are genuine captures from the live Gravewalk build.
+                A gameplay trailer slot is reserved here. Screenshots above are genuine captures from the live Zomblitz build.
               </p>
             </div>
           </div>

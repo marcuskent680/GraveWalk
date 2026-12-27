@@ -23,6 +23,7 @@ const boot = entry.indexOf('  try { boot(); }')
 assert(boot > 0)
 vm.runInContext(entry.slice(0, boot) + `
   globalThis.test = {
+    finalBossHealth,
     lootPool, spendDiamonds, foundItem, miniKinds, STAGES, routeClear, chapterEvents, packSave, checkSave,
     pacing(i, t) {
       stageIndex = i
@@ -39,6 +40,7 @@ assert.equal(chapters.length, 100)
 assert.equal(api.miniKinds.length, 8)
 const previous = []
 for (let i = 0; i < chapters.length; i++) {
+  assert.equal(api.finalBossHealth(i), 2 * Math.round(3900 + 51960 * i / 99))
   const events = api.chapterEvents(i)
   const minis = events.filter(e => e.kind === 'mini')
   const waves = events.filter(e => e.kind === 'horde')

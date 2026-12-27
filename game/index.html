@@ -294,6 +294,11 @@ em{font-style:normal;color:#8df1ff;margin-left:4px}
 .red,.cross{background:linear-gradient(#ff8062,#e53831);box-shadow:0 2px #0c192b,inset 0 2px #ffb597,inset 0 -3px #a02525;color:white;text-shadow:0 2px #a02525}
 .cross{position:absolute;right:0;top:0;width:39px;height:39px;min-height:0;padding:0 0 5px;font:700 31px/1 Round,sans-serif;border-radius:11px}
 .wide{width:100%;margin:7px 0}
+.mix-controls{border-radius:14px;padding:5px 12px;background:#112a48;box-shadow:inset 0 2px 4px #06193299;margin:7px 0}
+.mix-controls label{display:grid;grid-template-columns:60px minmax(70px,1fr) 44px;align-items:center;gap:8px;color:#f7f4e9;text-align:left;font:19px Head,sans-serif}
+.mix-controls input[type=range]{width:100%;min-width:0;height:39px;accent-color:#ffca33;cursor:pointer;touch-action:pan-y;margin:0}
+.mix-controls output{text-align:right;color:#ffe684;font:17px Head,sans-serif}
+.mix-controls input:focus-visible{outline:2px solid #ffdb63;outline-offset:1px}
 .plain .ico,.small .ico{width:22px;height:22px}
 .textbtn{padding:14px;color:#f5bab0}
 .small{font-size:clamp(16px,4.5cqw,21px);padding:6px 10px 9px;min-width:66px;min-height:43px;border-radius:11px}
@@ -953,7 +958,7 @@ button.route-loot{display:block;width:100%;text-align:center}.route-loot small{d
    <div class="panel scroll">
     <h2>Paused</h2><p id="where"></p>
     <div id="run-stats"></div><div id="run-bag"></div>
-    <div class="pair"><button data-act="sound" id="btn-mute-pause" class="plain"></button><button data-act="quit" id="btn-quit" class="plain">End run</button></div>
+    <div id="pause-mix"></div><div class="pair"><button data-act="sound" id="btn-mute-pause" class="plain"></button><button data-act="quit" id="btn-quit" class="plain">End run</button></div>
     <button data-act="resume" id="btn-resume" class="action">Resume</button>
     <div id="confirm-quit" hidden><p>Leave this run and bank your rewards?</p><div class="pair"><button class="plain" data-act="cancel">Cancel</button><button class="action red" data-act="leave">Leave</button></div></div>
    </div>
@@ -974,246 +979,190 @@ button.route-loot{display:block;width:100%;text-align:center}.route-loot small{d
 </div>
 
 <script>
-/* Procedural Web Audio. No sample files. */
-(function (root) {
+/* Zomblitz music & effects. Only enable audio after a player gesture. */
+(function(root){
   'use strict';
-
-  var SFX = {
-    muted: false,
-    recent: [],
-    _ctx: null,
-    _master: null,
-    _comp: null,
-    _noise: null,
-    _last: {},
-    _voices: 0,
-
-    unlock: function () {
-      var AC = root.AudioContext || root.webkitAudioContext;
-      if (!AC) return;
-      if (!this._ctx) {
-        this._ctx = new AC();
-        this._master = this._ctx.createGain();
-        this._master.gain.value = this.muted ? 0 : 0.22;
-        this._comp = this._ctx.createDynamicsCompressor();
-        this._comp.threshold.value = -16;
-        this._comp.knee.value = 10;
-        this._comp.ratio.value = 6;
-        this._comp.attack.value = 0.003;
-        this._comp.release.value = 0.14;
-        this._master.connect(this._comp);
-        this._comp.connect(this._ctx.destination);
-        this._wind();
+  // family, cooldown (seconds), then [source, Hz, end Hz, length, peak, delay].
+  // Tonal layers use rounded attacks. Air and percussion use filtered noise.
+  const cues = {
+    shoot:   ['gun',.14, ['air',990,430,.065,.145], ['tone',189,91,.075,.086]],
+    minigun: ['gun',.15, ['air',870,540,.074,.12], ['tone',134,69,.09,.071]],
+    shotgun: ['gun',.22, ['air',840,155,.17,.26], ['tone',164,52,.16,.16], ['air',1300,620,.08,.09,.044]],
+    pew:     ['gun',.19, ['tone',406,188,.103,.062], ['air',1350,570,.075,.074]],
+    swish:   ['move',.35,['air',1370,470,.174,.093]],
+    whoosh:  ['move',.33,['air',420,1150,.23,.113],['tone',175,108,.19,.04]],
+    boom:    ['blast',.29,['air',355,90,.34,.29],['tone',108,48,.34,.22]],
+    explode: ['blast',.33,['air',510,141,.3,.31],['tone',136,42,.37,.21]],
+    whoomph: ['blast',.36,['tone',152,54,.3,.17],['air',580,164,.24,.19]],
+    growl:   ['grunt',.75,['reed',125,76,.32,.091],['tone',98,64,.27,.092,.032]],
+    thud:    ['hit',.19,['tone',131,64,.12,.125],['air',384,180,.112,.125]],
+    hit:     ['hit',.18,['air',920,513,.067,.084]],
+    squelch: ['hit',.32,['air',477,850,.076,.096],['tone',165,201,.06,.048]],
+    splat:   ['hit',.23,['air',758,268,.114,.13]],
+    pop:     ['hit',.21,['tone',211,103,.087,.096],['air',820,505,.091,.065]],
+    gem:     ['reward',.28,['tone',481,551,.116,.061],['tone',727,775,.08,.026,.03]],
+    counter: ['zone',.6,['air',1200,663,.044,.083],['air',1000,510,.054,.08,.08]],
+    fallout: ['zone',.74,['reed',203,70,.65,.12],['tone',99,46,.85,.2]],
+    lock:    ['aim',.46,['tone',331,480,.142,.075]],
+    orbital: ['laser',.32,['air',1704,411,.25,.175],['tone',557,118,.219,.092],['tone',156,52,.29,.16,.027]],
+    sweep:   ['laser',.56,['reed',218,100,.484,.081],['air',1180,470,.41,.13]],
+    crack:   ['spark',.31,['air',1778,421,.133,.218],['tone',487,89,.125,.078]],
+    impact:  ['heavy',.36,['air',342,104,.39,.32],['tone',109,43,.48,.21]],
+    slam:    ['heavy',.36,['tone',152,55,.261,.19],['air',585,119,.25,.229]],
+    hurt:    ['danger',.38,['reed',231,71,.235,.19],['air',763,210,.189,.25],['tone',119,64,.189,.12,.085]],
+    boss:    ['danger',.68,['tone',121,58,.71,.22],['reed',97,61,.54,.121],['air',568,123,.46,.23]],
+    horde:   ['danger',.7,['reed',172,128,.24,.11],['tone',149,91,.38,.14,.17]],
+    pick:    ['tap',.105,['tone',370,268,.071,.104],['air',1230,680,.04,.067]],
+    buy:     ['success',.18,['tone',441,440,.12,.11],['tone',659,659,.162,.082,.089]],
+    level:   ['success',.25,['tone',330,330,.18,.121],['tone',494,494,.184,.105,.085],['tone',659,659,.28,.082,.175]],
+    evolve:  ['success',.32,['air',450,1350,.29,.131],['tone',293,293,.237,.11],['tone',440,440,.252,.11,.101],['tone',740,740,.38,.092,.198]],
+    super:   ['success',.25,['tone',262,392,.15,.121],['tone',523,587,.24,.102,.111]],
+    chest:   ['success',.22,['tone',392,392,.165,.104],['tone',494,494,.195,.09,.082],['tone',784,784,.28,.068,.151]],
+    rank:    ['success',.24,['tone',392,392,.182,.12],['tone',587,587,.262,.118,.118]],
+    win:     ['finish',.8,['tone',262,262,.34,.122],['tone',392,392,.28,.13,.107],['tone',523,523,.282,.104,.207],['tone',659,659,.44,.117,.33]],
+    die:     ['finish',.8,['reed',293,246,.28,.113],['tone',196,146,.45,.116,.164]]
+  };
+  const allowed=new Set(['lobby','forest','ice','desert','boss']);
+  const last=Object.create(null), gains={music:37,effects:59};
+  const key='zomblitz-audio-v1';
+  try {
+    const saved=JSON.parse(localStorage.getItem(key));
+    for(const k of Object.keys(gains))if(Number.isInteger(saved?.[k])&&saved[k]>=0&&saved[k]<=100)gains[k]=saved[k];
+  } catch {}
+  let ctx,master,music,fx,noise,track='lobby',current=null,pending=null;
+  let pause=false,hidden=!!document.hidden,contextReady=false,request=0;
+  let quietUntil=0,active=0;
+  const pool=new Map();
+  function volume(param,v,seconds=.035){
+    const now=ctx.currentTime;
+    param.cancelScheduledValues(now);
+    param.setTargetAtTime(v,now,seconds);
+  }
+  function levels(){
+    if(!ctx)return;
+    volume(master.gain,SFX.muted||hidden?0:1);
+    volume(music.gain,(gains.music/100)*.86*(pause ? .2 : 1),.09);
+    volume(fx.gain,gains.effects/100);
+  }
+  function fadeOut(){
+    const old=current;if(!old)return;
+    current=null;volume(old.fade.gain,0,.09);
+    try{old.source.stop(ctx.currentTime+.5)}catch{}
+  }
+  function sync(){
+    if(!ctx||!contextReady)return;
+    const wanted=(!SFX.muted&&gains.music>0&&!hidden)?track:null;
+    if(pending&&pending.name!==wanted){request++;pending.controller.abort();pending=null}
+    if(!wanted){if(!hidden)fadeOut();return}
+    if(current?.name===wanted||pending?.name===wanted)return;
+    const id=++request,controller=new AbortController();
+    pending={name:wanted,controller};
+    const url='audio/'+wanted+'.mp3';
+    async function start(){
+      let source,media;
+      // Local downloads can play an adjacent audio folder without fetch.
+      if(location.protocol==='file:'){
+        media=new Audio(url);media.loop=true;source=ctx.createMediaElementSource(media);
+      }else{
+        let data=pool.get(wanted);
+        if(!data){
+          const r=await fetch(url,{signal:controller.signal});
+          if(!r.ok)throw Error('audio unavailable');
+          data=await ctx.decodeAudioData(await r.arrayBuffer());
+          if(request!==id)return;
+          pool.set(wanted,data);
+          if(pool.size>2)pool.delete(pool.keys().next().value);
+        }
+        source=ctx.createBufferSource();source.buffer=data;source.loop=true;
       }
-      if (this._ctx.state === 'suspended') this._ctx.resume();
-    },
-
-    setMuted: function (muted) {
-      this.muted = !!muted;
-      if (this._master) this._master.gain.value = this.muted ? 0 : 0.22;
-    },
-
-    _buffer: function () {
-      if (this._noise) return this._noise;
-      var len = this._ctx.sampleRate;
-      var buf = this._ctx.createBuffer(1, len, this._ctx.sampleRate);
-      var d = buf.getChannelData(0);
-      var i;
-      for (i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
-      this._noise = buf;
-      return buf;
-    },
-
-    _wind: function () {
-      var src = this._ctx.createBufferSource();
-      src.buffer = this._buffer();
-      src.loop = true;
-      var filter = this._ctx.createBiquadFilter();
-      filter.type = 'lowpass';
-      filter.frequency.value = 240;
-      var g = this._ctx.createGain();
-      g.gain.value = 0.018;
-      src.connect(filter);
-      filter.connect(g);
-      g.connect(this._master);
-      src.start();
-    },
-
-    _tone: function (freq, dur, type, gain, delay, slide) {
-      var t0 = this._ctx.currentTime + (delay || 0);
-      var o = this._ctx.createOscillator();
-      var g = this._ctx.createGain();
-      o.type = type || 'sine';
-      o.frequency.setValueAtTime(Math.max(30, freq), t0);
-      if (slide) o.frequency.exponentialRampToValueAtTime(Math.max(30, slide), t0 + dur);
-      g.gain.setValueAtTime(Math.max(0.0001, gain), t0);
-      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
-      o.connect(g);
-      g.connect(this._master);
-      o.start(t0);
-      o.stop(t0 + dur + 0.02);
-    },
-
-    _burst: function (dur, gain, delay, freq, q) {
-      var t0 = this._ctx.currentTime + (delay || 0);
-      var src = this._ctx.createBufferSource();
-      src.buffer = this._buffer();
-      var filter = this._ctx.createBiquadFilter();
-      filter.type = 'bandpass';
-      filter.frequency.setValueAtTime(freq || 900, t0);
-      filter.frequency.exponentialRampToValueAtTime(Math.max(80, (freq || 900) * 0.45), t0 + dur);
-      filter.Q.value = q || 0.7;
-      var g = this._ctx.createGain();
-      g.gain.setValueAtTime(gain, t0);
-      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
-      src.connect(filter);
-      filter.connect(g);
-      g.connect(this._master);
-      src.start(t0);
-      src.stop(t0 + dur + 0.02);
-    },
-
-    _voice: function (max) {
-      if (this._voices >= max) return false;
-      this._voices += 1;
-      var self = this;
-      root.setTimeout(function () { self._voices = Math.max(0, self._voices - 1); }, 80);
-      return true;
-    },
-
-    _note: function (name) {
-      this.recent.push(name);
-      if (this.recent.length > 60) this.recent.shift();
-    },
-
-    play: function (name) {
-      this.unlock();
-      this._note(name);
-      if (this.muted || !this._ctx) return;
-      var now = this._ctx.currentTime;
-      var gap = 0.045;
-      if (name === 'shoot' || name === 'minigun' || name === 'pew') gap = 0.055;
-      else if (name === 'squelch') gap = 0.22;
-      else if (name === 'swish') gap = 0.09;
-      else if (name === 'splat') gap = 0.08;
-      if (this._last[name] && now - this._last[name] < gap) return;
-      if ((name === 'shoot' || name === 'minigun' || name === 'pew') && !this._voice(6)) return;
-      this._last[name] = now;
-      var wobble = 0.92 + Math.random() * 0.16;
-      if (name === 'shoot') {
-        this._burst(0.07, 0.11, 0, 1800 * wobble, 0.6);
-        this._tone(180 * wobble, 0.06, 'triangle', 0.05, 0, 70);
-      } else if (name === 'shotgun') {
-        this._burst(0.16, 0.16, 0, 420, 0.5);
-        this._tone(90, 0.12, 'sine', 0.06, 0, 40);
-      } else if (name === 'minigun') {
-        this._burst(0.035, 0.05, 0, 2200 * wobble, 0.8);
-        this._tone(240 * wobble, 0.03, 'square', 0.02, 0, 140);
-      } else if (name === 'pew') {
-        this._tone(880 * wobble, 0.05, 'square', 0.03, 0, 420);
-      } else if (name === 'whoosh') {
-        this._burst(0.18, 0.06, 0, 900, 0.4);
-        this._tone(220, 0.16, 'sawtooth', 0.025, 0, 80);
-      } else if (name === 'explode' || name === 'boom') {
-        this._burst(0.28, 0.12, 0, 240, 0.45);
-        this._tone(70, 0.32, 'sine', 0.06, 0, 36);
-      } else if(name==='lock'){
-        this._tone(510,.14,'sine',.082,0,1440);
-      } else if(name==='orbital'){
-        this._burst(.165,.104,0,2220,.96);
-        this._tone(1200,.184,'triangle',.101,0,104);
-        this._tone(159,.26,'sine',.19,.01,43);
-        this._tone(704,.31,'sine',.038,.024,356);
-      } else if(name==='sweep'){
-        this._tone(247,.46,'triangle',.075,0,105);
-        this._burst(.39,.048,0,1750,.54);
-      } else if(name==='fallout'){
-        this._tone(384,.64,'triangle',.119,.02,78);
-        this._tone(73,.82,'sine',.14,0,38);
-      } else if(name==='counter'){
-        this._burst(.034,.06,0,2700,.64);
-        this._burst(.046,.036,.071,1850,.72);
-      } else if (name === 'crack') {
-        this._burst(0.09, 0.1, 0, 3200, 1.2);
-        this._tone(1400, 0.08, 'sawtooth', 0.03, 0, 180);
-      } else if (name === 'whoomph') {
-        this._burst(0.2, 0.08, 0, 300, 0.4);
-        this._tone(160, 0.18, 'triangle', 0.04, 0, 60);
-      } else if (name === 'swish') {
-        this._burst(0.08, 0.045, 0, 1600 * wobble, 1.4);
-      } else if (name === 'squelch') {
-        this._burst(0.06, 0.04, 0, 700, 0.8);
-      } else if (name === 'splat') {
-        this._burst(0.05, 0.06, 0, 1100, 0.7);
-      } else if (name === 'pop') {
-        this._burst(0.12, 0.08, 0, 500, 0.6);
-        this._tone(200, 0.08, 'sine', 0.04, 0.02, 80);
-      } else if (name === 'thud') {
-        this._tone(78, 0.16, 'sine', 0.07, 0, 40);
-        this._burst(0.1, 0.06, 0, 180, 0.5);
-      } else if (name === 'growl') {
-        this._tone(110, 0.22, 'sawtooth', 0.035, 0, 55);
-      } else if (name === 'impact') {
-        this._burst(0.34, 0.14, 0, 160, 0.4);
-        this._tone(52, 0.4, 'sine', 0.07, 0, 28);
-      } else if (name === 'gem') {
-        var streak = 0;
-        if (this._last._gemAt && now - this._last._gemAt < 0.38) streak = (this._gemStreak || 0) + 1;
-        this._gemStreak = streak;
-        this._last._gemAt = now;
-        var pitch = 740 * Math.pow(1.07, Math.min(10, streak));
-        this._tone(pitch, 0.07, 'sine', 0.045, 0, pitch * 1.4);
-      } else if (name === 'level') {
-        this._tone(523, 0.09, 'triangle', 0.05);
-        this._tone(659, 0.09, 'triangle', 0.05, 0.08);
-        this._tone(784, 0.1, 'triangle', 0.05, 0.16);
-        this._tone(1046, 0.18, 'triangle', 0.055, 0.26);
-      } else if (name === 'evolve') {
-        this._tone(392, 0.1, 'sawtooth', 0.04);
-        this._tone(587, 0.1, 'triangle', 0.05, 0.08);
-        this._tone(784, 0.12, 'triangle', 0.055, 0.16);
-        this._tone(1174, 0.28, 'sine', 0.05, 0.26);
-        this._burst(0.2, 0.05, 0.1, 1400, 0.6);
-      } else if (name === 'chest') {
-        this._tone(660, 0.08, 'triangle', 0.05);
-        this._tone(880, 0.1, 'triangle', 0.05, 0.07);
-        this._tone(1320, 0.16, 'sine', 0.045, 0.14);
-      } else if (name === 'horde') {
-        this._tone(196, 0.18, 'sawtooth', 0.04, 0, 90);
-        this._tone(146, 0.28, 'triangle', 0.045, 0.12, 70);
-      } else if (name === 'hit') this._burst(0.04, 0.03, 0, 1400);
-      else if(name==='hurt'){
-        this._burst(.12,.19,0,760,.6);
-        this._tone(205,.24,'triangle',.22,0,47);
-        this._tone(115,.15,'sine',.11,.105,53);
+      if(request!==id)return;
+      const fade=ctx.createGain();fade.gain.value=0;
+      source.connect(fade);fade.connect(music);
+      fadeOut();
+      const item={name:wanted,source,fade};
+      current=item;
+      if(media){
+        item.source={stop(){setTimeout(()=>{media.pause();source.disconnect();fade.disconnect()},510)}};
+        media.play().catch(()=>{if(current===item)fadeOut()});
+      }else{
+        source.onended=()=>{source.disconnect();fade.disconnect()};
+        source.start(ctx.currentTime+.05);
       }
-      else if (name === 'boss') {
-        this._burst(0.35, 0.08, 0, 180, 0.4);
-        this._tone(70, 0.45, 'sawtooth', 0.05);
-      } else if (name === 'slam') this._burst(0.14, 0.07, 0, 180, 0.5);
-      else if (name === 'super') {
-        this._tone(440, 0.08, 'square', 0.035);
-        this._tone(660, 0.1, 'square', 0.035, 0.06);
-        this._tone(880, 0.14, 'triangle', 0.04, 0.12);
-      } else if (name === 'pick') this._tone(960, 0.06, 'sine', 0.04);
-      else if (name === 'buy') this._tone(880, 0.07, 'triangle', 0.04);
-      else if (name === 'win') {
-        this._tone(523, 0.09, 'triangle', 0.05);
-        this._tone(659, 0.09, 'triangle', 0.05, 0.09);
-        this._tone(784, 0.09, 'triangle', 0.05, 0.18);
-        this._tone(1046, 0.2, 'triangle', 0.05, 0.27);
-      } else if (name === 'die') {
-        this._tone(330, 0.12, 'sawtooth', 0.04);
-        this._tone(220, 0.16, 'triangle', 0.035, 0.1);
-      } else if (name === 'rank') {
-        this._tone(523, 0.1, 'triangle', 0.045);
-        this._tone(784, 0.16, 'triangle', 0.045, 0.1);
+      volume(fade.gain,1,.19);
+    }
+    start().catch(()=>{if(request===id)fadeOut()}).finally(()=>{if(request===id)pending=null});
+  }
+  function unlock(){
+    if(hidden||SFX.muted)return;
+    try{
+      if(!ctx){
+        const AC=root.AudioContext||root.webkitAudioContext;if(!AC)return;
+        ctx=new AC();
+        master=ctx.createGain();music=ctx.createGain();fx=ctx.createGain();
+        const comp=ctx.createDynamicsCompressor();
+        comp.threshold.value=-13;comp.ratio.value=4;comp.attack.value=.006;comp.release.value=.19;
+        music.connect(master);fx.connect(master);master.connect(comp);comp.connect(ctx.destination);
+        const samples=Math.ceil(ctx.sampleRate*1.15);
+        noise=ctx.createBuffer(1,samples,ctx.sampleRate);
+        const wave=noise.getChannelData(0);
+        let seed=147;
+        for(let i=0;i<samples;i++){seed=(Math.imul(seed,1664525)+1013904223)>>>0;wave[i]=seed/2147483648-1}
+        master.gain.value=0;fx.gain.value=gains.effects/100;music.gain.value=gains.music/100*.86;
+        contextReady=true;levels()
       }
+      if(ctx.state!=='running')ctx.resume().catch(()=>{});
+      sync()
+    }catch{}
+  }
+  function layer([kind,hz,to,dur,amp,delay=0],pitch,room){
+    const t=ctx.currentTime+delay;
+    const env=ctx.createGain(),at=t+Math.min(.009,dur*.09);
+    const n=kind==='air',node=n?ctx.createBufferSource():ctx.createOscillator();
+    let filter;
+    if(n){
+      node.buffer=noise;filter=ctx.createBiquadFilter();
+      filter.type='bandpass';filter.Q.value=.76;node.connect(filter);filter.connect(env)
+    }else{node.type=kind==='reed'?'triangle':'sine';node.connect(env)}
+    const freq=(filter||node).frequency;
+    freq.setValueAtTime(hz*pitch,t);freq.exponentialRampToValueAtTime(to*pitch,t+dur);
+    env.gain.setValueAtTime(0,t);env.gain.linearRampToValueAtTime(amp*room,at);
+    env.gain.exponentialRampToValueAtTime(.00015,t+dur);
+    env.gain.linearRampToValueAtTime(0,t+dur+.009);env.connect(fx);
+    node.onended=()=>{active--;node.disconnect();filter?.disconnect();env.disconnect()};
+    if(n)node.start(t,Math.random()*.19);else node.start(t);
+    active++;node.stop(t+dur+.012);
+  }
+  function play(id){
+    if(!contextReady||!gains.effects||SFX.muted||hidden||ctx.state!=='running')return;
+    const row=cues[id];if(!row)return;
+    const family=row[0],t=ctx.currentTime;
+    const alert=family==='danger'||family==='finish'||family==='success';
+    if(t-(last[family]??-1)<row[1]||(!alert&&(active>=11||t<quietUntil))||active>17)return;
+    if(alert)quietUntil=t+.155;
+    last[family]=t;
+    const room=alert?1:1/(1+.085*active);
+    const pitch=alert||family==='tap'?1:.96+Math.random()*.08;
+    for(let i=2;i<row.length;i++)layer(row[i],pitch,room);
+  }
+  const SFX=root.SFX={
+    muted:false,play,unlock,
+    setMuted(on){this.muted=!!on;levels();sync()},
+    scene(name){if(!allowed.has(name))return;pause=false;track=name;levels();sync()},
+    pause(on){pause=!!on;levels()},
+    get(k){return gains[k]},
+    adjust(k,v){
+      if(!Object.hasOwn(gains,k)||!Number.isFinite(v))return;
+      gains[k]=Math.round(Math.max(0,Math.min(100,v)));
+      try{localStorage.setItem(key,JSON.stringify(gains))}catch{}
+      levels();sync()
+    },
+    visibility(off){
+      hidden=off;levels();sync();
+      if(!ctx)return;
+      if(off)ctx.suspend().catch(()=>{});else if(!this.muted)unlock()
     }
   };
-
-  root.SFX = SFX;
-})(typeof window !== 'undefined' ? window : globalThis);
+})(window);
 
 </script>
 <script>
@@ -7563,6 +7512,8 @@ button.route-loot{display:block;width:100%;text-align:center}.route-loot small{d
   let arena=null;
   const EMERGE=.83, LAND=1.62, READY=2.08;
   const ease01=t=>{t=cut(t);return t*t*(3-2*t)};
+  // Round the old chapter curve first so every final boss has exactly double HP.
+  function finalBossHealth(index){return 2*Math.round(3900+51960*index/99)}
   function enterArena(){
     resetMinis();
     foul.length=0;
@@ -7591,12 +7542,13 @@ button.route-loot{display:block;width:100%;text-align:center}.route-loot small{d
     ZomblitzSkills.resetFx();
     boss=spawnZombie('boss',a.x,a.y,true);
     const power=stageIndex;
-    boss.maxHp=boss.hp=Math.round(3900+51960*power/99);
+    boss.maxHp=boss.hp=finalBossHealth(power);
     boss.r=41;boss.dmg=21+power*.72;boss.kx=boss.ky=boss.vx=boss.vy=0;
     boss.flash=0;boss.facing=Math.PI/2;boss.peak=true;
     // Reserve the actor but keep it out of all target lists while underground.
     a.enemy=boss;boss.alive=false;
     must('app').classList.add('arena');must('toast').classList.remove('show');
+    SFX.scene('boss');
     SFX.play('boss');
     rustleProps(a.x,a.y,320);
   }
@@ -10177,7 +10129,7 @@ function refreshChrome(){
 }
 function showMenu(tab) {
  if(!tabs.some(a=>a[0]===tab))tab='home';
- mode=tab;trial=-1;
+ mode=tab;trial=-1;SFX.scene('lobby');
  must('app').className='lobby '+tab;must('shell').classList.remove('hidden');
  ['hud','pause','summary','levelup','stick'].forEach(id=>must(id).classList.add('hidden'));
  closeModal();must('vignette').classList.remove('hurt');must('home').classList.toggle('hidden',tab!=='home');
@@ -10563,7 +10515,7 @@ function openModal(id,again=false){
  }else if(id==='recipes'){
   title='Evolution guide';html=guidePage();
  }else if(id==='settings'){
-  title='Settings';html=btn('performance',performanceLabel(),'plain wide')+'<p>Reduce background effects and resolution for smoother fights.</p>'+btn('sound','Sound · '+(d.muted?'Off':'On'),'plain wide')+btn('motion','Screen shake · '+(reduceMotion?'Off':'On'),'plain wide')+btn('numbers','Damage numbers · '+(e.quiet?'Off':'On'),'plain wide')+btn('backups','Save transfer','plain wide')+caption('Controls')+'<p>Drag anywhere, or use WASD or the arrow keys. Weapons fire automatically. Collect glowing drops to level up.</p><p>Press P to pause. Use 1, 2 or 3 to pick a skill.</p>'+btn('wipe','Reset progress','textbtn');
+  title='Settings';html=btn('performance',performanceLabel(),'plain wide')+'<p>Reduce background effects and resolution for smoother fights.</p>'+btn('sound','All sound · '+(d.muted?'Off':'On'),'plain wide')+mixControls()+btn('motion','Screen shake · '+(reduceMotion?'Off':'On'),'plain wide')+btn('numbers','Damage numbers · '+(e.quiet?'Off':'On'),'plain wide')+btn('backups','Save transfer','plain wide')+caption('Controls')+'<p>Drag anywhere, or use WASD or the arrow keys. Weapons fire automatically. Collect glowing drops to level up.</p><p>Press P to pause. Use 1, 2 or 3 to pick a skill.</p>'+btn('wipe','Reset progress','textbtn');
  }else if(id==='backups'){
   title='Save transfer';
   html='<p>Progress is saved in this browser. Download a copy to keep it safe or move it to another device.</p>'+saveSummary(d)+
@@ -10724,9 +10676,15 @@ function act(code){
  default:openModal(action)
  }
 }
+function mixControls(){
+ return '<div class="mix-controls">'+['music','effects'].map(k=>{
+  const v=SFX.get(k);
+  return '<label><span>'+(k==='music'?'Music':'Effects')+'</span><input type="range" data-volume="'+k+'" min="0" max="100" value="'+v+'" aria-valuetext="'+v+'%"><output>'+v+'%</output></label>';
+ }).join('')+'</div>';
+}
 function toggleAudio(){
  ZomblitzMeta.setMuted(!meta().muted);SFX.setMuted(meta().muted);refreshChrome();
- if(!meta().muted)SFX.play('level')
+ if(!meta().muted){SFX.unlock();SFX.play('pick')}
 }
 const buddyPictures={};
 function navigation(){
@@ -10745,7 +10703,7 @@ function navigation(){
  must('dust').innerHTML=Array.from({length:14},(_,i)=>`<i style="left:${(19*i+13)%98}%;top:${33+(73*i)%48}%;animation-delay:-${(i*1.76)%7}s;animation-duration:${5+i%4}s"></i>`).join('');
  document.addEventListener('click',ev=>{
   const b=ev.target.closest('[data-act]');
-  if(b&&!b.disabled){if(!meta().muted)SFX.play('pick');act(b.dataset.act)}
+  if(b&&!b.disabled){if(!meta().muted&&b.dataset.act!=='sound')SFX.play('pick');act(b.dataset.act)}
   if(ev.target===must('modal'))closeModal();
  });
  setInterval(()=>{if(popup==='patrol'&&patrol()!==Number(must('inside').dataset.amount)){must('inside').dataset.amount=patrol();openModal('patrol',true)}},2000);
@@ -10902,6 +10860,7 @@ function finish(win){
     lastPlayed = stageIndex;
     var stage = STAGES[stageIndex];themeIndex=stage.theme;
     useEnv(stage.env);
+    SFX.scene(stage.env);
     clearChunks();
     runSeed=(Math.random()*2147483647)|0;
     shuffleZones(stage.env, runSeed);
@@ -10987,7 +10946,7 @@ function finish(win){
     pointer.active = false;
     must('stick').classList.add('hidden');
     finish(win);
-    mode = 'summary';
+    mode = 'summary';SFX.scene('lobby');
     must('hud').classList.add('hidden');
     must('levelup').classList.add('hidden');
     must('pause').classList.add('hidden');
@@ -11122,12 +11081,13 @@ function finish(win){
 
   function setPaused(flag) {
     if (flag && mode === 'playing'&&!arena?.victory) {
-      pauseInfo(); mode = 'paused';
+      pauseInfo(); mode = 'paused';SFX.pause(true);
+      must('pause-mix').innerHTML=mixControls();
       must('pause').classList.remove('hidden');
       pointer.active = false;
       must('stick').classList.add('hidden');
     } else if (!flag && mode === 'paused') {
-      mode = 'playing';
+      mode = 'playing';SFX.pause(false);
       must('pause').classList.add('hidden');
       acc = 0;
     }
@@ -11260,7 +11220,17 @@ function finish(win){
   }
 
   function bind() {
-    document.addEventListener('pointerdown', function () { SFX.unlock(); }, { passive: true });
+    for(const type of ['pointerdown','pointerup','touchend'])document.addEventListener(type,()=>SFX.unlock(),{passive:true});
+    document.addEventListener('input',ev=>{
+      const r=ev.target;
+      if(!r.matches('input[data-volume]'))return;
+      SFX.adjust(r.dataset.volume,r.valueAsNumber);
+      r.nextElementSibling.textContent=r.value+'%';
+      r.setAttribute('aria-valuetext',r.value+'%');
+    });
+    document.addEventListener('change',ev=>{
+      if(ev.target.matches('input[data-volume="effects"]'))SFX.play('pick');
+    });
     navigation();
     window.addEventListener('pointerdown', function (e) {
       if(mode!=='playing'||e.target!==canvas)return;
@@ -11301,6 +11271,8 @@ function finish(win){
     window.addEventListener('pointerup', endPointer);
     window.addEventListener('pointercancel', endPointer);
     window.addEventListener('keydown', function (e) {
+      if(!e.repeat)SFX.unlock();
+      if(e.target.matches?.('input[type=range]') && e.key.startsWith('Arrow'))return;
       keys[e.code] = true;
       if(mode==='playing' && (e.code.indexOf('Arrow')===0||e.code==='Space'))e.preventDefault();
       if(popup){if(e.code==='Escape')closeModal();return;}
@@ -11321,7 +11293,10 @@ function finish(win){
     window.addEventListener('blur', function () { var k; for (k in keys) keys[k] = false; });
     window.addEventListener('resize', resize); if(window.ResizeObserver)new ResizeObserver(resize).observe(must('app'));
     if (window.visualViewport) window.visualViewport.addEventListener('resize', resize);
+    window.addEventListener('pagehide',()=>SFX.visibility(true));
+    window.addEventListener('pageshow',ev=>{if(ev.persisted)SFX.visibility(document.hidden)});
     document.addEventListener('visibilitychange', function () {
+      SFX.visibility(document.hidden);
       if (document.hidden && mode === 'playing') setPaused(true);
     });
     document.addEventListener('touchmove', function (e) {

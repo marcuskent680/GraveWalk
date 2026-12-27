@@ -13,7 +13,8 @@ Zomblitz is a cartoon-style top-down zombie survival roguelite: 100 campaign cha
 
 ```
 game/
-  index.html              Playable single-file HTML5 game
+  index.html              Playable HTML5 game with embedded sprites and effects
+  audio/                  Original lobby, forest, ice, desert and boss music
   data/game-data.json     Structured extract of live game data
                           (chapters, bosses, abilities, evolutions,
                           mastery trees, equipment, regions)
@@ -23,7 +24,9 @@ website/                  Official site (React + TypeScript + Vite + Tailwind CS
   public/                 Artwork, portraits, screenshots, favicons
 ```
 
-Open `game/index.html` in a browser to play the local build. Use `game/data/game-data.json` as the structured reference for chapters, bosses, abilities, evolutions, mastery, equipment, and regions.
+Serve `game/` as a static directory with `audio/` next to `index.html`. Use `game/data/game-data.json` as the structured reference for chapters, bosses, abilities, evolutions, mastery, equipment, and regions.
+
+Music starts on the first interaction. Set music and effects levels in Settings or during a pause. These levels stay on the device. The master mute preference travels with a save. Run `node game/tests/progression.cjs` and `node game/tests/audio.cjs` to check progression, final boss health, audio transitions and preferences.
 
 ## Saved progress
 

@@ -2,7 +2,7 @@
 
 Studio site for **ZOMBLITZ**, a cartoon-style top-down zombie survival roguelite. The playable build lives at:
 
-https://gravewalk-expedition.maroonbrass257.chatgpt.site
+https://zomblitz.maroonbrass257.chatgpt.site
 
 All Play Free / Play Now / Fullscreen Play actions use that URL.
 

@@ -1,0 +1,31 @@
+{
+  "name": "ZOMBLITZ",
+  "short_name": "ZOMBLITZ",
+  "description": "Play ZOMBLITZ free in your browser — a cartoon top-down zombie survival roguelite.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#101D32",
+  "theme_color": "#101D32",
+  "lang": "en-GB",
+  "icons": [
+    {
+      "src": "/favicon.png",
+      "sizes": "64x64",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/favicon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

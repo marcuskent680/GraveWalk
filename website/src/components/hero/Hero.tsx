@@ -51,7 +51,7 @@ export function Hero() {
     <section id="home" aria-label="Zomblitz" className="relative z-20">
       <div className="splash">
         <div className="splash-scene">
-          <img src="/art/hero-key-art.webp" alt="The survivor racing through the forest with walkers close behind"
+          <img src="/art/hero-key-art.webp" alt="Zomblitz key art: the survivor racing through the forest with walkers close behind"
             width="1983" height="793" fetchPriority="high" />
           <EmberField count={12} crystals={false} />
         </div>

@@ -12,7 +12,7 @@ interface Suggestion {
   text: string
 }
 
-const STORE_KEY = "gravewalk-suggestions"
+const STORE_KEY = "zomblitz-suggestions"
 
 export function Updates() {
   const { showToast } = useApp()

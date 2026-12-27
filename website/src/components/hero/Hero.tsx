@@ -4,7 +4,7 @@ import { PLAY_URL, gameMeta, liveHighlights } from "../../data/gameMeta"
 import { upcomingFeatures } from "../../data/news"
 import { useApp } from "../../context/AppContext"
 import { Button3D } from "../ui/Button3D"
-import { GravewalkLogo } from "../icons/GravewalkLogo"
+import { ZomblitzLogo } from "../icons/ZomblitzLogo"
 import { GameIcon } from "../icons/GameIcon"
 import { EmberField } from "../layout/EmberField"
 import { FullscreenPlay } from "./FullscreenPlay"
@@ -57,7 +57,7 @@ export function Hero() {
         </div>
         <div className="splash-frame">
           <div className="splash-copy">
-            <GravewalkLogo />
+            <ZomblitzLogo />
             <h1>THE DEAD NEVER STOP.<br />NEITHER SHOULD YOU.</h1>
             <p>Survive the horde. Evolve your arsenal.<br />Become humanity's last hope.</p>
             <div className="splash-buttons">

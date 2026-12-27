@@ -1,11 +1,11 @@
 import { GameIcon } from "./GameIcon"
 
-interface GravewalkLogoProps {
+interface ZomblitzLogoProps {
   compact?: boolean
   onCrystalClick?: () => void
 }
 
-export function GravewalkLogo({ compact = false, onCrystalClick }: GravewalkLogoProps) {
+export function ZomblitzLogo({ compact = false, onCrystalClick }: ZomblitzLogoProps) {
   return (
     <div className={compact ? "brand brand-small" : "brand brand-hero"}>
       {onCrystalClick && (
@@ -14,7 +14,7 @@ export function GravewalkLogo({ compact = false, onCrystalClick }: GravewalkLogo
         </button>
       )}
       <a href="#home" aria-label="Zomblitz home">
-        <img className="wordmark" src="/art/gravewalk.svg" width="391" height="80" alt="Zomblitz" />
+        <img className="wordmark" src="/art/zomblitz.svg" width="391" height="92" alt="Zomblitz" />
       </a>
     </div>
   )

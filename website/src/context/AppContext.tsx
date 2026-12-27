@@ -27,7 +27,7 @@ interface AppContextValue {
 
 const AppContext = createContext<AppContextValue | null>(null)
 
-const MUTE_KEY = "gravewalk-muted"
+const MUTE_KEY = "zomblitz-muted"
 
 export function AppProvider({ children }: { children: ReactNode }) {
   const [muted, setMutedState] = useState(true)

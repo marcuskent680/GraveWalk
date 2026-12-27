@@ -1,7 +1,7 @@
 import { useState } from "react"
 import { PLAY_URL } from "../../data/gameMeta"
 import { useApp } from "../../context/AppContext"
-import { GravewalkLogo } from "../icons/GravewalkLogo"
+import { ZomblitzLogo } from "../icons/ZomblitzLogo"
 import { Button3D } from "../ui/Button3D"
 
 export function Footer() {
@@ -19,7 +19,7 @@ export function Footer() {
     <footer className="relative border-t-[3px] border-[#07111F] bg-[#0b1628] px-4 py-10">
       <div className="mx-auto flex w-[min(1180px,100%)] flex-col items-start justify-between gap-6 md:flex-row md:items-center">
         <div>
-          <GravewalkLogo compact onCrystalClick={onCrystal} />
+          <ZomblitzLogo compact onCrystalClick={onCrystal} />
           <p className="mt-3 max-w-md text-sm text-[#b7c9dc]">
             Official ZOMBLITZ site. Cartoon top-down zombie survival roguelite. Play free in your browser.
           </p>

@@ -446,8 +446,8 @@ button:disabled { cursor: default; }
   border-radius: 100%;
   background-color: #fffbd1;
 }
-.extras { display: flex; gap: 26px; margin: 21px 0 0 4px; color: #edf8ff; }
-.extras button {
+.extras { display: flex; gap: clamp(14px, 1.65vw, 27px); margin: 21px 0 0 4px; color: #edf8ff; }
+.extras :is(button, a) {
   display: flex;
   align-items: center;
   gap: 8px;
@@ -456,7 +456,7 @@ button:disabled { cursor: default; }
   text-shadow: 0 1px 3px #031222;
 }
 .extras svg { width: 1.2em; stroke-width: 2.6; color: #81e8ff; }
-.extras button:hover { color: #ffdf68; }
+.extras :is(button, a):is(:hover, :focus-visible) { color: #ffdf68; }
 .scoreboard { position: relative; width: min(91%, 1400px); margin: -3.8vw auto 0; z-index: 1; }
 .stats-band {
   border: 3px solid #08172d;
@@ -566,7 +566,7 @@ button:disabled { cursor: default; }
   .splash-buttons .btn-3d { min-height: 54px; padding-inline: 3.4%; border-radius: 14px; font-size: clamp(16px,4.7vw,22px); }
   .splash-buttons .btn-gold { font-size: clamp(19px,5.6vw,26px); }
   .splash-buttons .game-icon { width: 26px; height: 26px; }
-  .extras { justify-content: center; margin: 13px 0 0; gap: 21px; }
+  .extras { justify-content: center; margin: 13px 0 0; gap: clamp(10px, 3.5vw, 22px); }
   .scoreboard { margin-top: -26px; width: min(93%, 590px); }
   .stats-band { padding: 16px 2px 19px; border-radius: 17px; gap: 15px 0; }
   .stats-band > a { flex-direction: column; gap: 1px; text-align: center; }
@@ -576,7 +576,13 @@ button:disabled { cursor: default; }
   .round-strip { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 21px 4px; }
   .round-strip > span + span { grid-row: 2; grid-column: 1/-1; font-size: 13px; }
 }
+@media (max-width: 402px) {
+  .extras .extra-label { display: none; }
+  .extras :is(button, a) { min-height: 44px; gap: 5px; }
+}
 @media (max-width: 365px) {
+  .extras :is(button, a) { gap: 4px; }
+  .extras .game-icon { width: 18px; height: 18px; }
   .brand-small { width: 121px; }
   .sound-btn, .nav-burger { width: 34px; }
   .btn-3d.nav-play { min-height: 36px; padding-inline: 8px; }
@@ -818,3 +824,25 @@ html:has(dialog[open]) { overflow: hidden; }
 .trailer-dialog video { display: block; width: 100%; aspect-ratio: 9 / 16; }
 .trailer-close { position: absolute; top: 10px; right: 10px; z-index: 2; display: grid; place-items: center; width: 44px; height: 44px; border: 2px solid #fff6; border-radius: 50%; background: #07111fd9; color: white; }
 
+
+/* Sweep one highlight across the gold faces of the new Zomblitz lettering. */
+.brand-hero a { position: relative; }
+@media (prefers-reduced-motion: no-preference) {
+  .brand-hero a::after {
+    content: "";
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+    transform: rotate(-3deg);
+    mask: url("/art/zomblitz.svg") center / contain no-repeat;
+    background: linear-gradient(112deg, transparent 43%, #fff8c347 48%, #fffacf9c 50%, transparent 54%) 130% 0 / 260% 100% no-repeat;
+    animation: title-light 1.05s .45s ease-in-out both;
+  }
+  @keyframes title-light {
+    from { background-position: 130% 0; }
+    to { background-position: -30% 0; }
+  }
+}
+.trailer-dialog::backdrop { background: #060f20df; }
+.trailer-dialog video::cue { font: 600 87% sans-serif; background: #061321de; color: white; }
+body:has(.trailer-dialog[open]) { overflow: hidden; }

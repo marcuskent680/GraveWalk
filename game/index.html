@@ -1008,9 +1008,10 @@ body:not(.still) #pickup-hint:not([hidden]){animation:tip-in .16s ease-out}
 #btn-play .ico{width:min(11cqw,5.6cqh);transform:rotate(-8deg)}
 #chests{flex-direction:column;gap:0;font-size:min(4.3cqw,2.3cqh)}
 #chests .ico{width:min(11.5cqw,5.3cqh);margin-top:-.55cqh}
-.field-tools{grid-template-columns:1fr 1.18fr 1fr}
-.field-tools button{font-size:min(4.7cqw,2.9cqh);gap:.9cqw}
-.field-tools .ico{width:min(9cqw,4.9cqh)}
+.field-tools{grid-template-columns:1fr 1.24fr 1fr 1fr;gap:1.45cqw}
+.field-tools button{font-size:min(4.35cqw,2.7cqh);gap:.45cqw}
+#camp-shop{background:linear-gradient(#297566,#13504c);box-shadow:inset 0 2px #80ceb0,inset 0 -3px #103c3c,0 3px #091729,0 5px 6px #08142955;color:#ffedac}
+.field-tools .ico{width:min(7.45cqw,4.4cqh)}
 #partner{top:50%;left:6%}
 .trail-board{position:relative;border:2px solid #0e2035;overflow:hidden;border-radius:17px;padding:8px;background:radial-gradient(ellipse at 77% 115%,#8ac5b2 0 26%,transparent 27%),radial-gradient(ellipse at 0 0,#abc88a 0 32%,transparent 33%),linear-gradient(155deg,#fff2be,#edcf8e);box-shadow:inset 0 2px #fff3bf,0 3px #0c192b;margin:8px 0 12px}
 .trail-board>svg{position:absolute;inset:8px;width:calc(100% - 16px);height:calc(100% - 16px)}
@@ -1032,7 +1033,8 @@ body:not(.still) #pickup-hint:not([hidden]){animation:tip-in .16s ease-out}
 @container(max-height:490px){
  .field-desk{height:34%;grid-template-rows:1fr 1fr .9fr}
  .camp-signs{min-height:28px;height:7.5cqh}
- .camp-signs button,.field-tools button,#chests{font-size:min(4.8cqw,3.65cqh)}
+ .camp-signs button,#chests{font-size:min(4.8cqw,3.65cqh)}
+ .field-tools button{font-size:min(4.5cqw,3.6cqh)}
  #chests{flex-direction:row}
  #chapter{font-size:4.5cqh}
  #trail-label{display:none}
@@ -1086,6 +1088,7 @@ body:not(.still) #pickup-hint:not([hidden]){animation:tip-in .16s ease-out}
      <button data-act="gear"><i data-icon="gear"></i>Gear</button>
      <button data-act="talents"><i data-icon="talents"></i>Mastery</button>
      <button data-act="trials"><i data-icon="trials"></i>Trials</button>
+     <button data-act="shop" id="camp-shop"><i data-icon="shop"></i>Shop</button>
     </nav>
    </div>
  </section>
@@ -1134,7 +1137,7 @@ body:not(.still) #pickup-hint:not([hidden]){animation:tip-in .16s ease-out}
    </div>
  </section>
  </div>
- <div id="boot"><strong aria-label="Zomblitz"><img alt="Zomblitz" width="320" height="75" style="width:min(72cqw,320px);height:auto" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xMiAtMTAgMzkxIDkyIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IlpvbWJsaXR6Ij48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImdvbGRlbiIgeDI9IjAlIiB5Mj0iMTAwJSI+PHN0b3Agc3RvcC1jb2xvcj0iI2ZmZmZjZSIvPjxzdG9wIG9mZnNldD0iLjQiIHN0b3AtY29sb3I9IiNmZmVkNzMiLz48c3RvcCBvZmZzZXQ9Ii40MiIgc3RvcC1jb2xvcj0iI2ZmZDEyNiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2ZmODcyNCIvPjwvbGluZWFyR3JhZGllbnQ+PGcgaWQ9IndvcmQiIGZpbGwtcnVsZT0iZXZlbm9kZCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoOCkgc2tld1goLTcpIj48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwIDIuNikgcm90YXRlKC0yIDE5IDI4KSIgZD0iTTAgMEg0NFYxMUwyMCA0Mkg0M1Y1NkgtMkwtMSA0NEwyMyAxNEgwWiIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQ3IDEuNCkgcm90YXRlKC0xLjIgMTkgMjgpIiBkPSJNOCAwSDM2TDQzIDdWNDhMMzUgNTZIN0wwIDQ5VjhaTTE2IDE0VjQySDI3VjE0WiIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDk0IDApIHJvdGF0ZSgtMC43IDE5IDI4KSIgZD0iTTAgMEgxOEwyNyAyM0wzNSAwSDUzVjU2SDM4VjI2TDI5IDQ1SDI0TDE1IDI2VjU2SDBaIi8+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTUyIC0wLjMpIHJvdGF0ZSgwIDE5IDI4KSIgZD0iTTAgMEgzNUw0MiA2VjIyTDM2IDI3TDQzIDMyVjQ4TDM1IDU2SDBaTTE2IDEyVjIySDI2VjEyWk0xNiAzM1Y0NEgyN1YzM1oiLz48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyMDAgMCkgcm90YXRlKDAuNyAxOSAyOCkiIGQ9Ik0wIDBIMTZWNDJIMzlWNTZIMFoiLz48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyNDQgMC42KSByb3RhdGUoMS4zIDE5IDI4KSIgZD0iTTAgMEgxN1Y1NkgwWiIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDI2NSAxLjUpIHJvdGF0ZSgxLjYgMTkgMjgpIiBkPSJNMCAwSDQ0VjE0SDMwVjU2SDE0VjE0SDBaIi8+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzEyIDIuNSkgcm90YXRlKDIuMSAxOSAyOCkiIGQ9Ik0wIDBINTBMNDggMTFMMjEgNDJINDhMMzIgNjVMMzMgNTZILTNMLTEgNDVMMjggMTRIMFoiLz48L2c+PC9kZWZzPjxnIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjx1c2UgaHJlZj0iI3dvcmQiIHk9IjUiIHN0cm9rZT0iIzBiMTcyZCIgc3Ryb2tlLXdpZHRoPSIxMyIgZmlsbD0iIzEwMWMzNSIvPjx1c2UgaHJlZj0iI3dvcmQiIHN0cm9rZT0iIzExMjAzOSIgc3Ryb2tlLXdpZHRoPSIxMSIgZmlsbD0iIzExMjAzOSIvPjx1c2UgaHJlZj0iI3dvcmQiIHk9IjMiIGZpbGw9IiNjZDRmMTEiIHN0cm9rZT0iI2NkNGYxMSIgc3Ryb2tlLXdpZHRoPSIyIi8+PHVzZSBocmVmPSIjd29yZCIgZmlsbD0idXJsKCNnb2xkZW4pIiBzdHJva2U9IiNmZmZhZDUiIHN0cm9rZS13aWR0aD0iMS4yNSIvPjwvZz48L3N2Zz4="></strong><span>Loading the trail…</span></div><div id="fatal" hidden></div>
+ <div id="boot"><strong aria-label="Zomblitz"><img alt="Zomblitz" width="320" height="75" style="width:min(72cqw,320px);height:auto" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xMiAtMTAgMzkxIDkyIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IlpvbWJsaXR6Ij48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImdvbGRlbiIgeDI9IjAlIiB5Mj0iMTAwJSI+PHN0b3Agc3RvcC1jb2xvcj0iI2ZmZmZjZSIvPjxzdG9wIG9mZnNldD0iLjQiIHN0b3AtY29sb3I9IiNmZmVkNzMiLz48c3RvcCBvZmZzZXQ9Ii40MiIgc3RvcC1jb2xvcj0iI2ZmZDEyNiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2ZmODcyNCIvPjwvbGluZWFyR3JhZGllbnQ+PGcgaWQ9IndvcmQiIGZpbGwtcnVsZT0iZXZlbm9kZCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoOCkgc2tld1goLTcpIj48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwIDIuNikgcm90YXRlKC0yIDE5IDI4KSIgZD0iTTAgMEg0NFYxMUwyMCA0Mkg0M1Y1NkgtMkwtMSA0NEwyMyAxNEgwWiIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQ3IDEuNCkgcm90YXRlKC0xLjIgMTkgMjgpIiBkPSJNOCAwSDM2TDQzIDdWNDhMMzUgNTZIN0wwIDQ5VjhaTTE2IDE0VjQySDI3VjE0WiIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDk0IDApIHJvdGF0ZSgtMC43IDE5IDI4KSIgZD0iTTAgMEgxOEwyNyAyM0wzNSAwSDUzVjU2SDM4VjI2TDI5IDQ1SDI0TDE1IDI2VjU2SDBaIi8+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTUyIC0wLjMpIHJvdGF0ZSgwIDE5IDI4KSIgZD0iTTAgMEgzNUw0MiA2VjIyTDM2IDI3TDQzIDMyVjQ4TDM1IDU2SDBaTTE2IDEyVjIySDI2VjEyWk0xNiAzM1Y0NEgyN1YzM1oiLz48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyMDAgMCkgcm90YXRlKDAuNyAxOSAyOCkiIGQ9Ik0wIDBIMTZWNDJIMzlWNTZIMFoiLz48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyNDQgMC42KSByb3RhdGUoMS4zIDE5IDI4KSIgZD0iTTAgMEgxN1Y1NkgwWiIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDI2NSAxLjUpIHJvdGF0ZSgxLjYgMTkgMjgpIiBkPSJNMCAwSDQ0VjE0SDMwVjU2SDE0VjE0SDBaIi8+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzEyIDIuNSkgcm90YXRlKDIuMSAxOSAyOCkiIGQ9Ik0wIDBINTBMNDggMTFMMjEgNDJINDhMMzIgNjVMMzMgNTZILTNMLTEgNDVMMjggMTRIMFoiLz48L2c+PC9kZWZzPjxnIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjx1c2UgaHJlZj0iI3dvcmQiIHk9IjUiIHN0cm9rZT0iIzBiMTcyZCIgc3Ryb2tlLXdpZHRoPSIxMyIgZmlsbD0iIzEwMWMzNSIvPjx1c2UgaHJlZj0iI3dvcmQiIHN0cm9rZT0iIzExMjAzOSIgc3Ryb2tlLXdpZHRoPSIxMSIgZmlsbD0iIzExMjAzOSIvPjx1c2UgaHJlZj0iI3dvcmQiIHk9IjMiIGZpbGw9IiNjZDRmMTEiIHN0cm9rZT0iI2NkNGYxMSIgc3Ryb2tlLXdpZHRoPSIyIi8+PHVzZSBocmVmPSIjd29yZCIgZmlsbD0idXJsKCNnb2xkZW4pIiBzdHJva2U9IiNmZmZhZDUiIHN0cm9rZS13aWR0aD0iMS4yNSIvPjwvZz48L3N2Zz4="></strong><span>Loading the trail…</span><small>Original game artwork · Created with Grok</small></div><div id="fatal" hidden></div>
 </div>
 
 <script>
@@ -10946,7 +10949,7 @@ function openModal(id,again=false){
  }else if(id==='recipes'){
   title='Evolution guide';html=guidePage();
  }else if(id==='settings'){
-  title='Settings';html=btn('performance',performanceLabel(),'plain wide')+'<p>Reduce background effects and resolution for smoother fights.</p>'+btn('sound','All sound · '+(d.muted?'Off':'On'),'plain wide')+mixControls()+btn('motion','Screen shake · '+(reduceMotion?'Off':'On'),'plain wide')+btn('numbers','Damage numbers · '+(e.quiet?'Off':'On'),'plain wide')+btn('backups','Save transfer','plain wide')+caption('Controls')+'<p>Drag anywhere, or use WASD or the arrow keys. Weapons fire automatically. Collect glowing drops to level up.</p><p>Press P to pause. Use 1, 2 or 3 to pick a skill.</p>'+btn('wipe','Reset progress','textbtn');
+  title='Settings';html=btn('performance',performanceLabel(),'plain wide')+'<p>Reduce background effects and resolution for smoother fights.</p>'+btn('sound','All sound · '+(d.muted?'Off':'On'),'plain wide')+mixControls()+btn('motion','Screen shake · '+(reduceMotion?'Off':'On'),'plain wide')+btn('numbers','Damage numbers · '+(e.quiet?'Off':'On'),'plain wide')+btn('backups','Save transfer','plain wide')+caption('Controls')+'<p>Drag anywhere, or use WASD or the arrow keys. Weapons fire automatically. Collect glowing drops to level up.</p><p>Press P to pause. Use 1, 2 or 3 to pick a skill.</p>'+caption('Art and audio')+'<p>Original game artwork · Created with Grok</p><p>Camp illustration and instrumental music created with ChatGPT. Weapon and pickup sounds are synthesised in the game.</p>'+btn('wipe','Reset progress','textbtn');
  }else if(id==='backups'){
   title='Save transfer';
   html='<p>Progress is saved in this browser. Download a copy to keep it safe or move it to another device.</p>'+saveSummary(d)+

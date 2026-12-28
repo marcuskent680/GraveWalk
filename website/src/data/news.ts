@@ -29,6 +29,32 @@ export interface RoadmapItem {
 /** Latest updates & patch notes — current live build only. */
 export const latestUpdates: NewsEntry[] = [
   {
+    id: "live-gear",
+    title: "Three red sets join the armoury",
+    status: "live",
+    tag: "Equipment",
+    summary: "Bloodmoon, Hellforge and Redshift bring the collection to 330 pieces. Each set covers all five slots and drops only from the Ultra crate.",
+    bullets: [
+      "Spend 800 diamonds for a 70% chance of Epic, 25% Legendary or 5% Ultra.",
+      "Field crates cost 160 diamonds and drop 70% Uncommon or 30% Rare. Elite crates cost 480 diamonds and drop 55% Rare, 40% Epic or 5% Legendary.",
+      "Get ten for the price of eight on any crate. Each owned piece has half the weight of a new piece of the same rarity.",
+      "Combine a matching spare to move up one tier for free. Common through Epic reach S, Legendary reaches SS and Ultra reaches SSS.",
+    ],
+  },
+  {
+    id: "live-daily",
+    title: "Three daily missions, 60 diamonds",
+    status: "live",
+    tag: "Field notes",
+    summary: "Make progress across chapters and trials. Claim 10, 20 and 30 diamonds in Missions before local midnight.",
+    bullets: [
+      "Daily objectives rotate between zombie kills, survival time, XP crystals, level-ups and power-ups. Your permanent milestones stay put.",
+      "A short tip under the timer explains each pickup. Frenzy more than doubles your gun’s fire rate. Aura damages nearby zombies.",
+      "Listen for the Rail Lance sweep and Drone double pulse. Weapons and upgrades are clearer during busy fights.",
+      "See more gold and diamond prices plus the Outpost and Stronghold bundles in Mobile packs. Payments are off and all progression is available through play.",
+    ],
+  },
+  {
     id: "live-campaign",
     title: "Campaign expedition is live",
     status: "live",
@@ -82,20 +108,6 @@ export const latestUpdates: NewsEntry[] = [
     ],
   },
   {
-    id: "live-gear",
-    title: "Equipment armoury: 315 items across five slots",
-    status: "live",
-    tag: "Equipment",
-    summary:
-      "Weapons, Armour, Boots, Gloves, and Amulets now number 63 pieces per slot. Rarity still runs Common through Legendary, and permanent letter tiers F → S stay separate from rarity.",
-    bullets: [
-      "Field crate costs 160 diamonds (Uncommon 70% / Rare 30%). Odds adjust when a rarity runs out.",
-      "Elite crate costs 480 diamonds and starts at Uncommon 55% / Rare 40% / Legendary 5%, with odds adjusting as rarities sell out.",
-      "Clear all ten chapters in a route, including its final boss, to earn that route's Epic gear. Legendary gear drops from Elite crates.",
-      "Forge fees to reach each tier: E 60, D 140, C 280, B 480, A 800, S 1,250 gold.",
-    ],
-  },
-  {
     id: "live-side",
     title: "Companions, trials, and daily patrols",
     status: "live",
@@ -138,9 +150,15 @@ export const roadmap: RoadmapItem[] = [
   },
   {
     id: "road-gear-now",
-    title: "315 equipment items and two gear crates",
+    title: "330 pieces, six rarities and three gear crates",
     status: "live",
-    detail: "Sixty-three items per slot, five rarities, route Epic unlocks, and permanent F → S forge tiers.",
+    detail: "Collect 66 pieces per slot and combine duplicates. Legendary gear reaches SS and Ultra reaches SSS.",
+  },
+  {
+    id: "road-daily",
+    title: "Daily missions and combat feedback",
+    status: "live",
+    detail: "Earn up to 60 diamonds per day, read pickup tips under the timer and hear clearer weapon cues.",
   },
   {
     id: "road-iap",
@@ -150,9 +168,9 @@ export const roadmap: RoadmapItem[] = [
   },
   {
     id: "road-beginner",
-    title: "Beginner packs",
+    title: "Beginner, Outpost and Stronghold packs",
     status: "upcoming",
-    detail: "Preview Mode / Upcoming. The Beginner pack is listed as a price preview in the live build. It is not on sale, and no payment is taken.",
+    detail: "All three mixed bundles are available to preview. Payments are off.",
   },
   {
     id: "road-story",
@@ -171,7 +189,7 @@ export const roadmap: RoadmapItem[] = [
 
 export const upcomingFeatures = [
   "Mobile currency purchases — Preview Mode / Upcoming",
-  "Beginner packs — Preview Mode / Upcoming",
+  "Mixed bundles — Preview Mode / Upcoming",
   "Expanded story progression",
   "Additional environments (Overgrown Ruins, Volcanic Wastes, Haunted Kingdom) and enemies",
 ] as const

@@ -80,7 +80,7 @@ Or deploy a prebuilt archive of `dist/` directly.
 - Arsenal encyclopaedia with search and ability details
 - Mastery build simulator (demo points only)
 - World map, region effects, and 16-boss showcase
-- Equipment rarity vs F→S forge simulator
+- Equipment and crate odds, rarity-specific forge preview up to SSS, and mobile pack previews
 - News, roadmap, and a local suggestion board
 - Optional UI sounds, reduced-motion support, keyboard access
 

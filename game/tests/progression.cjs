@@ -61,9 +61,11 @@ const chapters = data.campaignRoutes.flatMap(route => route.chapters)
 assert.equal(chapters.length, 100)
 assert.equal(api.miniKinds.length, 8)
 const home = html.split('<section id="home">')[1].split('</section>')[0]
-for (const action of ['camp', 'stages', 'tasks', 'chests', 'play', 'gear', 'talents', 'trials']) {
+for (const action of ['camp', 'stages', 'tasks', 'chests', 'play', 'gear', 'talents', 'trials', 'shop']) {
   assert.equal(home.split('data-act="' + action + '"').length, 2, action)
 }
+assert.match(home, /data-act="shop" id="camp-shop">.*Shop<\/button>/)
+assert.match(html, /data-act="shop" id="camp-shop"/)
 const selection = meta.data.selected
 for (let k = 0; k < 10; k++) {
   const trail = api.trail(k)

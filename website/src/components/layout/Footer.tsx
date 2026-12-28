@@ -23,6 +23,8 @@ export function Footer() {
           <p className="mt-3 max-w-md text-sm text-[#b7c9dc]">
             Official ZOMBLITZ site. Cartoon top-down zombie survival roguelite. Play free in your browser.
           </p>
+          <p className="mt-2 text-sm text-[#d7e7f7]">Original game artwork · Created with Grok</p>
+          <p className="text-sm text-[#d7e7f7]">Additional art, music and trailer narration created with ChatGPT.</p>
           <nav aria-label="Licences" className="mt-2 flex flex-wrap gap-x-5 text-sm text-[#d7e7f7]">
             <a className="py-2 underline underline-offset-4 hover:text-[#FFBE32]" href="/third-party-notices.txt">
               Third-party software notices

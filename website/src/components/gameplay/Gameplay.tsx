@@ -1,8 +1,7 @@
 import { useState } from "react"
 import { AnimatePresence } from "framer-motion"
 import * as m from "framer-motion/m"
-import { ChevronLeft, ChevronRight, Play, X } from "lucide-react"
-import { GameDialog } from "../ui/GameDialog"
+import { ChevronLeft, ChevronRight, Play } from "lucide-react"
 import { SectionHeading } from "../ui/SectionHeading"
 import { GameIcon } from "../icons/GameIcon"
 import { LoopIcon } from "../icons/LoopIcon"
@@ -50,8 +49,7 @@ const shots = [
   { src: "/screenshots/desert-run.webp", label: "Zomblitz desert run", caption: "Kite the horde across Desert Wastelands." },
 ]
 
-export function Gameplay() {
-  const [trailer, setTrailer] = useState(false)
+export function Gameplay({ onTrailer }: { onTrailer: () => void }) {
   const [step, setStep] = useState(0)
   const [shot, setShot] = useState(0)
   const [touchX, setTouchX] = useState<number | null>(null)
@@ -153,27 +151,11 @@ export function Gameplay() {
                 <ChevronRight size={18} />
               </button>
             </div>
-            <button type="button" className="trailer-tile" aria-haspopup="dialog" onClick={() => setTrailer(true)}>
+            <button type="button" className="trailer-tile" aria-haspopup="dialog" onClick={onTrailer}>
               <img src="/zomblitz-cover.webp" alt="" loading="lazy" width="540" height="960" />
               <span>Watch trailer<small>Zomblitz · 0:24</small></span>
               <Play aria-hidden="true" fill="currentColor" size={34} />
             </button>
-            {trailer && (
-              <GameDialog className="trailer-dialog" label="Zomblitz gameplay trailer" onClose={() => setTrailer(false)}>
-                <button type="button" className="trailer-close" aria-label="Close trailer" onClick={() => setTrailer(false)}>
-                  <X size={26} />
-                </button>
-                <video controls playsInline autoPlay poster="/zomblitz-cover.webp" src="/zomblitz-trailer.mp4"
-                  aria-label="Zomblitz gameplay trailer" aria-describedby="trailer-description">
-                  <a href="/zomblitz-trailer.mp4">Play the Zomblitz trailer</a>
-                </video>
-                <p className="sr-only" id="trailer-description">
-                  A survivor escapes a horde, chooses Guardian Knives and evolves them into Blade Storm.
-                  After eight minutes the Moon Reaper rises from the desert. Play free at www.zomblitz.com.
-                  Music and game sound effects only.
-                </p>
-              </GameDialog>
-            )}
           </div>
         </div>
       </div>

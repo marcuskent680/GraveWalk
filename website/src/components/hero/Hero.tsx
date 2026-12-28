@@ -1,5 +1,5 @@
 import { useState } from "react"
-import { Maximize, Play, Share2 } from "lucide-react"
+import { CirclePlay, Maximize, Play, Share2 } from "lucide-react"
 import { PLAY_URL, gameMeta, liveHighlights } from "../../data/gameMeta"
 import { upcomingFeatures } from "../../data/news"
 import { useApp } from "../../context/AppContext"
@@ -19,7 +19,7 @@ const targets: Record<string, string> = {
   "Mastery Trees": "mastery", Equipment: "equipment",
 }
 
-export function Hero() {
+export function Hero({ onTrailer }: { onTrailer: () => void }) {
   const { showToast, play } = useApp()
   const [launcher, setLauncher] = useState(false)
 
@@ -64,13 +64,14 @@ export function Hero() {
               <Button3D href={PLAY_URL} external variant="gold">
                 <Play fill="currentColor" strokeWidth={3} /> Play Free
               </Button3D>
-              <Button3D href="#gameplay" variant="ghost">
-                <GameIcon name="patrol" className="size-8" />Explore the Game
+              <Button3D variant="ghost" type="button" aria-haspopup="dialog" onClick={onTrailer}>
+                <CirclePlay aria-hidden="true" strokeWidth={2.5} /> Watch trailer
               </Button3D>
             </div>
             <div className="extras">
-              <button onClick={() => setLauncher(true)}><Maximize />Fullscreen Play</button>
-              <button onClick={() => void share()}><Share2 />Share Game</button>
+              <a href="#gameplay"><GameIcon name="patrol" className="size-6" />Explore</a>
+              <button onClick={() => setLauncher(true)}><Maximize /><span>Fullscreen<span className="extra-label"> Play</span></span></button>
+              <button onClick={() => void share()}><Share2 /><span>Share<span className="extra-label"> Game</span></span></button>
             </div>
           </div>
         </div>

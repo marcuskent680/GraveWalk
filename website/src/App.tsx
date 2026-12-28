@@ -1,3 +1,5 @@
+import { useState } from "react"
+import { TrailerDialog } from "./components/gameplay/TrailerDialog"
 import { LazyMotion, MotionConfig } from "framer-motion"
 import { AppProvider, useApp } from "./context/AppContext"
 import { Navbar } from "./components/layout/Navbar"
@@ -58,13 +60,16 @@ function SecretBadge() {
 const loadMotion = () => import("./components/ui/motionFeatures").then(module => module.default)
 
 function Site() {
+  const [showTrailer, setShowTrailer] = useState(false)
+  const openTrailer = () => setShowTrailer(true)
+
   return (
     <MotionConfig reducedMotion="user">
       <LazyMotion features={loadMotion} strict>
         <Navbar />
         <main>
-          <Hero />
-          <Gameplay />
+          <Hero onTrailer={openTrailer} />
+          <Gameplay onTrailer={openTrailer} />
           <Arsenal />
           <Mastery />
           <World />
@@ -72,6 +77,7 @@ function Site() {
           <Updates />
         </main>
         <Footer />
+        {showTrailer && <TrailerDialog onClose={() => setShowTrailer(false)} />}
         <HordeOverlay />
         <SecretBadge />
         <ToastHost />

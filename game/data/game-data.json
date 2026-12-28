@@ -55,7 +55,7 @@
         "topsky": "#1c2147"
       }
     },
-    "artStyle": "Soft, chunky, high-end 2026 cartoon apocalypse (Clash Royale meets zombie survival roguelite) with thick stylised outlines, glowing cyan XP crystals, layered lighting, and glossy 3D UI."
+    "artStyle": "Painted woodland camps and chunky cartoon zombies with thick stylised outlines, glowing cyan XP crystals, layered lighting, and glossy 3D UI."
   },
   "environments": {
     "playable": [
@@ -2544,7 +2544,7 @@
       "icon": "alt-hole"
     },
     {
-      "name": "Twin Lance",
+      "name": "Forklight",
       "baseId": "Rail Lance",
       "baseName": "Rail Lance",
       "baseCategory": "Assault",
@@ -11210,7 +11210,7 @@
       }
     ],
     "dailyRewardsAndMissions": {
-      "patrolRewards": "Passive gold earned over time (up to 120 patrol ticks)",
+      "patrolRewards": "Camp stash earns one gold every four minutes, up to 120 gold",
       "missions": [
         "Permanent boss, chapter and route milestones",
         "Three daily missions across chapters and trials"

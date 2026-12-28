@@ -34,6 +34,19 @@ vm.runInContext(entry.slice(0, boot) + `
       trackDaily(true)
     },
     miniKinds, STAGES, routeClear, chapterEvents, packSave, checkSave,
+    trail(k) {
+      regionPage = k
+      return chaptersHTML(meta(), getExtra(), meta().selected)
+    },
+    stashAt(age) {
+      const e = getExtra(), previous = e.patrol
+      try {
+        e.patrol = Date.now() - age * 60000
+        return patrol()
+      } finally {
+        e.patrol = previous
+      }
+    },
     pacing(i, t) {
       stageIndex = i
       stageT = t
@@ -47,6 +60,26 @@ const meta = game.ZomblitzMeta
 const chapters = data.campaignRoutes.flatMap(route => route.chapters)
 assert.equal(chapters.length, 100)
 assert.equal(api.miniKinds.length, 8)
+const home = html.split('<section id="home">')[1].split('</section>')[0]
+for (const action of ['camp', 'stages', 'tasks', 'chests', 'play', 'gear', 'talents', 'trials']) {
+  assert.equal(home.split('data-act="' + action + '"').length, 2, action)
+}
+const selection = meta.data.selected
+for (let k = 0; k < 10; k++) {
+  const trail = api.trail(k)
+  assert.equal((trail.match(/data-act="map:/g) || []).length, 10)
+  assert.equal((trail.match(/aria-pressed="true"/g) || []).length, 1)
+  assert.equal((trail.match(/data-act="select:/g) || []).length, 10)
+  for (let i = k * 10; i < (k + 1) * 10; i++) {
+    const tag = trail.split('data-act="select:' + i + '"')[1].split('>')[0]
+    assert.equal(tag.includes('disabled'), i >= meta.data.unlocked)
+  }
+  assert.equal(meta.data.selected, selection)
+}
+for (const [elapsed, expected] of [[0, 0], [3, 0], [4, 1], [479, 119], [480, 120], [720, 120]]) {
+  assert.equal(api.stashAt(elapsed), expected)
+}
+console.log('Camp actions, 10 trail previews, 100 chapter locks and idle stash passed')
 const previous = []
 for (let i = 0; i < chapters.length; i++) {
   assert.equal(api.finalBossHealth(i), 2 * Math.round(3900 + 51960 * i / 99))

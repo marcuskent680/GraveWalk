@@ -153,7 +153,7 @@ export function Gameplay({ onTrailer }: { onTrailer: () => void }) {
             </div>
             <button type="button" className="trailer-tile" aria-haspopup="dialog" onClick={onTrailer}>
               <img src="/zomblitz-cover.webp" alt="" loading="lazy" width="540" height="960" />
-              <span>Watch trailer<small>Zomblitz · 0:24</small></span>
+              <span>Watch trailer<small>Zomblitz · 0:27</small></span>
               <Play aria-hidden="true" fill="currentColor" size={34} />
             </button>
           </div>

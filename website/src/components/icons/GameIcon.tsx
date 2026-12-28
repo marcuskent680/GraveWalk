@@ -20,7 +20,7 @@ export function Sprite({ sheet, index, className, title }: {
     <span
       className={`game-icon ${className}`}
       style={{
-        backgroundImage: `url(/art/${sheet}.webp)`,
+        backgroundImage: `url(/art/${sheet}.webp?v=camp)`,
         backgroundSize: `${cols * 100}% ${rows * 100}%`,
         backgroundPosition: `${x * 100}% ${y * 100}%`,
       }}

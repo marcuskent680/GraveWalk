@@ -109,11 +109,11 @@ export const latestUpdates: NewsEntry[] = [
   },
   {
     id: "live-side",
-    title: "Companions, trials, and daily patrols",
+    title: "Companions, trials and the camp stash",
     status: "live",
     tag: "Side content",
     summary:
-      "Three companions, three survival trials, super-upgrade zones, patrol gold, and boss-hunter missions sit alongside the campaign.",
+      "Three companions, three survival trials, super-upgrade zones, gold from your camp stash, and boss-hunter missions sit alongside the campaign.",
     bullets: [
       "Companions: Wisp, Ember, and Moss.",
       "Trials: Night Watch (90s), Cold Feet (2 minutes), High Noon (3 minutes, half healing).",

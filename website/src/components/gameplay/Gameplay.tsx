@@ -43,9 +43,9 @@ const steps = [
 ]
 
 const shots = [
-  { src: "/screenshots/zomblitz-menu.webp", label: "Zomblitz main menu", caption: "Launch the expedition from the live menu." },
+  { src: "/screenshots/zomblitz-menu.webp?v=camp", label: "Zomblitz base camp", caption: "Camp preview · Choose a trail and start a run." },
   { src: "/screenshots/forest-horde.webp", label: "Zomblitz forest horde", caption: "Top-down survival in Evergreen Forests." },
-  { src: "/screenshots/ice-fight.webp", label: "Zomblitz ice fight", caption: "Hold the Frozen Wilderness against fast packs." },
+  { src: "/screenshots/ice-fight.webp?v=camp", label: "Zomblitz ice fight", caption: "Hold the Frozen Wilderness against fast packs." },
   { src: "/screenshots/desert-run.webp", label: "Zomblitz desert run", caption: "Kite the horde across Desert Wastelands." },
 ]
 

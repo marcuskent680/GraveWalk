@@ -1,7 +1,7 @@
 import { X } from "lucide-react"
 import { GameDialog } from "../ui/GameDialog"
 
-const trailerVersion = "uk-3f360485"
+const trailerVersion = "uk-275f78b7"
 const trailerUrl = `/zomblitz-trailer.mp4?v=${trailerVersion}`
 const captionsUrl = `/zomblitz-en.vtt?v=${trailerVersion}`
 
@@ -19,9 +19,9 @@ export function TrailerDialog({ onClose }: { onClose: () => void }) {
         <a href={trailerUrl}>Play the Zomblitz trailer</a>
       </video>
       <p className="sr-only" id="trailer-description">
-        A survivor fights through a horde. Blade Storm surrounds him with two rings of knives
+        In-game demonstrations with AI narration and music. A survivor fights through a horde. Blade Storm surrounds him with two rings of knives
         and Vortex Axe pulls the zombies together. You can earn everything by playing
-        without buying packs or gear. At eight minutes, the survivor faces the Moon Reaper
+        without buying packs or gear. In a slow-motion encounter at eight minutes, the survivor faces the Moon Reaper
         with just four hit points left.
         Play Zomblitz free at www.zomblitz.com.
       </p>

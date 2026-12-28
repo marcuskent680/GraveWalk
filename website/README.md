@@ -19,7 +19,7 @@ All Play Free / Play Now / Fullscreen Play actions use that URL.
 public/
   art/                 Key art, region paintings, boss portraits, OG image, favicon
   portraits/           Transparent cartoon zombie and survivor portraits
-  screenshots/         Genuine gameplay captures (PNG + WebP)
+  screenshots/         Combat captures and an illustrated camp preview
 src/
   data/                Editable game data hydrated from the live build
     gameMeta.ts
@@ -71,6 +71,10 @@ Cloudflare Pages example:
 3. Node version: 22+
 
 Or deploy a prebuilt archive of `dist/` directly.
+
+Keep `third-party-notices.txt` and `fonts/OFL.txt` in the deployed folder. Before changing dependencies or replacing artwork, follow the [asset and release checklist](../ASSET-SOURCES.md).
+
+The gallery opens with an illustrated preview built from the camp art, map and icons. The UK trailer uses separate in-engine takes of combat and the Moon Reaper, with slow motion identified on screen. The voice and music are generated. Keep the demo and audio disclosures visible in every cut.
 
 ## Features
 

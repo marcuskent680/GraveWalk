@@ -55,7 +55,7 @@ export const gameMeta = {
         "topsky": "#1c2147"
       }
     },
-    "artStyle": "Soft, chunky, high-end 2026 cartoon apocalypse (Clash Royale meets zombie survival roguelite) with thick stylised outlines, glowing cyan XP crystals, layered lighting, and glossy 3D UI."
+    "artStyle": "Painted woodland camps and chunky cartoon zombies with thick stylised outlines, glowing cyan XP crystals, layered lighting, and glossy 3D UI."
   }
 } as const
 

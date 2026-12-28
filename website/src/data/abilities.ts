@@ -678,7 +678,7 @@ export const assaultAbilities: Ability[] = [
     ],
     "evolutions": [
       {
-        "name": "Twin Lance",
+        "name": "Forklight",
         "baseId": "Rail Lance",
         "baseName": "Rail Lance",
         "baseCategory": "Assault",
@@ -1982,7 +1982,7 @@ export const evolutions: Evolution[] = [
     "icon": "alt-hole"
   },
   {
-    "name": "Twin Lance",
+    "name": "Forklight",
     "baseId": "Rail Lance",
     "baseName": "Rail Lance",
     "baseCategory": "Assault",

@@ -1,9 +1,9 @@
-/** Live equipment: 315 items, 5 slots, 5 rarities, F→S permanent tiers. */
 export type EquipmentSlotId = "weapon" | "armour" | "boots" | "gloves" | "amulet"
-export type RarityName = "Common" | "Uncommon" | "Rare" | "Epic" | "Legendary"
-export type UpgradeTierLetter = "F" | "E" | "D" | "C" | "B" | "A" | "S"
+export type RarityName = "Common" | "Uncommon" | "Rare" | "Epic" | "Legendary" | "Ultra"
+export type UpgradeTierLetter = "F" | "E" | "D" | "C" | "B" | "A" | "S" | "SS" | "SSS"
 
 export interface Rarity {
+  maxTier: UpgradeTierLetter
   tierIndex: number
   name: RarityName
   color: string
@@ -36,6 +36,7 @@ export interface GearCrate {
   id: number
   name: string
   costDiamonds: number
+  tenCostDiamonds: number
   rarities: { rarity: string; oddsPercent: number }[]
   style: string
   oddsNote: string
@@ -52,37 +53,46 @@ export interface MobilePack {
 }
 
 
-export const equipmentNote = "Equipment rarity (Common to Legendary) is separate from permanent letter upgrade tiers (F to S)."
-
-export const epicUnlockNote = "Clear all ten chapters in a route, including its final boss, to earn that route's Epic gear."
-
-export const crateOddsNote = "Odds adjust when a rarity runs out. Every unowned item of the same rarity has equal odds."
+export const equipmentNote = "Rarity sets the upgrade limit. Common through Epic reach S, Legendary reaches SS and Ultra reaches SSS."
+export const epicUnlockNote = "Clear all ten chapters in a route to earn its Epic gear. Legendary gear comes from Elite or Ultra crates. The three red sets drop only from Ultra crates."
+export const crateOddsNote = "After the rarity roll, each owned item has half the weight of a new item of that rarity. The odds update after every draw, even in a ten-pack."
 
 export const rarities: Rarity[] = [
   {
     "tierIndex": 0,
     "name": "Common",
-    "color": "#9CA3AF"
+    "color": "#9CA3AF",
+    "maxTier": "S"
   },
   {
     "tierIndex": 1,
     "name": "Uncommon",
-    "color": "#48E890"
+    "color": "#48E890",
+    "maxTier": "S"
   },
   {
     "tierIndex": 2,
     "name": "Rare",
-    "color": "#32D9FF"
+    "color": "#32D9FF",
+    "maxTier": "S"
   },
   {
     "tierIndex": 3,
     "name": "Epic",
-    "color": "#A769FF"
+    "color": "#A769FF",
+    "maxTier": "S"
   },
   {
     "tierIndex": 4,
     "name": "Legendary",
-    "color": "#FFBE32"
+    "color": "#FFBE32",
+    "maxTier": "SS"
+  },
+  {
+    "tierIndex": 5,
+    "name": "Ultra",
+    "color": "#FF394E",
+    "maxTier": "SSS"
   }
 ]
 
@@ -241,6 +251,62 @@ export const upgradeTiers: UpgradeTier[] = [
         "heal": 2
       }
     }
+  },
+  {
+    "tier": "SS",
+    "rankIndex": 7,
+    "goldCostToReach": 2100,
+    "bonusesBySlot": {
+      "weapon": {
+        "damage": 42,
+        "crit": 9
+      },
+      "armour": {
+        "hp": 70,
+        "block": 6
+      },
+      "boots": {
+        "speed": 14,
+        "hp": 25
+      },
+      "gloves": {
+        "rate": 28,
+        "damage": 9
+      },
+      "amulet": {
+        "gold": 28,
+        "magnet": 35,
+        "heal": 2
+      }
+    }
+  },
+  {
+    "tier": "SSS",
+    "rankIndex": 8,
+    "goldCostToReach": 3400,
+    "bonusesBySlot": {
+      "weapon": {
+        "damage": 48,
+        "crit": 9
+      },
+      "armour": {
+        "hp": 80,
+        "block": 6
+      },
+      "boots": {
+        "speed": 16,
+        "hp": 25
+      },
+      "gloves": {
+        "rate": 32,
+        "damage": 9
+      },
+      "amulet": {
+        "gold": 32,
+        "magnet": 40,
+        "heal": 2
+      }
+    }
   }
 ]
 
@@ -301,7 +367,7 @@ export const equipmentSlots: EquipmentSlot[] = [
           "crit": 10,
           "rate": -6
         },
-        "source": "Complete First Light (chapters 1–10)"
+        "source": "Complete First Light (chapters 1–10), or open an Elite or Ultra crate"
       },
       {
         "id": 5,
@@ -313,7 +379,7 @@ export const equipmentSlots: EquipmentSlot[] = [
           "rate": 12,
           "crit": 10
         },
-        "source": "Elite crate only"
+        "source": "Elite or Ultra crate"
       },
       {
         "id": 6,
@@ -337,7 +403,7 @@ export const equipmentSlots: EquipmentSlot[] = [
           "crit": 18,
           "rate": -12
         },
-        "source": "Elite crate only"
+        "source": "Elite or Ultra crate"
       },
       {
         "id": 8,
@@ -382,7 +448,7 @@ export const equipmentSlots: EquipmentSlot[] = [
           "crit": 21,
           "rate": 15
         },
-        "source": "Complete Shattered Sky (chapters 51–60)"
+        "source": "Complete Shattered Sky (chapters 51–60), or open an Elite or Ultra crate"
       },
       {
         "id": 12,
@@ -394,7 +460,7 @@ export const equipmentSlots: EquipmentSlot[] = [
           "crit": 14,
           "magnet": 15
         },
-        "source": "Elite crate only"
+        "source": "Elite or Ultra crate"
       },
       {
         "id": 13,
@@ -442,7 +508,7 @@ export const equipmentSlots: EquipmentSlot[] = [
           "damage": 14,
           "gold": 2
         },
-        "source": "Complete First Light (chapters 1–10)"
+        "source": "Complete First Light (chapters 1–10), or open an Elite or Ultra crate"
       },
       {
         "id": 17,
@@ -455,7 +521,7 @@ export const equipmentSlots: EquipmentSlot[] = [
           "speed": 3,
           "gold": 2
         },
-        "source": "Elite crate only"
+        "source": "Elite or Ultra crate"
       },
       {
         "id": 18,
@@ -504,7 +570,7 @@ export const equipmentSlots: EquipmentSlot[] = [
           "damage": -5,
           "hp": 6
         },
-        "source": "Complete Briar Vale (chapters 11–20)"
+        "source": "Complete Briar Vale (chapters 11–20), or open an Elite or Ultra crate"
       },
       {
         "id": 22,
@@ -516,7 +582,7 @@ export const equipmentSlots: EquipmentSlot[] = [
           "damage": 17,
           "hp": 6
         },
-        "source": "Elite crate only"
+        "source": "Elite or Ultra crate"
       },
       {
         "id": 23,
@@ -565,7 +631,7 @@ export const equipmentSlots: EquipmentSlot[] = [
           "speed": 3,
           "magnet": 4
         },
-        "source": "Complete The Long Frost (chapters 21–30)"
+        "source": "Complete The Long Frost (chapters 21–30), or open an Elite or Ultra crate"
       },
       {
         "id": 27,
@@ -577,7 +643,7 @@ export const equipmentSlots: EquipmentSlot[] = [
           "rate": -6,
           "magnet": 4
         },
-        "source": "Elite crate only"
+        "source": "Elite or Ultra crate"
       },
       {
         "id": 28,
@@ -624,7 +690,7 @@ export const equipmentSlots: EquipmentSlot[] = [
           "damage": 14,
           "rate": 5
         },
-        "source": "Complete Saffron Reach (chapters 31–40)"
+        "source": "Complete Saffron Reach (chapters 31–40), or open an Elite or Ultra crate"
       },
       {
         "id": 32,
@@ -635,7 +701,7 @@ export const equipmentSlots: EquipmentSlot[] = [
           "rate": 24,
           "damage": 19
         },
-        "source": "Elite crate only"
+        "source": "Elite or Ultra crate"
       },
       {
         "id": 33,
@@ -680,7 +746,7 @@ export const equipmentSlots: EquipmentSlot[] = [
           "damage": 36,
           "rate": -6
         },
-        "source": "Complete Whisper Wood (chapters 41–50)"
+        "source": "Complete Whisper Wood (chapters 41–50), or open an Elite or Ultra crate"
       },
       {
         "id": 37,
@@ -691,7 +757,7 @@ export const equipmentSlots: EquipmentSlot[] = [
           "rate": 38,
           "damage": 1
         },
-        "source": "Elite crate only"
+        "source": "Elite or Ultra crate"
       },
       {
         "id": 38,
@@ -738,7 +804,7 @@ export const equipmentSlots: EquipmentSlot[] = [
           "damage": 15,
           "crit": 7
         },
-        "source": "Complete Shattered Sky (chapters 51–60)"
+        "source": "Complete Shattered Sky (chapters 51–60), or open an Elite or Ultra crate"
       },
       {
         "id": 42,
@@ -750,7 +816,7 @@ export const equipmentSlots: EquipmentSlot[] = [
           "crit": 16,
           "speed": 3
         },
-        "source": "Elite crate only"
+        "source": "Elite or Ultra crate"
       },
       {
         "id": 43,
@@ -798,7 +864,7 @@ export const equipmentSlots: EquipmentSlot[] = [
           "damage": -5,
           "speed": 8
         },
-        "source": "Complete The Red March (chapters 61–70)"
+        "source": "Complete The Red March (chapters 61–70), or open an Elite or Ultra crate"
       },
       {
         "id": 47,
@@ -810,7 +876,7 @@ export const equipmentSlots: EquipmentSlot[] = [
           "damage": 19,
           "speed": 8
         },
-        "source": "Elite crate only"
+        "source": "Elite or Ultra crate"
       },
       {
         "id": 48,
@@ -859,7 +925,7 @@ export const equipmentSlots: EquipmentSlot[] = [
           "speed": 3,
           "hp": 18
         },
-        "source": "Complete Lost Kingdom (chapters 71–80)"
+        "source": "Complete Lost Kingdom (chapters 71–80), or open an Elite or Ultra crate"
       },
       {
         "id": 52,
@@ -871,7 +937,7 @@ export const equipmentSlots: EquipmentSlot[] = [
           "rate": -6,
           "hp": 18
         },
-        "source": "Elite crate only"
+        "source": "Elite or Ultra crate"
       },
       {
         "id": 53,
@@ -920,7 +986,7 @@ export const equipmentSlots: EquipmentSlot[] = [
           "damage": 15,
           "gold": 10
         },
-        "source": "Complete Starless Wilds (chapters 81–90)"
+        "source": "Complete Starless Wilds (chapters 81–90), or open an Elite or Ultra crate"
       },
       {
         "id": 57,
@@ -932,7 +998,7 @@ export const equipmentSlots: EquipmentSlot[] = [
           "damage": 20,
           "gold": 10
         },
-        "source": "Elite crate only"
+        "source": "Elite or Ultra crate"
       },
       {
         "id": 58,
@@ -981,7 +1047,7 @@ export const equipmentSlots: EquipmentSlot[] = [
           "rate": -6,
           "magnet": 11
         },
-        "source": "Complete Final Passage (chapters 91–100)"
+        "source": "Complete Final Passage (chapters 91–100), or open an Elite or Ultra crate"
       },
       {
         "id": 62,
@@ -993,7 +1059,42 @@ export const equipmentSlots: EquipmentSlot[] = [
           "damage": -5,
           "magnet": 11
         },
-        "source": "Elite crate only"
+        "source": "Elite or Ultra crate"
+      },
+      {
+        "id": 63,
+        "name": "Bloodmoon howitzer",
+        "rarityIndex": 5,
+        "rarity": "Ultra",
+        "mods": {
+          "damage": 48,
+          "crit": 17
+        },
+        "source": "Ultra crate only"
+      },
+      {
+        "id": 64,
+        "name": "Hellforge blaster",
+        "rarityIndex": 5,
+        "rarity": "Ultra",
+        "mods": {
+          "damage": 39,
+          "rate": 16,
+          "hp": 18
+        },
+        "source": "Ultra crate only"
+      },
+      {
+        "id": 65,
+        "name": "Redshift carbine",
+        "rarityIndex": 5,
+        "rarity": "Ultra",
+        "mods": {
+          "rate": 42,
+          "crit": 11,
+          "damage": 16
+        },
+        "source": "Ultra crate only"
       }
     ]
   },
@@ -1053,7 +1154,7 @@ export const equipmentSlots: EquipmentSlot[] = [
           "block": 8,
           "speed": -3
         },
-        "source": "Complete Briar Vale (chapters 11–20)"
+        "source": "Complete Briar Vale (chapters 11–20), or open an Elite or Ultra crate"
       },
       {
         "id": 5,
@@ -1065,7 +1166,7 @@ export const equipmentSlots: EquipmentSlot[] = [
           "block": 9,
           "heal": 2
         },
-        "source": "Elite crate only"
+        "source": "Elite or Ultra crate"
       },
       {
         "id": 6,
@@ -1090,7 +1191,7 @@ export const equipmentSlots: EquipmentSlot[] = [
           "rate": 7,
           "speed": -4
         },
-        "source": "Elite crate only"
+        "source": "Elite or Ultra crate"
       },
       {
         "id": 8,
@@ -1136,7 +1237,7 @@ export const equipmentSlots: EquipmentSlot[] = [
           "crit": 7,
           "block": 4
         },
-        "source": "Complete The Red March (chapters 61–70)"
+        "source": "Complete The Red March (chapters 61–70), or open an Elite or Ultra crate"
       },
       {
         "id": 12,
@@ -1148,7 +1249,7 @@ export const equipmentSlots: EquipmentSlot[] = [
           "block": 10,
           "damage": 8
         },
-        "source": "Elite crate only"
+        "source": "Elite or Ultra crate"
       },
       {
         "id": 13,
@@ -1196,7 +1297,7 @@ export const equipmentSlots: EquipmentSlot[] = [
           "block": 7,
           "gold": 2
         },
-        "source": "Complete First Light (chapters 1–10)"
+        "source": "Complete First Light (chapters 1–10), or open an Elite or Ultra crate"
       },
       {
         "id": 17,
@@ -1209,7 +1310,7 @@ export const equipmentSlots: EquipmentSlot[] = [
           "crit": 5,
           "gold": 2
         },
-        "source": "Elite crate only"
+        "source": "Elite or Ultra crate"
       },
       {
         "id": 18,
@@ -1254,7 +1355,7 @@ export const equipmentSlots: EquipmentSlot[] = [
           "block": 12,
           "hp": 20
         },
-        "source": "Complete Briar Vale (chapters 11–20)"
+        "source": "Complete Briar Vale (chapters 11–20), or open an Elite or Ultra crate"
       },
       {
         "id": 22,
@@ -1265,7 +1366,7 @@ export const equipmentSlots: EquipmentSlot[] = [
           "hp": 42,
           "heal": 5
         },
-        "source": "Elite crate only"
+        "source": "Elite or Ultra crate"
       },
       {
         "id": 23,
@@ -1314,7 +1415,7 @@ export const equipmentSlots: EquipmentSlot[] = [
           "crit": 4,
           "magnet": 4
         },
-        "source": "Complete The Long Frost (chapters 21–30)"
+        "source": "Complete The Long Frost (chapters 21–30), or open an Elite or Ultra crate"
       },
       {
         "id": 27,
@@ -1326,7 +1427,7 @@ export const equipmentSlots: EquipmentSlot[] = [
           "speed": -3,
           "magnet": 4
         },
-        "source": "Elite crate only"
+        "source": "Elite or Ultra crate"
       },
       {
         "id": 28,
@@ -1375,7 +1476,7 @@ export const equipmentSlots: EquipmentSlot[] = [
           "heal": 4,
           "rate": 5
         },
-        "source": "Complete Saffron Reach (chapters 31–40)"
+        "source": "Complete Saffron Reach (chapters 31–40), or open an Elite or Ultra crate"
       },
       {
         "id": 32,
@@ -1387,7 +1488,7 @@ export const equipmentSlots: EquipmentSlot[] = [
           "block": 8,
           "rate": 5
         },
-        "source": "Elite crate only"
+        "source": "Elite or Ultra crate"
       },
       {
         "id": 33,
@@ -1435,7 +1536,7 @@ export const equipmentSlots: EquipmentSlot[] = [
           "speed": -3,
           "damage": 6
         },
-        "source": "Complete Whisper Wood (chapters 41–50)"
+        "source": "Complete Whisper Wood (chapters 41–50), or open an Elite or Ultra crate"
       },
       {
         "id": 37,
@@ -1447,7 +1548,7 @@ export const equipmentSlots: EquipmentSlot[] = [
           "hp": 19,
           "damage": 6
         },
-        "source": "Elite crate only"
+        "source": "Elite or Ultra crate"
       },
       {
         "id": 38,
@@ -1495,7 +1596,7 @@ export const equipmentSlots: EquipmentSlot[] = [
           "block": 7,
           "crit": 7
         },
-        "source": "Complete Shattered Sky (chapters 51–60)"
+        "source": "Complete Shattered Sky (chapters 51–60), or open an Elite or Ultra crate"
       },
       {
         "id": 42,
@@ -1507,7 +1608,7 @@ export const equipmentSlots: EquipmentSlot[] = [
           "damage": 8,
           "crit": 12
         },
-        "source": "Elite crate only"
+        "source": "Elite or Ultra crate"
       },
       {
         "id": 43,
@@ -1555,7 +1656,7 @@ export const equipmentSlots: EquipmentSlot[] = [
           "hp": 16,
           "speed": 8
         },
-        "source": "Complete The Red March (chapters 61–70)"
+        "source": "Complete The Red March (chapters 61–70), or open an Elite or Ultra crate"
       },
       {
         "id": 47,
@@ -1567,7 +1668,7 @@ export const equipmentSlots: EquipmentSlot[] = [
           "heal": 5,
           "speed": 8
         },
-        "source": "Elite crate only"
+        "source": "Elite or Ultra crate"
       },
       {
         "id": 48,
@@ -1612,7 +1713,7 @@ export const equipmentSlots: EquipmentSlot[] = [
           "damage": 7,
           "crit": 4
         },
-        "source": "Complete Lost Kingdom (chapters 71–80)"
+        "source": "Complete Lost Kingdom (chapters 71–80), or open an Elite or Ultra crate"
       },
       {
         "id": 52,
@@ -1623,7 +1724,7 @@ export const equipmentSlots: EquipmentSlot[] = [
           "hp": 98,
           "speed": -3
         },
-        "source": "Elite crate only"
+        "source": "Elite or Ultra crate"
       },
       {
         "id": 53,
@@ -1672,7 +1773,7 @@ export const equipmentSlots: EquipmentSlot[] = [
           "heal": 4,
           "gold": 10
         },
-        "source": "Complete Starless Wilds (chapters 81–90)"
+        "source": "Complete Starless Wilds (chapters 81–90), or open an Elite or Ultra crate"
       },
       {
         "id": 57,
@@ -1684,7 +1785,7 @@ export const equipmentSlots: EquipmentSlot[] = [
           "block": 8,
           "gold": 10
         },
-        "source": "Elite crate only"
+        "source": "Elite or Ultra crate"
       },
       {
         "id": 58,
@@ -1733,7 +1834,7 @@ export const equipmentSlots: EquipmentSlot[] = [
           "speed": -3,
           "magnet": 11
         },
-        "source": "Complete Final Passage (chapters 91–100)"
+        "source": "Complete Final Passage (chapters 91–100), or open an Elite or Ultra crate"
       },
       {
         "id": 62,
@@ -1745,7 +1846,42 @@ export const equipmentSlots: EquipmentSlot[] = [
           "hp": 21,
           "magnet": 11
         },
-        "source": "Elite crate only"
+        "source": "Elite or Ultra crate"
+      },
+      {
+        "id": 63,
+        "name": "Bloodmoon cuirass",
+        "rarityIndex": 5,
+        "rarity": "Ultra",
+        "mods": {
+          "hp": 86,
+          "damage": 12
+        },
+        "source": "Ultra crate only"
+      },
+      {
+        "id": 64,
+        "name": "Hellforge plate",
+        "rarityIndex": 5,
+        "rarity": "Ultra",
+        "mods": {
+          "hp": 96,
+          "block": 12,
+          "heal": 4
+        },
+        "source": "Ultra crate only"
+      },
+      {
+        "id": 65,
+        "name": "Redshift jacket",
+        "rarityIndex": 5,
+        "rarity": "Ultra",
+        "mods": {
+          "hp": 65,
+          "speed": 8,
+          "rate": 12
+        },
+        "source": "Ultra crate only"
       }
     ]
   },
@@ -1804,7 +1940,7 @@ export const equipmentSlots: EquipmentSlot[] = [
           "speed": 12,
           "rate": 6
         },
-        "source": "Complete The Long Frost (chapters 21–30)"
+        "source": "Complete The Long Frost (chapters 21–30), or open an Elite or Ultra crate"
       },
       {
         "id": 5,
@@ -1816,7 +1952,7 @@ export const equipmentSlots: EquipmentSlot[] = [
           "crit": 6,
           "hp": 14
         },
-        "source": "Elite crate only"
+        "source": "Elite or Ultra crate"
       },
       {
         "id": 6,
@@ -1839,7 +1975,7 @@ export const equipmentSlots: EquipmentSlot[] = [
           "block": 6,
           "rate": 10
         },
-        "source": "Elite crate only"
+        "source": "Elite or Ultra crate"
       },
       {
         "id": 8,
@@ -1884,7 +2020,7 @@ export const equipmentSlots: EquipmentSlot[] = [
           "speed": 12,
           "crit": 9
         },
-        "source": "Complete Lost Kingdom (chapters 71–80)"
+        "source": "Complete Lost Kingdom (chapters 71–80), or open an Elite or Ultra crate"
       },
       {
         "id": 12,
@@ -1896,7 +2032,7 @@ export const equipmentSlots: EquipmentSlot[] = [
           "block": 6,
           "magnet": 15
         },
-        "source": "Elite crate only"
+        "source": "Elite or Ultra crate"
       },
       {
         "id": 13,
@@ -1944,7 +2080,7 @@ export const equipmentSlots: EquipmentSlot[] = [
           "rate": 7,
           "gold": 2
         },
-        "source": "Complete First Light (chapters 1–10)"
+        "source": "Complete First Light (chapters 1–10), or open an Elite or Ultra crate"
       },
       {
         "id": 17,
@@ -1957,7 +2093,7 @@ export const equipmentSlots: EquipmentSlot[] = [
           "heal": 4,
           "gold": 2
         },
-        "source": "Elite crate only"
+        "source": "Elite or Ultra crate"
       },
       {
         "id": 18,
@@ -2004,7 +2140,7 @@ export const equipmentSlots: EquipmentSlot[] = [
           "block": 5,
           "hp": 6
         },
-        "source": "Complete Briar Vale (chapters 11–20)"
+        "source": "Complete Briar Vale (chapters 11–20), or open an Elite or Ultra crate"
       },
       {
         "id": 22,
@@ -2016,7 +2152,7 @@ export const equipmentSlots: EquipmentSlot[] = [
           "magnet": 21,
           "hp": 6
         },
-        "source": "Elite crate only"
+        "source": "Elite or Ultra crate"
       },
       {
         "id": 23,
@@ -2064,7 +2200,7 @@ export const equipmentSlots: EquipmentSlot[] = [
           "heal": 3,
           "magnet": 4
         },
-        "source": "Complete The Long Frost (chapters 21–30)"
+        "source": "Complete The Long Frost (chapters 21–30), or open an Elite or Ultra crate"
       },
       {
         "id": 27,
@@ -2076,7 +2212,7 @@ export const equipmentSlots: EquipmentSlot[] = [
           "hp": -5,
           "magnet": 4
         },
-        "source": "Elite crate only"
+        "source": "Elite or Ultra crate"
       },
       {
         "id": 28,
@@ -2125,7 +2261,7 @@ export const equipmentSlots: EquipmentSlot[] = [
           "magnet": 18,
           "rate": 5
         },
-        "source": "Complete Saffron Reach (chapters 31–40)"
+        "source": "Complete Saffron Reach (chapters 31–40), or open an Elite or Ultra crate"
       },
       {
         "id": 32,
@@ -2136,7 +2272,7 @@ export const equipmentSlots: EquipmentSlot[] = [
           "speed": 17,
           "rate": 13
         },
-        "source": "Elite crate only"
+        "source": "Elite or Ultra crate"
       },
       {
         "id": 33,
@@ -2185,7 +2321,7 @@ export const equipmentSlots: EquipmentSlot[] = [
           "hp": -5,
           "damage": 6
         },
-        "source": "Complete Whisper Wood (chapters 41–50)"
+        "source": "Complete Whisper Wood (chapters 41–50), or open an Elite or Ultra crate"
       },
       {
         "id": 37,
@@ -2197,7 +2333,7 @@ export const equipmentSlots: EquipmentSlot[] = [
           "block": 6,
           "damage": 6
         },
-        "source": "Elite crate only"
+        "source": "Elite or Ultra crate"
       },
       {
         "id": 38,
@@ -2245,7 +2381,7 @@ export const equipmentSlots: EquipmentSlot[] = [
           "rate": 7,
           "crit": 7
         },
-        "source": "Complete Shattered Sky (chapters 51–60)"
+        "source": "Complete Shattered Sky (chapters 51–60), or open an Elite or Ultra crate"
       },
       {
         "id": 42,
@@ -2258,7 +2394,7 @@ export const equipmentSlots: EquipmentSlot[] = [
           "heal": 4,
           "crit": 7
         },
-        "source": "Elite crate only"
+        "source": "Elite or Ultra crate"
       },
       {
         "id": 43,
@@ -2303,7 +2439,7 @@ export const equipmentSlots: EquipmentSlot[] = [
           "speed": 21,
           "block": 5
         },
-        "source": "Complete The Red March (chapters 61–70)"
+        "source": "Complete The Red March (chapters 61–70), or open an Elite or Ultra crate"
       },
       {
         "id": 47,
@@ -2314,7 +2450,7 @@ export const equipmentSlots: EquipmentSlot[] = [
           "speed": 27,
           "magnet": 23
         },
-        "source": "Elite crate only"
+        "source": "Elite or Ultra crate"
       },
       {
         "id": 48,
@@ -2362,7 +2498,7 @@ export const equipmentSlots: EquipmentSlot[] = [
           "hp": 34,
           "heal": 3
         },
-        "source": "Complete Lost Kingdom (chapters 71–80)"
+        "source": "Complete Lost Kingdom (chapters 71–80), or open an Elite or Ultra crate"
       },
       {
         "id": 52,
@@ -2373,7 +2509,7 @@ export const equipmentSlots: EquipmentSlot[] = [
           "speed": 23,
           "hp": 13
         },
-        "source": "Elite crate only"
+        "source": "Elite or Ultra crate"
       },
       {
         "id": 53,
@@ -2422,7 +2558,7 @@ export const equipmentSlots: EquipmentSlot[] = [
           "magnet": 19,
           "gold": 10
         },
-        "source": "Complete Starless Wilds (chapters 81–90)"
+        "source": "Complete Starless Wilds (chapters 81–90), or open an Elite or Ultra crate"
       },
       {
         "id": 57,
@@ -2434,7 +2570,7 @@ export const equipmentSlots: EquipmentSlot[] = [
           "rate": 8,
           "gold": 10
         },
-        "source": "Elite crate only"
+        "source": "Elite or Ultra crate"
       },
       {
         "id": 58,
@@ -2482,7 +2618,7 @@ export const equipmentSlots: EquipmentSlot[] = [
           "hp": -5,
           "magnet": 11
         },
-        "source": "Complete Final Passage (chapters 91–100)"
+        "source": "Complete Final Passage (chapters 91–100), or open an Elite or Ultra crate"
       },
       {
         "id": 62,
@@ -2494,7 +2630,42 @@ export const equipmentSlots: EquipmentSlot[] = [
           "block": 6,
           "magnet": 11
         },
-        "source": "Elite crate only"
+        "source": "Elite or Ultra crate"
+      },
+      {
+        "id": 63,
+        "name": "Bloodmoon striders",
+        "rarityIndex": 5,
+        "rarity": "Ultra",
+        "mods": {
+          "speed": 17,
+          "damage": 11
+        },
+        "source": "Ultra crate only"
+      },
+      {
+        "id": 64,
+        "name": "Hellforge greaves",
+        "rarityIndex": 5,
+        "rarity": "Ultra",
+        "mods": {
+          "speed": 13,
+          "block": 7,
+          "hp": 36
+        },
+        "source": "Ultra crate only"
+      },
+      {
+        "id": 65,
+        "name": "Redshift treads",
+        "rarityIndex": 5,
+        "rarity": "Ultra",
+        "mods": {
+          "speed": 23,
+          "magnet": 22,
+          "rate": 8
+        },
+        "source": "Ultra crate only"
       }
     ]
   },
@@ -2553,7 +2724,7 @@ export const equipmentSlots: EquipmentSlot[] = [
           "rate": 19,
           "crit": 6
         },
-        "source": "Complete Saffron Reach (chapters 31–40)"
+        "source": "Complete Saffron Reach (chapters 31–40), or open an Elite or Ultra crate"
       },
       {
         "id": 5,
@@ -2565,7 +2736,7 @@ export const equipmentSlots: EquipmentSlot[] = [
           "crit": 9,
           "damage": 8
         },
-        "source": "Elite crate only"
+        "source": "Elite or Ultra crate"
       },
       {
         "id": 6,
@@ -2588,7 +2759,7 @@ export const equipmentSlots: EquipmentSlot[] = [
           "crit": 14,
           "rate": 10
         },
-        "source": "Elite crate only"
+        "source": "Elite or Ultra crate"
       },
       {
         "id": 8,
@@ -2632,7 +2803,7 @@ export const equipmentSlots: EquipmentSlot[] = [
           "crit": 12,
           "rate": 15
         },
-        "source": "Complete Starless Wilds (chapters 81–90)"
+        "source": "Complete Starless Wilds (chapters 81–90), or open an Elite or Ultra crate"
       },
       {
         "id": 12,
@@ -2644,7 +2815,7 @@ export const equipmentSlots: EquipmentSlot[] = [
           "damage": 14,
           "crit": 7
         },
-        "source": "Elite crate only"
+        "source": "Elite or Ultra crate"
       },
       {
         "id": 13,
@@ -2693,7 +2864,7 @@ export const equipmentSlots: EquipmentSlot[] = [
           "speed": 2,
           "gold": 2
         },
-        "source": "Complete First Light (chapters 1–10)"
+        "source": "Complete First Light (chapters 1–10), or open an Elite or Ultra crate"
       },
       {
         "id": 17,
@@ -2705,7 +2876,7 @@ export const equipmentSlots: EquipmentSlot[] = [
           "heal": 4,
           "gold": 2
         },
-        "source": "Elite crate only"
+        "source": "Elite or Ultra crate"
       },
       {
         "id": 18,
@@ -2754,7 +2925,7 @@ export const equipmentSlots: EquipmentSlot[] = [
           "rate": 7,
           "hp": 6
         },
-        "source": "Complete Briar Vale (chapters 11–20)"
+        "source": "Complete Briar Vale (chapters 11–20), or open an Elite or Ultra crate"
       },
       {
         "id": 22,
@@ -2766,7 +2937,7 @@ export const equipmentSlots: EquipmentSlot[] = [
           "rate": 5,
           "hp": 6
         },
-        "source": "Elite crate only"
+        "source": "Elite or Ultra crate"
       },
       {
         "id": 23,
@@ -2815,7 +2986,7 @@ export const equipmentSlots: EquipmentSlot[] = [
           "heal": 3,
           "magnet": 4
         },
-        "source": "Complete The Long Frost (chapters 21–30)"
+        "source": "Complete The Long Frost (chapters 21–30), or open an Elite or Ultra crate"
       },
       {
         "id": 27,
@@ -2827,7 +2998,7 @@ export const equipmentSlots: EquipmentSlot[] = [
           "damage": -6,
           "magnet": 4
         },
-        "source": "Elite crate only"
+        "source": "Elite or Ultra crate"
       },
       {
         "id": 28,
@@ -2871,7 +3042,7 @@ export const equipmentSlots: EquipmentSlot[] = [
           "damage": 15,
           "rate": 9
         },
-        "source": "Complete Saffron Reach (chapters 31–40)"
+        "source": "Complete Saffron Reach (chapters 31–40), or open an Elite or Ultra crate"
       },
       {
         "id": 32,
@@ -2883,7 +3054,7 @@ export const equipmentSlots: EquipmentSlot[] = [
           "crit": 6,
           "speed": 2
         },
-        "source": "Elite crate only"
+        "source": "Elite or Ultra crate"
       },
       {
         "id": 33,
@@ -2930,7 +3101,7 @@ export const equipmentSlots: EquipmentSlot[] = [
           "rate": 30,
           "damage": 0
         },
-        "source": "Complete Whisper Wood (chapters 41–50)"
+        "source": "Complete Whisper Wood (chapters 41–50), or open an Elite or Ultra crate"
       },
       {
         "id": 37,
@@ -2942,7 +3113,7 @@ export const equipmentSlots: EquipmentSlot[] = [
           "rate": 8,
           "damage": 6
         },
-        "source": "Elite crate only"
+        "source": "Elite or Ultra crate"
       },
       {
         "id": 38,
@@ -2989,7 +3160,7 @@ export const equipmentSlots: EquipmentSlot[] = [
           "crit": 12,
           "speed": 2
         },
-        "source": "Complete Shattered Sky (chapters 51–60)"
+        "source": "Complete Shattered Sky (chapters 51–60), or open an Elite or Ultra crate"
       },
       {
         "id": 42,
@@ -3001,7 +3172,7 @@ export const equipmentSlots: EquipmentSlot[] = [
           "heal": 4,
           "crit": 7
         },
-        "source": "Elite crate only"
+        "source": "Elite or Ultra crate"
       },
       {
         "id": 43,
@@ -3049,7 +3220,7 @@ export const equipmentSlots: EquipmentSlot[] = [
           "rate": 7,
           "speed": 8
         },
-        "source": "Complete The Red March (chapters 61–70)"
+        "source": "Complete The Red March (chapters 61–70), or open an Elite or Ultra crate"
       },
       {
         "id": 47,
@@ -3061,7 +3232,7 @@ export const equipmentSlots: EquipmentSlot[] = [
           "rate": 5,
           "speed": 8
         },
-        "source": "Elite crate only"
+        "source": "Elite or Ultra crate"
       },
       {
         "id": 48,
@@ -3110,7 +3281,7 @@ export const equipmentSlots: EquipmentSlot[] = [
           "heal": 3,
           "hp": 18
         },
-        "source": "Complete Lost Kingdom (chapters 71–80)"
+        "source": "Complete Lost Kingdom (chapters 71–80), or open an Elite or Ultra crate"
       },
       {
         "id": 52,
@@ -3122,7 +3293,7 @@ export const equipmentSlots: EquipmentSlot[] = [
           "damage": -6,
           "hp": 18
         },
-        "source": "Elite crate only"
+        "source": "Elite or Ultra crate"
       },
       {
         "id": 53,
@@ -3170,7 +3341,7 @@ export const equipmentSlots: EquipmentSlot[] = [
           "rate": 4,
           "gold": 10
         },
-        "source": "Complete Starless Wilds (chapters 81–90)"
+        "source": "Complete Starless Wilds (chapters 81–90), or open an Elite or Ultra crate"
       },
       {
         "id": 57,
@@ -3183,7 +3354,7 @@ export const equipmentSlots: EquipmentSlot[] = [
           "speed": 2,
           "gold": 10
         },
-        "source": "Elite crate only"
+        "source": "Elite or Ultra crate"
       },
       {
         "id": 58,
@@ -3232,7 +3403,7 @@ export const equipmentSlots: EquipmentSlot[] = [
           "damage": -6,
           "magnet": 11
         },
-        "source": "Complete Final Passage (chapters 91–100)"
+        "source": "Complete Final Passage (chapters 91–100), or open an Elite or Ultra crate"
       },
       {
         "id": 62,
@@ -3244,7 +3415,43 @@ export const equipmentSlots: EquipmentSlot[] = [
           "rate": 8,
           "magnet": 11
         },
-        "source": "Elite crate only"
+        "source": "Elite or Ultra crate"
+      },
+      {
+        "id": 63,
+        "name": "Bloodmoon claws",
+        "rarityIndex": 5,
+        "rarity": "Ultra",
+        "mods": {
+          "crit": 18,
+          "rate": 22,
+          "damage": 9
+        },
+        "source": "Ultra crate only"
+      },
+      {
+        "id": 64,
+        "name": "Hellforge guards",
+        "rarityIndex": 5,
+        "rarity": "Ultra",
+        "mods": {
+          "rate": 23,
+          "heal": 6,
+          "damage": 12
+        },
+        "source": "Ultra crate only"
+      },
+      {
+        "id": 65,
+        "name": "Redshift grips",
+        "rarityIndex": 5,
+        "rarity": "Ultra",
+        "mods": {
+          "rate": 35,
+          "speed": 6,
+          "crit": 10
+        },
+        "source": "Ultra crate only"
       }
     ]
   },
@@ -3303,7 +3510,7 @@ export const equipmentSlots: EquipmentSlot[] = [
           "gold": 26,
           "magnet": 34
         },
-        "source": "Complete Whisper Wood (chapters 41–50)"
+        "source": "Complete Whisper Wood (chapters 41–50), or open an Elite or Ultra crate"
       },
       {
         "id": 5,
@@ -3315,7 +3522,7 @@ export const equipmentSlots: EquipmentSlot[] = [
           "magnet": 40,
           "damage": 12
         },
-        "source": "Elite crate only"
+        "source": "Elite or Ultra crate"
       },
       {
         "id": 6,
@@ -3338,7 +3545,7 @@ export const equipmentSlots: EquipmentSlot[] = [
           "crit": 12,
           "heal": 2
         },
-        "source": "Elite crate only"
+        "source": "Elite or Ultra crate"
       },
       {
         "id": 8,
@@ -3383,7 +3590,7 @@ export const equipmentSlots: EquipmentSlot[] = [
           "magnet": 30,
           "gold": 14
         },
-        "source": "Complete Final Passage (chapters 91–100)"
+        "source": "Complete Final Passage (chapters 91–100), or open an Elite or Ultra crate"
       },
       {
         "id": 12,
@@ -3395,7 +3602,7 @@ export const equipmentSlots: EquipmentSlot[] = [
           "block": 5,
           "gold": 27
         },
-        "source": "Elite crate only"
+        "source": "Elite or Ultra crate"
       },
       {
         "id": 13,
@@ -3440,7 +3647,7 @@ export const equipmentSlots: EquipmentSlot[] = [
           "gold": 16,
           "hp": 18
         },
-        "source": "Complete First Light (chapters 1–10)"
+        "source": "Complete First Light (chapters 1–10), or open an Elite or Ultra crate"
       },
       {
         "id": 17,
@@ -3452,7 +3659,7 @@ export const equipmentSlots: EquipmentSlot[] = [
           "magnet": 21,
           "gold": 2
         },
-        "source": "Elite crate only"
+        "source": "Elite or Ultra crate"
       },
       {
         "id": 18,
@@ -3499,7 +3706,7 @@ export const equipmentSlots: EquipmentSlot[] = [
           "crit": 5,
           "hp": 6
         },
-        "source": "Complete Briar Vale (chapters 11–20)"
+        "source": "Complete Briar Vale (chapters 11–20), or open an Elite or Ultra crate"
       },
       {
         "id": 22,
@@ -3511,7 +3718,7 @@ export const equipmentSlots: EquipmentSlot[] = [
           "heal": 4,
           "hp": 6
         },
-        "source": "Elite crate only"
+        "source": "Elite or Ultra crate"
       },
       {
         "id": 23,
@@ -3557,7 +3764,7 @@ export const equipmentSlots: EquipmentSlot[] = [
           "damage": 12,
           "magnet": 21
         },
-        "source": "Complete The Long Frost (chapters 21–30)"
+        "source": "Complete The Long Frost (chapters 21–30), or open an Elite or Ultra crate"
       },
       {
         "id": 27,
@@ -3568,7 +3775,7 @@ export const equipmentSlots: EquipmentSlot[] = [
           "gold": 36,
           "magnet": 9
         },
-        "source": "Elite crate only"
+        "source": "Elite or Ultra crate"
       },
       {
         "id": 28,
@@ -3616,7 +3823,7 @@ export const equipmentSlots: EquipmentSlot[] = [
           "heal": 3,
           "rate": 5
         },
-        "source": "Complete Saffron Reach (chapters 31–40)"
+        "source": "Complete Saffron Reach (chapters 31–40), or open an Elite or Ultra crate"
       },
       {
         "id": 32,
@@ -3628,7 +3835,7 @@ export const equipmentSlots: EquipmentSlot[] = [
           "hp": 23,
           "rate": 5
         },
-        "source": "Elite crate only"
+        "source": "Elite or Ultra crate"
       },
       {
         "id": 33,
@@ -3675,7 +3882,7 @@ export const equipmentSlots: EquipmentSlot[] = [
           "magnet": 5,
           "damage": 6
         },
-        "source": "Complete Whisper Wood (chapters 41–50)"
+        "source": "Complete Whisper Wood (chapters 41–50), or open an Elite or Ultra crate"
       },
       {
         "id": 37,
@@ -3687,7 +3894,7 @@ export const equipmentSlots: EquipmentSlot[] = [
           "crit": 6,
           "damage": 6
         },
-        "source": "Elite crate only"
+        "source": "Elite or Ultra crate"
       },
       {
         "id": 38,
@@ -3734,7 +3941,7 @@ export const equipmentSlots: EquipmentSlot[] = [
           "hp": 19,
           "crit": 7
         },
-        "source": "Complete Shattered Sky (chapters 51–60)"
+        "source": "Complete Shattered Sky (chapters 51–60), or open an Elite or Ultra crate"
       },
       {
         "id": 42,
@@ -3746,7 +3953,7 @@ export const equipmentSlots: EquipmentSlot[] = [
           "magnet": 22,
           "crit": 7
         },
-        "source": "Elite crate only"
+        "source": "Elite or Ultra crate"
       },
       {
         "id": 43,
@@ -3794,7 +4001,7 @@ export const equipmentSlots: EquipmentSlot[] = [
           "crit": 5,
           "speed": 8
         },
-        "source": "Complete The Red March (chapters 61–70)"
+        "source": "Complete The Red March (chapters 61–70), or open an Elite or Ultra crate"
       },
       {
         "id": 47,
@@ -3806,7 +4013,7 @@ export const equipmentSlots: EquipmentSlot[] = [
           "heal": 4,
           "speed": 8
         },
-        "source": "Elite crate only"
+        "source": "Elite or Ultra crate"
       },
       {
         "id": 48,
@@ -3853,7 +4060,7 @@ export const equipmentSlots: EquipmentSlot[] = [
           "magnet": 19,
           "hp": 18
         },
-        "source": "Complete Lost Kingdom (chapters 71–80)"
+        "source": "Complete Lost Kingdom (chapters 71–80), or open an Elite or Ultra crate"
       },
       {
         "id": 52,
@@ -3865,7 +4072,7 @@ export const equipmentSlots: EquipmentSlot[] = [
           "magnet": 5,
           "hp": 18
         },
-        "source": "Elite crate only"
+        "source": "Elite or Ultra crate"
       },
       {
         "id": 53,
@@ -3911,7 +4118,7 @@ export const equipmentSlots: EquipmentSlot[] = [
           "heal": 3,
           "gold": 10
         },
-        "source": "Complete Starless Wilds (chapters 81–90)"
+        "source": "Complete Starless Wilds (chapters 81–90), or open an Elite or Ultra crate"
       },
       {
         "id": 57,
@@ -3922,7 +4129,7 @@ export const equipmentSlots: EquipmentSlot[] = [
           "gold": 30,
           "hp": 24
         },
-        "source": "Elite crate only"
+        "source": "Elite or Ultra crate"
       },
       {
         "id": 58,
@@ -3967,7 +4174,7 @@ export const equipmentSlots: EquipmentSlot[] = [
           "gold": 34,
           "magnet": 16
         },
-        "source": "Complete Final Passage (chapters 91–100)"
+        "source": "Complete Final Passage (chapters 91–100), or open an Elite or Ultra crate"
       },
       {
         "id": 62,
@@ -3979,7 +4186,43 @@ export const equipmentSlots: EquipmentSlot[] = [
           "crit": 6,
           "magnet": 11
         },
-        "source": "Elite crate only"
+        "source": "Elite or Ultra crate"
+      },
+      {
+        "id": 63,
+        "name": "Bloodmoon heart",
+        "rarityIndex": 5,
+        "rarity": "Ultra",
+        "mods": {
+          "damage": 22,
+          "gold": 36,
+          "magnet": 20
+        },
+        "source": "Ultra crate only"
+      },
+      {
+        "id": 64,
+        "name": "Hellforge seal",
+        "rarityIndex": 5,
+        "rarity": "Ultra",
+        "mods": {
+          "gold": 40,
+          "hp": 34,
+          "heal": 5
+        },
+        "source": "Ultra crate only"
+      },
+      {
+        "id": 65,
+        "name": "Redshift charm",
+        "rarityIndex": 5,
+        "rarity": "Ultra",
+        "mods": {
+          "magnet": 68,
+          "rate": 10,
+          "gold": 30
+        },
+        "source": "Ultra crate only"
       }
     ]
   }
@@ -3990,6 +4233,7 @@ export const gearCrates: GearCrate[] = [
     "id": 0,
     "name": "Field crate",
     "costDiamonds": 160,
+    "tenCostDiamonds": 1280,
     "rarities": [
       {
         "rarity": "Uncommon",
@@ -4001,19 +4245,20 @@ export const gearCrates: GearCrate[] = [
       }
     ],
     "style": "field",
-    "oddsNote": "Odds adjust when a rarity runs out. Every unowned item of the same rarity has equal odds."
+    "oddsNote": "After the rarity roll, each owned item has half the weight of a new item of that rarity. The odds update after every draw, even in a ten-pack."
   },
   {
     "id": 1,
     "name": "Elite crate",
     "costDiamonds": 480,
+    "tenCostDiamonds": 3840,
     "rarities": [
       {
-        "rarity": "Uncommon",
+        "rarity": "Rare",
         "oddsPercent": 55
       },
       {
-        "rarity": "Rare",
+        "rarity": "Epic",
         "oddsPercent": 40
       },
       {
@@ -4022,14 +4267,36 @@ export const gearCrates: GearCrate[] = [
       }
     ],
     "style": "elite",
-    "oddsNote": "Odds adjust when a rarity runs out. Every unowned item of the same rarity has equal odds."
+    "oddsNote": "After the rarity roll, each owned item has half the weight of a new item of that rarity. The odds update after every draw, even in a ten-pack."
+  },
+  {
+    "id": 2,
+    "name": "Ultra crate",
+    "costDiamonds": 800,
+    "tenCostDiamonds": 6400,
+    "rarities": [
+      {
+        "rarity": "Epic",
+        "oddsPercent": 70
+      },
+      {
+        "rarity": "Legendary",
+        "oddsPercent": 25
+      },
+      {
+        "rarity": "Ultra",
+        "oddsPercent": 5
+      }
+    ],
+    "style": "ultra",
+    "oddsNote": "After the rarity roll, each owned item has half the weight of a new item of that rarity. The odds update after every draw, even in a ten-pack."
   }
 ]
 
 export const mobilePacksPreview = {
   previewOnly: true as const,
   paymentsEnabled: false as const,
-  note: "Price preview \u00b7 Payments are off. Mobile payments are off. You won't be charged.",
+  note: "Prices are for preview only. Payments are off.",
   packs: [
   {
     "sku": "starter",
@@ -4093,8 +4360,80 @@ export const mobilePacksPreview = {
     "gems": 480,
     "previewPriceGbp": "£5.99",
     "previewOnly": true
+  },
+  {
+    "sku": "gold11500",
+    "name": "11,500 gold",
+    "pence": 999,
+    "gold": 11500,
+    "gems": 0,
+    "previewPriceGbp": "£9.99",
+    "previewOnly": true
+  },
+  {
+    "sku": "gems880",
+    "name": "880 diamonds",
+    "pence": 999,
+    "gold": 0,
+    "gems": 880,
+    "previewPriceGbp": "£9.99",
+    "previewOnly": true
+  },
+  {
+    "sku": "gold25000",
+    "name": "25,000 gold",
+    "pence": 1999,
+    "gold": 25000,
+    "gems": 0,
+    "previewPriceGbp": "£19.99",
+    "previewOnly": true
+  },
+  {
+    "sku": "gems1920",
+    "name": "1,920 diamonds",
+    "pence": 1999,
+    "gold": 0,
+    "gems": 1920,
+    "previewPriceGbp": "£19.99",
+    "previewOnly": true
+  },
+  {
+    "sku": "gold70000",
+    "name": "70,000 gold",
+    "pence": 4999,
+    "gold": 70000,
+    "gems": 0,
+    "previewPriceGbp": "£49.99",
+    "previewOnly": true
+  },
+  {
+    "sku": "gems5400",
+    "name": "5,400 diamonds",
+    "pence": 4999,
+    "gold": 0,
+    "gems": 5400,
+    "previewPriceGbp": "£49.99",
+    "previewOnly": true
+  },
+  {
+    "sku": "outpost",
+    "name": "Outpost pack",
+    "pence": 799,
+    "gold": 5500,
+    "gems": 480,
+    "previewPriceGbp": "£7.99",
+    "previewOnly": true
+  },
+  {
+    "sku": "stronghold",
+    "name": "Stronghold pack",
+    "pence": 2499,
+    "gold": 18000,
+    "gems": 1440,
+    "previewPriceGbp": "£24.99",
+    "previewOnly": true
   }
 ] as MobilePack[],
 }
 
-export const currentEquipmentCount = 315
+export const currentEquipmentCount = 330

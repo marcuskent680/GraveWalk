@@ -8,6 +8,11 @@ export function SlotIcon({ slot, item = 0, className = "size-11" }: {
   item?: number
   className?: string
 }) {
-  const column = item >= 0 && item < 13 ? item : 0
+  if (item >= 13) return (
+    <svg className={className} viewBox="0 0 64 64" aria-hidden="true">
+      <use href={`/art/gear.svg#${slot}-${item}`} />
+    </svg>
+  )
+  const column = Math.max(0, item)
   return <Sprite sheet="equipment" index={rows[slot] * 13 + column} className={className} />
 }

@@ -19,7 +19,7 @@ export const gameMeta = {
     "masteryBranches": 108,
     "masteryNodes": 288,
     "equipmentSlots": 5,
-    "currentEquipmentItems": 315,
+    "currentEquipmentItems": 330,
     "companions": 3,
     "survivalTrials": 3
   },
@@ -65,5 +65,5 @@ export const liveHighlights = [
   { label: "Abilities", value: 30, suffix: "" },
   { label: "Evolutions", value: 60, suffix: "" },
   { label: "Mastery Trees", value: 36, suffix: "" },
-  { label: "Equipment", value: 315, suffix: "" },
+  { label: "Equipment", value: 330, suffix: "" },
 ] as const

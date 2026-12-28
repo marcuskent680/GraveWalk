@@ -43,7 +43,7 @@ const steps = [
 ]
 
 const shots = [
-  { src: "/screenshots/zomblitz-menu.svg", label: "Zomblitz main menu", caption: "Launch the expedition from the live menu." },
+  { src: "/screenshots/zomblitz-menu.webp", label: "Zomblitz main menu", caption: "Launch the expedition from the live menu." },
   { src: "/screenshots/forest-horde.webp", label: "Zomblitz forest horde", caption: "Top-down survival in Evergreen Forests." },
   { src: "/screenshots/ice-fight.webp", label: "Zomblitz ice fight", caption: "Hold the Frozen Wilderness against fast packs." },
   { src: "/screenshots/desert-run.webp", label: "Zomblitz desert run", caption: "Kite the horde across Desert Wastelands." },
@@ -130,7 +130,7 @@ export function Gameplay({ onTrailer }: { onTrailer: () => void }) {
                 setTouchX(null)
               }}
             >
-              <img key={shot} loading="lazy" src={shots[shot].src} alt={shots[shot].label} className="h-full w-full" />
+              <img key={shot} loading="lazy" src={shots[shot].src} alt={shots[shot].label} className="h-full w-full object-contain" />
             </div>
             <p aria-live="polite" className="mt-3 text-center text-sm text-[#d7e7f7]">{shots[shot].caption}</p>
             <div className="mt-3 flex items-center gap-2">

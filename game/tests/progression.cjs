@@ -24,7 +24,16 @@ assert(boot > 0)
 vm.runInContext(entry.slice(0, boot) + `
   globalThis.test = {
     finalBossHealth,
-    lootPool, spendDiamonds, foundItem, miniKinds, STAGES, routeClear, chapterEvents, packSave, checkSave,
+    lootPool, openCrates, foundItem, rollWeight, showDrop, possibleGear, crateInfo, gearArt, gearIndex, gearList, copiesOf,
+    promote, rankOf, tierCap, letters, forgeInfo, forgeBonus, equipItem, worn, cashPacks, packsPage, todayMissions, claimToday, dailyPanel,
+    sample(seconds,count,reset=false){
+      if(!run||reset||seconds===0)run={}
+      player={level:1+count}
+      stageT=seconds
+      run.kills=run.powers=run.gems=count
+      trackDaily(true)
+    },
+    miniKinds, STAGES, routeClear, chapterEvents, packSave, checkSave,
     pacing(i, t) {
       stageIndex = i
       stageT = t
@@ -66,36 +75,183 @@ assert.equal(chapters.at(-1).miniBossCount, 6)
 assert.equal(chapters.at(-1).hordeCount, 8)
 console.log('Campaign pacing and encounter data passed')
 
-const expected = [[2, 55], [3, 40], [4, 5]]
-assert.deepEqual(Array.from(api.lootPool(1), p => [p.tier, p.chance]), expected)
-assert.deepEqual(data.equipment.crates[1].rarities.map(p => [p.rarity, p.oddsPercent]),
-  [['Rare', 55], ['Epic', 40], ['Legendary', 5]])
-assert.deepEqual(Array.from(api.lootPool(0), p => [p.tier, p.chance]), [[1, 70], [2, 30]])
-for (const [roll, rarity] of [[0, 2], [.5499, 2], [.55, 3], [.9499, 3], [.95, 4], [.9999, 4]]) {
-  meta.data.trail.gems = 480
-  const item = api.spendDiamonds(1, () => roll)
-  assert.equal(item.tier, rarity)
-  meta.load()
-  assert.equal(meta.data.trail.gems, 0)
-  assert(api.foundItem(item))
-  assert(!api.spendDiamonds(1))
-  if (rarity === 3) assert(!api.routeClear(item.chapter))
+const expected = [
+  [[1,70],[2,30]],
+  [[2,55],[3,40],[4,5]],
+  [[3,70],[4,25],[5,5]],
+]
+const gear = data.equipment
+assert.equal(api.gearList.length, 330)
+assert.equal(new Set(api.gearList.map(api.gearIndex)).size, 330)
+assert.equal(api.gearList.filter(o => o.tier === 5).length, 15)
+for (const o of api.gearList) {
+  const row = gear.slots.find(s => s.id === o.slot).items[o.id]
+  assert.equal(row.name, o.name)
+  assert.equal(row.rarityIndex, o.tier)
+  assert.equal(gear.rarities[o.tier].maxTier, api.letters[api.tierCap(o)])
+  assert(!api.gearArt(o).match(/undefined|NaN/))
 }
-assert.equal(meta.data.unlocked, 1)
+const wallet = () => meta.data.trail
+for (const [i, tiers] of expected.entries()) {
+  const box = gear.crates[i], price = [160,480,800][i]
+  assert.equal(box.costDiamonds, price)
+  assert.equal(box.tenCostDiamonds, 8 * price)
+  assert.deepEqual(Array.from(api.lootPool(i), p => [p.tier,p.chance]), tiers)
+  assert.deepEqual(box.rarities.map(p => [gear.rarities.findIndex(t=>t.name===p.rarity),p.oddsPercent]),tiers)
+  let previous = 0
+  for (const [rarity,weight] of tiers) {
+    for (const roll of [previous, previous + weight - .001]) {
+      wallet().gems = price
+      const [{item}] = api.openCrates(i, 1, () => roll/100)
+      assert.equal(item.tier,rarity)
+      meta.load()
+      assert.equal(wallet().gems, 0)
+      assert(api.foundItem(item))
+      assert(!api.openCrates(i))
+      assert.equal(meta.data.unlocked,1)
+    }
+    previous += weight
+  }
+  assert.equal(previous,100)
+  meta.reset()
+  wallet().gems = 8 * price - 1
+  const before = JSON.stringify(meta.data)
+  for (const qty of [10,0,2,11,-1]) assert.equal(api.openCrates(i,qty),null)
+  assert.equal(JSON.stringify(meta.data),before)
+  wallet().gems++
+  const draws = api.openCrates(i,10,()=>0)
+  const item = draws[0].item
+  assert.equal(draws.length,10)
+  assert(draws.slice(1).every(r => r.duplicate && r.item===item))
+  assert.equal(api.copiesOf(item),draws[0].duplicate?10:9)
+  assert.equal(wallet().gems,0)
+  assert(api.showDrop(draws).includes('Saved to Gear'))
+  assert.equal(api.possibleGear(i).includes('NaN'),false)
+  assert(api.crateInfo(i).includes('Open 10'))
+  console.log(box.name,'price, thresholds, insufficient funds and ten-pack passed')
+}
+// Test the ticket boundary inside a pack, including ownership acquired on draw one.
 meta.reset()
-meta.data.trail.gems = 480 * 191
-const collected = new Set()
-while (api.lootPool(1).length) {
-  const odds = api.lootPool(1)
-  assert.equal(odds.reduce((sum, row) => sum + Math.round(row.chance * 100), 0), 10000)
-  const item = api.spendDiamonds(1, () => 0)
-  assert(item && [2, 3, 4].includes(item.tier) && !collected.has(item.name))
-  collected.add(item.name)
+const pool = api.lootPool(2)[2]
+assert.equal(pool.weight,30)
+wallet().gems = 6400
+let seq = [.99,0, .99,1.1/29]
+const rolls = api.openCrates(2,10,()=>seq.shift()??.995)
+assert.equal(rolls[0].item,pool.items[0])
+assert.equal(rolls[1].item,pool.items[1])
+assert.equal(rolls[2].item,pool.items.at(-1))
+assert.equal(api.lootPool(2)[2].weight,27)
+assert.equal(api.copiesOf(rolls[2].item),7)
+assert(!api.promote(rolls[0].item,0,true))
+assert(!api.promote(pool.items[4],0,true))
+assert.equal(api.rollWeight(true),.5*api.rollWeight(false))
+assert.equal(api.lootPool(0)[0].items.some(o=>o.tier===5),false)
+assert(!api.lootPool(1).some(p=>p.tier===5))
+// Grant a full collection, without changing any campaign progress.
+wallet().crated.fill(8191)
+wallet().vault.fill(1)
+assert(api.gearList.every(api.foundItem))
+for(const [i,box] of gear.crates.entries()){
+  wallet().gems=box.tenCostDiamonds
+  assert(api.openCrates(i,10).every(r=>r.duplicate))
+  assert.equal(wallet().gems,0)
 }
-assert.equal(collected.size, 190)
-assert(!api.spendDiamonds(1))
-assert.equal(meta.data.trail.gems, 480)
-console.log('Elite crate thresholds, ownership, exhaustion and save reload passed')
+for(const o of api.gearList){
+  const key=api.gearIndex(o), cap=[6,6,6,6,7,8][o.tier]
+  wallet().copies[key]=10
+  const coins=meta.data.coins
+  assert(api.equipItem(o.slot,o.id))
+  for(let n=0;n<cap;n++){
+    assert(api.promote(o,n,true))
+    assert(!api.promote(o,n,true))
+    assert.equal(api.rankOf(o),n+1)
+    assert.equal(api.copiesOf(o),9-n)
+  }
+  assert(!api.promote(o,cap,true))
+  assert.equal(api.copiesOf(o),10-cap)
+  assert.equal(meta.data.coins,coins)
+  assert(api.forgeInfo(o).includes(api.letters[cap]+' tier reached'))
+  assert.equal(api.worn(o.slot),o)
+}
+meta.load()
+for(const o of api.gearList){
+  assert.equal(api.rankOf(o),api.tierCap(o))
+  assert.equal(api.copiesOf(o),10-api.tierCap(o))
+}
+const ultra=pool.items[0],id=api.gearIndex(ultra)
+wallet().forge[id]=6
+meta.data.coins=5500
+assert(api.promote(ultra,6))
+assert(api.promote(ultra,7))
+assert.equal(meta.data.coins,0)
+assert(!api.promote(ultra,8))
+assert.equal(api.forgeBonus('weapon',8).crit,9)
+assert.equal(api.forgeBonus('armour',7).block,6)
+assert.equal(api.forgeBonus('amulet',8).heal,2)
+const old=JSON.parse(JSON.stringify(meta.data))
+delete old.trail.copies
+delete old.trail.daily
+old.trail.worn=[62,62,62,62,62]
+old.trail.vault=Array(250).fill(1)
+old.trail.forge=Array(315).fill(6)
+const migrated=meta.normalise(old)
+assert(migrated.trail.forge.slice(0,315).every(n=>n===6))
+assert(migrated.trail.forge.slice(315).every(n=>n===0))
+assert(migrated.trail.vault.slice(250).every(n=>n===0))
+assert(migrated.trail.copies.every(n=>n===0))
+assert(!migrated.trail.daily.claimed.some(Boolean))
+assert(migrated.trail.worn.every(n=>n===62))
+console.log('Weight changes, closed collection, spare consumption, tier caps and migration passed')
+
+assert.equal(gear.mobilePacks.paymentsEnabled,false)
+assert.equal(api.cashPacks.length,15)
+assert.equal(api.cashPacks.filter(p=>p.gold&&p.gems).length,3)
+assert.equal((api.packsPage().match(/data-act="pack:/g)||[]).length,15)
+for (const [i,p] of api.cashPacks.entries()){
+  const preview=gear.mobilePacks.packs[i]
+  assert.equal(preview.pence,p.pence)
+  assert.equal(preview.gold,p.gold)
+  assert.equal(preview.gems,p.gems)
+  assert(preview.previewOnly)
+}
+console.log('Pack prices, quantities and preview mode passed')
+
+const start = new Date('2026-12-28T12:00:00')
+const today = () => api.todayMissions()
+const panel = api.dailyPanel()
+assert(panel.includes('Daily missions') && panel.includes('local midnight'))
+for(let i=0;i<60;i++){
+  const date=new Date(start)
+  date.setDate(date.getDate()+i)
+  const list=api.todayMissions(date)
+  assert.equal(new Set(list.map(m=>m.metric)).size,3)
+  assert.equal(list.reduce((sum,m)=>sum+m.reward,0),60)
+}
+wallet().claims=[2,6]
+wallet().day='2026-12-28'
+wallet().gems=420
+api.sample(0,0)
+assert(!today().some(m=>m.ready))
+assert(!api.claimToday(0,today()[0].date))
+api.sample(10,5)
+const first=JSON.stringify(today())
+meta.load()
+assert.equal(JSON.stringify(today()),first)
+api.sample(15,6,true)
+api.sample(0,0)
+api.sample(450,500)
+assert(today().every(m=>m.ready))
+for (const m of today()){
+  assert.equal(api.claimToday(m.i,'2001-1-1'),0)
+  assert.equal(api.claimToday(m.i,m.date),m.reward)
+  meta.save()
+  meta.load()
+  assert.equal(api.claimToday(m.i,m.date),0)
+}
+assert.equal(wallet().gems,480)
+assert.equal(wallet().day,'2026-12-28')
+assert.equal(wallet().claims.join(','),'2,6')
+console.log('Daily rotation, run progress, claims and reload passed')
 
 // An import preview must never overwrite progress, even with a full inventory.
 storage.set('zomblitz-performance', 'on')
@@ -106,6 +262,9 @@ assert.equal(preview.performance, true)
 assert.equal(preview.fps, false)
 assert.equal(preview.data.trail.gems, 480)
 assert.deepEqual(preview.data.gear, meta.data.gear)
+assert.deepEqual(preview.data.trail.copies, meta.data.trail.copies)
+assert.deepEqual(preview.data.trail.forge, meta.data.trail.forge)
+assert.deepEqual(preview.data.trail.daily,meta.data.trail.daily)
 assert.throws(() => api.checkSave('not json'))
 assert.throws(() => api.checkSave(JSON.stringify({ ...preview, version: 2 })))
 assert.throws(() => api.checkSave(JSON.stringify({ ...preview, data: { ...preview.data, unlocked: 101 } })))

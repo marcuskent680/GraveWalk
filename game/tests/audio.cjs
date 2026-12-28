@@ -59,10 +59,25 @@ async function check() {
   assert.equal(ctx.state, 'running')
   for (let i = 0; i < 100; i++) s.play('shoot')
   assert.equal(fxCount, 2)
+  // An ordinary bullet no longer consumes either special weapon's cooldown.
+  for (const [id, layers] of [['rail',3], ['drone',2], ['rail',0], ['drone',0]]) {
+    const before = fxCount
+    s.play(id)
+    assert.equal(fxCount - before, layers, id)
+  }
+  for (const cue of ['frost','mine','disc','hammer','wisp','knives','axe','hole','field','ward','thorn',
+    'follow','upgrade','frenzy','aura','shield','rush','fallout','sweep','orbital','minigun','shotgun',
+    'whoosh','whoomph','crack','boom','lock','counter','hurt','level','evolve']) {
+    ctx.currentTime += 1
+    const before = fxCount
+    s.play(cue)
+    assert(fxCount > before, cue)
+  }
+  ctx.currentTime += 1
   s.play('hurt'); assert(fxCount > 2)
   s.adjust('music', 0); assert.equal(playing.size, 0)
   s.adjust('effects', 0); const n = fxCount
-  s.play('level'); assert.equal(fxCount, n)
+  s.play('level'); s.play('rail'); s.play('drone'); assert.equal(fxCount, n)
   s.adjust('music', 61); await tick()
   assert.deepEqual([...playing], ['audio/lobby.mp3'])
   s.setMuted(true); assert.equal(playing.size, 0)
